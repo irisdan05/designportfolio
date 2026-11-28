@@ -673,14 +673,11 @@ nav.nav-on-dark .nav-links a::after{background:rgba(255,255,255,0.6);}
 .ma-wrap .ft-ps,.pg-wrap .ft-ps,.cs-page .ft-ps{margin-left:0;margin-right:0;}
 /* pull-up footer: content above freezes once it reaches the bottom edge, footer slides up over it (JS sets --pu) */
 .pu-foot{position:relative;z-index:5;border-radius:var(--r-lg) var(--r-lg) 0 0;box-shadow:0 -14px 32px -18px rgba(36,39,42,.18);}
-@media(min-width:769px) and (hover:hover){.pu-freeze{position:sticky;}}
 @keyframes pu-hold{from{transform:translateY(0);}to{transform:translateY(4000px);}}
 @supports (animation-timeline:view()){
-  @media(max-width:768px),(hover:none){
-    .page{timeline-scope:--pu;}
-    .pu-foot{view-timeline-name:--pu;}
-    .page.active .pu-hold.pu-hold.pu-hold,.page .pu-hold.pu-hold.pu-hold{animation:pu-hold linear both;animation-timeline:--pu;animation-range:cover var(--pu-d,0px) cover calc(var(--pu-d,0px) + 4000px);}
-  }
+  .page{timeline-scope:--pu;}
+  .pu-foot{view-timeline-name:--pu;}
+  .page.active .pu-hold.pu-hold.pu-hold,.page .pu-hold.pu-hold.pu-hold{animation:pu-hold linear both;animation-timeline:--pu;animation-range:cover var(--pu-d,0px) cover calc(var(--pu-d,0px) + 4000px);}
 }
 .fl-footer.pu-foot{overflow-x:clip;display:flex;flex-direction:column;padding-top:var(--block);padding-bottom:0 !important;margin-top:calc(var(--space-14) + var(--space-12)) !important;}
 .fl-footer.pu-foot>.fl-contact-line{margin-bottom:var(--block) !important;}
@@ -2900,10 +2897,11 @@ function baPick(btn,page,panel){
       it.frozen.forEach(function(el){el.classList.remove('pu-freeze');el.style.top='';});
       if(!on||reduce)return;
       if(!it.f.style.backgroundColor)it.f.style.backgroundColor=bgOf(it.f.parentElement);
-      if(matchMedia('(max-width:768px),(hover:none)').matches){
+      if(true){   /* all screens: scroll-driven hold (sticky mis-pinned sections when layout shifted) */
         /* phones/touch: no sticky (iOS Safari mis-pins it). A scroll-driven CSS animation holds the content still instead;
            it runs on the browser's compositor, so nothing is computed while scrolling. Unsupported browsers just scroll normally. */
-        var H2=it.f.offsetHeight,vh2=window.innerHeight,D02=Math.min(vh2*0.3,H2*0.45),D2=Math.max(0,H2-1.27*(H2-D02));
+        var inP=/(auto|scroll)/.test(getComputedStyle(it.pg).overflowY);
+        var H2=it.f.offsetHeight,vh2=inP?it.pg.clientHeight:window.innerHeight,D02=Math.min(vh2*0.3,H2*0.45),D2=Math.max(0,H2-1.27*(H2-D02));
         it.pg.style.setProperty('--pu-d',Math.round(D2)+'px');
         clearTimeout(it._t);it._t=setTimeout(function(){it.frozen.forEach(function(el){el.classList.add('pu-hold');});},900);   /* after the page fade-in */
         return;
