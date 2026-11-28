@@ -738,6 +738,9 @@ nav.nav-on-dark .nav-links a::after{background:rgba(255,255,255,0.6);}
   background:linear-gradient(to bottom,color-mix(in srgb,var(--c-accent-tint) 0%,transparent) 0,var(--c-accent-tint) calc(var(--block) * 1.6),var(--c-accent-tint) 100%);}
 .fl-footer.pu-foot{--gfh-f:min(85vh,880px);isolation:isolate;}
 @media(max-width:768px){.fl-footer.pu-foot{--gfh-f:min(70vh,600px,calc((100vw - 32px) * 1.6));}}
+/* slightly darker mask on the brightest photos */
+.ma-card img[src$="carousel-1.jpg"]{filter:saturate(1.1) contrast(1.03) brightness(.8);}
+.pg-float-img img[src$="vanscav.jpg"]{filter:brightness(.8);}
 /* handwriting accent font is always lowercase */
 .about-scrapbook-note,.about-sticker,.pg-sticker,.pg-badge,.ma-cap,.ab-sticky-title,.ab-polaroid figcaption,#trinketsCaption,.ab-note,.ma-hello,.il-text{text-transform:lowercase !important;}
 /* ─── hero scroll arrow: tablet/desktop only ─── */
