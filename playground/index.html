@@ -1260,7 +1260,9 @@ a:not(.sc-card a):hover,a:not(.sc-card a):focus-visible,button:hover,button:focu
 @media(max-width:768px){.ma-hello{font-size:2rem;}}
 @media(min-width:769px){.ma-hello{text-align:center;}}
 /* mobile: About + Playground headings sit lower, clear of the nav */
-@media(max-width:768px){#page-about .ma-wrap,#page-playground .pg-wrap{padding-top:calc(var(--page-top) + var(--space-6)) !important;}}
+@media(max-width:768px){#page-about .ma-wrap,#page-playground .pg-wrap{padding-top:calc(var(--page-top) + var(--space-6)) !important;}
+  #page-about .ma-ring-stage{margin-top:var(--space-10) !important;}
+  #page-about .ma-sec:has(.ma-ring-stage){margin-bottom:var(--space-10) !important;}}
 /* About and Playground headings share the same left edge on every screen */
 #page-about .ma-wrap,#page-playground .pg-wrap{padding-left:var(--gutter) !important;padding-right:var(--gutter) !important;}
 
@@ -2795,6 +2797,10 @@ function baPick(btn,page,panel){
     var w=(parseFloat(getComputedStyle(cards[0]).width)||170)+10,R=w/(2*Math.tan(Math.PI/N));
     for(var i=0;i<N;i++)cards[i].style.transform='rotateY('+(i*360/N)+'deg) translateZ('+R+'px)';
     ring.style.setProperty('--r',R+'px');ring._R=R;ring._sw=stage.clientWidth;
+    if(matchMedia('(max-width:768px)').matches){   /* phones: box hugs the photos so the gaps above/below are true */
+      var tallest=0;for(var t=0;t<N;t++){var rr=cards[t].getBoundingClientRect();if(rr.height>tallest)tallest=rr.height;}
+      if(tallest)stage.style.height=Math.ceil(tallest*1.04+4)+'px';   /* small buffer: a card passing dead-centre is a touch taller */
+    }
   }
   layout();addEventListener('resize',layout);
   stage.addEventListener('pointerdown',function(e){drag=true;lastX=e.clientX;vel=0;stage.classList.add('is-dragging');stage.setPointerCapture(e.pointerId);});
