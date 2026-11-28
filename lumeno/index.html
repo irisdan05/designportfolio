@@ -673,7 +673,7 @@ nav.nav-on-dark .nav-links a::after{background:rgba(255,255,255,0.6);}
 .ma-wrap .ft-ps,.pg-wrap .ft-ps,.cs-page .ft-ps{margin-left:0;margin-right:0;}
 /* pull-up footer: content above freezes once it reaches the bottom edge, footer slides up over it (JS sets --pu) */
 .pu-foot{position:relative;z-index:5;border-radius:var(--r-lg) var(--r-lg) 0 0;box-shadow:0 -14px 32px -18px rgba(36,39,42,.18);}
-.pu-freeze{position:sticky;}
+@media(min-width:769px) and (hover:hover){.pu-freeze{position:sticky;}}
 .fl-footer.pu-foot{overflow-x:clip;display:flex;flex-direction:column;padding-top:var(--block);padding-bottom:0 !important;margin-top:calc(var(--space-14) + var(--space-12)) !important;}
 .fl-footer.pu-foot>.fl-contact-line{margin-bottom:var(--block) !important;}
 .fl-footer.pu-foot>.ft-ps{margin:var(--stack) var(--gutter) 0;text-align:center;}
@@ -1684,10 +1684,13 @@ nav .nav-logo:hover .nav-flower{transform:rotate(-10deg);}
       <p class="cs-eyebrow">Overview</p>
       <h3 style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t4) * 1.1);font-weight:400;color:var(--ink);margin-bottom:var(--space-6);line-height:1.35;">AI studying platform for university students</h3>
       <p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:var(--space-5);">Lumeno is a study platform for university students with AI chat, flashcards, exam mode, summaries, and a digital notebook. However, beta users would consistently flag that the chat was hard to read, especially for people with ADHD or dyslexia.</p>
-      <p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:var(--space-8);">A few weeks into my internship, I was tasked with running an accessibility audit to tackle this issue.</p>
-      <div class="csx-divider" style="border-top:1px solid var(--border);"></div>
+      <p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:0;">A few weeks into my internship, I was tasked with running an accessibility audit to tackle this issue.</p>
+    </div>
+
+    <!-- 02 Problem -->
+    <div class="reveal" style="border-top:1px solid var(--border);padding-top:var(--space-10);margin-bottom:var(--space-11);">
       <p class="cs-eyebrow">Problem</p>
-      <p class="cs-problem" style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:0;">Lumeno's AI chat offers no reading customisation, giving students no way to adapt the features to their needs, leading to difficult and unusable product experiences.</p>
+      <p class="cs-problem">Lumeno's AI chat offers no reading customisation, giving students no way to adapt the features to their needs, leading to difficult and unusable product experiences.</p>
     </div>
 
     <!-- 03 Audit -->
@@ -1740,7 +1743,7 @@ nav .nav-logo:hover .nav-flower{transform:rotate(-10deg);}
     <!-- 04 What we shipped -->
     <div id="cs-s04" class="reveal" style="border-top:1px solid var(--border);padding-top:var(--space-10);margin-bottom:var(--space-10);">
       <p class="cs-eyebrow">Solution</p>
-      <h3 style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t4) * 1.1);font-weight:400;color:var(--ink);margin-bottom:var(--space-6);line-height:1.35;">Solution</h3>
+      <h3 style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t4) * 1.1);font-weight:400;color:var(--ink);margin-bottom:var(--space-6);line-height:1.35;">Users get the control</h3>
       <p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:var(--space-8);">The audit made clear that students had no control over how information was presented to them. The solution was to give that control back directly through in-app features.</p>
 
       <!-- Feature 1: Enlarge text size -->
@@ -1890,7 +1893,7 @@ nav .nav-logo:hover .nav-flower{transform:rotate(-10deg);}
     </div>
 
     <div class="reveal cs-meta-row parpro-meta-row" style="display:flex;gap:var(--space-9);flex-wrap:wrap;justify-content:center;padding:var(--space-5) 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:var(--space-10);">
-      <div><div style="font-family:var(--ff-body);font-size:var(--t6);letter-spacing:var(--tracking);color:var(--purple-text);margin-bottom:var(--space-2);">My Role</div><div style="font-family:var(--ff-body);font-size:var(--t6);color:var(--text);">Project Manager, UI/UX Designer</div></div>
+      <div><div style="font-family:var(--ff-body);font-size:var(--t6);letter-spacing:var(--tracking);color:var(--purple-text);margin-bottom:var(--space-2);">Role</div><div style="font-family:var(--ff-body);font-size:var(--t6);color:var(--text);">Project Manager, UI/UX Designer</div></div>
       <div><div style="font-family:var(--ff-body);font-size:var(--t6);letter-spacing:var(--tracking);color:var(--purple-text);margin-bottom:var(--space-2);">Team</div><div style="font-family:var(--ff-body);font-size:var(--t6);color:var(--text);">Max Lu, Aubrey Ventura, Audrey Sum, Me</div></div>
       <div><div style="font-family:var(--ff-body);font-size:var(--t6);letter-spacing:var(--tracking);color:var(--purple-text);margin-bottom:var(--space-2);">Client</div><div style="font-family:var(--ff-body);font-size:var(--t6);color:var(--text);">Parpro Consulting Ltd.</div></div>
       <div><div style="font-family:var(--ff-body);font-size:var(--t6);letter-spacing:var(--tracking);color:var(--purple-text);margin-bottom:var(--space-2);">Timeline</div><div style="font-family:var(--ff-body);font-size:var(--t6);color:var(--text);">2.5 Days</div></div>
@@ -2062,7 +2065,7 @@ nav .nav-logo:hover .nav-flower{transform:rotate(-10deg);}
 
         <!-- Home page -->
         <div>
-          <p style="font-family:var(--ff-body);font-size:var(--t7);letter-spacing:var(--tracking-caps);text-transform:uppercase;color:var(--text-faint);margin-bottom:var(--space-3);">Home page</p>
+          <p class="cs-eyebrow">Home page</p>
           <div style="display:flex;gap:var(--space-3);margin-bottom:var(--space-5);">
             <button onclick="baPick(this,'home','after')" data-ba="home" data-panel="after" class="ba-tab ba-on">After</button>
             <button onclick="baPick(this,'home','before')" data-ba="home" data-panel="before" class="ba-tab">Before</button>
@@ -2083,7 +2086,7 @@ nav .nav-logo:hover .nav-flower{transform:rotate(-10deg);}
 
         <!-- About us -->
         <div style="border-top:1px solid var(--border);padding-top:var(--space-10);margin-top:var(--space-10);">
-          <p style="font-family:var(--ff-body);font-size:var(--t7);letter-spacing:var(--tracking-caps);text-transform:uppercase;color:var(--text-faint);margin-bottom:var(--space-3);">About Us</p>
+          <p class="cs-eyebrow">About us</p>
           <div style="display:flex;gap:var(--space-3);margin-bottom:var(--space-5);">
             <button onclick="baPick(this,'about','after')" data-ba="about" data-panel="after" class="ba-tab ba-on">After</button>
             <button onclick="baPick(this,'about','before')" data-ba="about" data-panel="before" class="ba-tab">Before</button>
@@ -2104,7 +2107,7 @@ nav .nav-logo:hover .nav-flower{transform:rotate(-10deg);}
 
         <!-- Services -->
         <div style="border-top:1px solid var(--border);padding-top:var(--space-10);margin-top:var(--space-10);">
-          <p style="font-family:var(--ff-body);font-size:var(--t7);letter-spacing:var(--tracking-caps);text-transform:uppercase;color:var(--text-faint);margin-bottom:var(--space-3);">Services</p>
+          <p class="cs-eyebrow">Services</p>
           <div style="display:flex;gap:var(--space-3);margin-bottom:var(--space-5);">
             <button onclick="baPick(this,'services','after')" data-ba="services" data-panel="after" class="ba-tab ba-on">After</button>
             <button onclick="baPick(this,'services','before')" data-ba="services" data-panel="before" class="ba-tab">Before</button>
@@ -2125,7 +2128,7 @@ nav .nav-logo:hover .nav-flower{transform:rotate(-10deg);}
 
         <!-- Resources -->
         <div style="border-top:1px solid var(--border);padding-top:var(--space-10);margin-top:var(--space-10);">
-          <p style="font-family:var(--ff-body);font-size:var(--t7);letter-spacing:var(--tracking-caps);text-transform:uppercase;color:var(--text-faint);margin-bottom:var(--space-3);">Resources</p>
+          <p class="cs-eyebrow">Resources</p>
           <div style="display:flex;gap:var(--space-3);margin-bottom:var(--space-5);">
             <button onclick="baPick(this,'resources','after')" data-ba="resources" data-panel="after" class="ba-tab ba-on">After</button>
             <button onclick="baPick(this,'resources','before')" data-ba="resources" data-panel="before" class="ba-tab">Before</button>
@@ -2146,7 +2149,7 @@ nav .nav-logo:hover .nav-flower{transform:rotate(-10deg);}
 
         <!-- Contact us -->
         <div style="border-top:1px solid var(--border);padding-top:var(--space-10);margin-top:var(--space-10);">
-          <p style="font-family:var(--ff-body);font-size:var(--t7);letter-spacing:var(--tracking-caps);text-transform:uppercase;color:var(--text-faint);margin-bottom:var(--space-3);">Contact Us</p>
+          <p class="cs-eyebrow">Contact us</p>
           <div style="display:flex;gap:var(--space-3);margin-bottom:var(--space-5);">
             <button onclick="baPick(this,'contact','after')" data-ba="contact" data-panel="after" class="ba-tab ba-on">After</button>
             <button onclick="baPick(this,'contact','before')" data-ba="contact" data-panel="before" class="ba-tab">Before</button>
@@ -2887,7 +2890,7 @@ function baPick(btn,page,panel){
     items.forEach(function(it){
       var on=it.pg.classList.contains('active')&&it.f.offsetHeight>0;
       it.frozen.forEach(function(el){el.classList.remove('pu-freeze');el.style.top='';});
-      if(!on||reduce)return;
+      if(!on||reduce||matchMedia('(max-width:768px),(hover:none)').matches)return;   /* phones/touch: footer scrolls in normally (sticky misbehaves in iOS Safari) */
       if(!it.f.style.backgroundColor)it.f.style.backgroundColor=bgOf(it.f.parentElement);
       var inPage=/(auto|scroll)/.test(getComputedStyle(it.pg).overflowY);
       var sc=inPage?it.pg:null, vh=inPage?it.pg.clientHeight:window.innerHeight;
