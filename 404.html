@@ -467,7 +467,7 @@ nav.nav-on-dark .nav-links a::after{background:rgba(255,255,255,0.6);}
 }
 @media(max-width:768px){
   html{overflow-x:hidden;}   /* phones: nothing can widen the layout viewport */
-  body{overflow-x:clip;overflow-y:auto;height:auto;}
+  body{overflow-x:clip;overflow-y:visible;height:auto;}   /* body must not become its own scroller (breaks sticky + momentum scroll) */
   .page{position:relative;inset:auto;overflow:visible;transform:none !important;opacity:1 !important;pointer-events:all !important;padding-bottom:var(--space-11);}
   .page:not(.active){display:none;}
 
@@ -673,7 +673,7 @@ nav.nav-on-dark .nav-links a::after{background:rgba(255,255,255,0.6);}
 .ma-wrap .ft-ps,.pg-wrap .ft-ps,.cs-page .ft-ps{margin-left:0;margin-right:0;}
 /* pull-up footer: content above freezes once it reaches the bottom edge, footer slides up over it (JS sets --pu) */
 .pu-foot{position:relative;z-index:5;border-radius:var(--r-lg) var(--r-lg) 0 0;box-shadow:0 -14px 32px -18px rgba(36,39,42,.18);}
-.pu-freeze{transform:translateY(var(--pu,0px));}
+.pu-freeze{position:sticky;}
 .fl-footer.pu-foot{overflow-x:clip;display:flex;flex-direction:column;padding-top:var(--block);padding-bottom:0 !important;margin-top:calc(var(--space-14) + var(--space-12)) !important;}
 .fl-footer.pu-foot>.fl-contact-line{margin-bottom:var(--block) !important;}
 .fl-footer.pu-foot>.ft-ps{margin:var(--stack) var(--gutter) 0;text-align:center;}
@@ -1029,7 +1029,7 @@ nav .nav-logo{display:block;font-size:var(--fs-display);font-weight:500;letter-s
 .ma-cap small{font-size:.7em;color:var(--c-ink-2);}
 .ma-cap .zh{font-family:"Ma Shan Zheng",var(--ff-hand),cursive;font-size:1.3em;line-height:1;-webkit-font-smoothing:antialiased;}
 .ma-cap .ma-cap-note{margin-top:calc(var(--space-1) * -1);line-height:1.1;}
-.ma-cap .ma-py{text-transform:uppercase !important;font-size:.6em;letter-spacing:.04em;}
+.ma-cap .ma-py{text-transform:lowercase !important;}
 .ma-cap .zh-rt-unused{font-family:var(--ff-hand);font-size:.6em;text-transform:uppercase !important;color:var(--c-ink-2);letter-spacing:.02em;}
 
 /* divider between the bio and Experience, centred in the gap */
@@ -1492,7 +1492,7 @@ nav .nav-logo:hover .nav-flower{transform:rotate(-10deg);}
 
     <section class="ma-sec">
       <div class="ma-who">
-        <figure class="ma-polaroid"><img class="ma-portrait" src="images/irisimg.jpeg" alt="Iris"><figcaption class="ma-cap"><span>iris <small>(the flower + the song)</small></span> <span><span class="zh" lang="zh-Hans">丹枫</span> <small class="ma-py">(dān fēng)</small> <small>= autumn red maples</small></span><span class="ma-cap-note"><small>where &#8220;danna&#8221; comes from</small></span></figcaption></figure>
+        <figure class="ma-polaroid"><img class="ma-portrait" src="images/irisimg.jpeg" alt="Iris"><figcaption class="ma-cap"><span>iris <small>= the flower + the song</small></span> <span><span class="zh" lang="zh-Hans">丹枫</span> <small class="ma-py">(dān fēng)</small> <small>= autumn red maples</small></span><span class="ma-cap-note"><small>where &#8220;danna&#8221; comes from</small></span></figcaption></figure>
         <div class="ma-bio">
           <p>I grew up heavily immersed in competitive music; it taught me professionalism, artistry, and that not being good at something is just part of learning.</p>
           <p>I transitioned into film, where craft met storytelling, and each scene I studied expanded my sense of empathy. That mindset now shapes my design practice: human-first, constantly iterative, and of course, visually purposeful.</p>
@@ -2774,14 +2774,13 @@ function baPick(btn,page,panel){
   var ring=stage.querySelector('.ma-ring'),cards=ring.children,N=cards.length;
   var ang=0,vel=-0.08,drag=false,lastX=0,auto=-0.08;
   function layout(){
-    // phones: size the cards so the whole ring fits inside the photo column, with 45% extra edge space
+    // phones: big cards, ring wider than the screen, so only the front few photos are in frame
     if(matchMedia('(max-width:768px)').matches&&stage.clientWidth){
-      var g=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gutter'))||16,
-          T=stage.clientWidth-2*0.45*g,P=parseFloat(getComputedStyle(stage).perspective)||900,
-          Rt=P*T/(2*P-T),cw=Math.max(40,2*Rt*Math.tan(Math.PI/N)-10);
+      var P=1800,cw=Math.round(stage.clientWidth*0.38),Rp=(cw+10)/(2*Math.tan(Math.PI/N)),mag=P/(P-Rp);
+      stage.style.perspective=P+'px';
       for(var k=0;k<N;k++){var cs=cards[k].style;cs.width=cw+'px';cs.height=cw*1.4+'px';cs.left=-cw/2+'px';cs.top=-cw*0.7+'px';}
-      stage.style.height=Math.round(cw*1.4+8)+'px';
-    }else{for(var k2=0;k2<N;k2++)cards[k2].removeAttribute('style');stage.style.height='';}
+      stage.style.height=Math.round(cw*1.4*mag+16)+'px';
+    }else{for(var k2=0;k2<N;k2++)cards[k2].removeAttribute('style');stage.style.height='';stage.style.perspective='';}
     var w=(parseFloat(getComputedStyle(cards[0]).width)||170)+10,R=w/(2*Math.tan(Math.PI/N));
     for(var i=0;i<N;i++)cards[i].style.transform='rotateY('+(i*360/N)+'deg) translateZ('+R+'px)';
     ring.style.setProperty('--r',R+'px');ring._R=R;ring._sw=stage.clientWidth;
@@ -2870,40 +2869,53 @@ function baPick(btn,page,panel){
 })();
 </script>
 <script>
+/* pull-up footer: content above sticks once its last row has scrolled up, and the footer slides over it.
+   Done with position:sticky (offsets computed on layout, never on scroll) so the browser scrolls it smoothly. */
 (function(){
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   function bgOf(el){while(el&&el!==document.documentElement){var c=getComputedStyle(el).backgroundColor;if(c&&c!=='transparent'&&!/rgba\([^)]*,\s*0\)/.test(c)&&!(el.classList&&el.classList.contains('page')&&el.classList.contains('cs-page')))return c;el=el.parentElement;}return getComputedStyle(document.body).backgroundColor;}
   var items=[];
   document.querySelectorAll('.fl-footer,.page-footer').forEach(function(f){
     var pg=f.closest('.page');if(!pg)return;
     f.classList.add('pu-foot');
     var frozen=[],node=f;
-    while(node&&node!==pg){var sib=node.previousElementSibling;while(sib){if(!/^(SCRIPT|STYLE)$/.test(sib.tagName)&&!/fixed|sticky/.test(getComputedStyle(sib).position))frozen.push(sib);sib=sib.previousElementSibling;}node=node.parentElement;}
-    frozen.forEach(function(el){el.classList.add('pu-freeze');});
+    while(node&&node!==pg){var sib=node.previousElementSibling;while(sib){if(!/^(SCRIPT|STYLE)$/.test(sib.tagName)&&!/fixed|sticky|absolute/.test(getComputedStyle(sib).position))frozen.push(sib);sib=sib.previousElementSibling;}node=node.parentElement;}
     items.push({f:f,pg:pg,frozen:frozen});
   });
-  function update(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function topIn(el,scroller){var y=0;while(el&&el!==scroller){y+=el.offsetTop;el=el.offsetParent;}return y;}
+  function layout(){
     items.forEach(function(it){
-      var on=it.pg.classList.contains('active');
-      if(on&&!it.f.style.backgroundColor)it.f.style.backgroundColor=bgOf(it.f.parentElement);
-      var cur=parseFloat(it.f.dataset.pu||0);
-      var top=it.f.getBoundingClientRect().top;                       /* footer itself is never translated */
-      var vb=Math.min(window.innerHeight,it.pg.getBoundingClientRect().bottom);
-      var H=it.f.offsetHeight,D0=Math.min(window.innerHeight*0.3,H*0.45);   /* scroll normally this far past the last row before the footer takes over */
-      var D=Math.max(0,H-1.27*(H-D0));   /* footer pulls up 27% further over the content */
-      var p=(on&&it.f.offsetHeight>0)?Math.max(0,vb-top-D):0;   /* hidden footers never pull */
-      var gw=it.f.querySelector('.gf-wrap');
-      if(on&&it.f.offsetHeight>0&&gw&&gw.getBoundingClientRect().top<window.innerHeight*0.8)it.f.classList.add('grow');
-      if(Math.abs(p-cur)<.5)return;
-      it.f.dataset.pu=p;
-      it.frozen.forEach(function(el){el.style.setProperty('--pu',p.toFixed(1)+'px');});
+      var on=it.pg.classList.contains('active')&&it.f.offsetHeight>0;
+      it.frozen.forEach(function(el){el.classList.remove('pu-freeze');el.style.top='';});
+      if(!on||reduce)return;
+      if(!it.f.style.backgroundColor)it.f.style.backgroundColor=bgOf(it.f.parentElement);
+      var inPage=/(auto|scroll)/.test(getComputedStyle(it.pg).overflowY);
+      var sc=inPage?it.pg:null, vh=inPage?it.pg.clientHeight:window.innerHeight;
+      var H=it.f.offsetHeight,D0=Math.min(vh*0.3,H*0.45),D=Math.max(0,H-1.27*(H-D0));
+      var S0=topIn(it.f,sc)-(vh-D);              /* scroll position where the content stops moving */
+      var tops=it.frozen.map(function(el){return topIn(el,sc)-S0;});
+      it.frozen.forEach(function(el,i){el.style.top=tops[i].toFixed(1)+'px';el.classList.add('pu-freeze');});
     });
   }
-  var q=false;function tick(){if(!q){q=true;requestAnimationFrame(function(){q=false;update();});}}
-  document.querySelectorAll('.page').forEach(function(pg){pg.addEventListener('scroll',update,{passive:true});});
-  window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',tick);
-  new MutationObserver(tick).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
-  update();
+  /* the flower grows once it scrolls into view (cheap check, removed once every flower has grown) */
+  function growCheck(){
+    items.forEach(function(it){
+      if(it.f.classList.contains('grow')||!it.pg.classList.contains('active'))return;
+      var gw=it.f.querySelector('.gf-wrap');
+      if(gw&&it.f.offsetHeight>0&&gw.getBoundingClientRect().top<window.innerHeight*0.8)it.f.classList.add('grow');
+    });
+  }
+  var q=false;function relayout(){if(!q){q=true;requestAnimationFrame(function(){q=false;layout();growCheck();});}}
+  document.querySelectorAll('.page').forEach(function(pg){
+    pg.addEventListener('scroll',growCheck,{passive:true});
+    new MutationObserver(relayout).observe(pg,{attributes:true,attributeFilter:['class']});
+  });
+  window.addEventListener('scroll',growCheck,{passive:true});
+  var lw=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth!==lw){lw=window.innerWidth;relayout();}});
+  window.addEventListener('load',relayout);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(relayout);
+  if(window.ResizeObserver){var ro=new ResizeObserver(relayout);items.forEach(function(it){ro.observe(it.f);it.frozen.forEach(function(el){ro.observe(el);});});}
+  layout();growCheck();
 })();
 </script>
 <script>
