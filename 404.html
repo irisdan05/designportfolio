@@ -999,10 +999,10 @@ nav .nav-logo{display:block;font-size:var(--fs-display);font-weight:500;letter-s
 
 /* purple dot cursor */
 #cursor,#cursorRing{display:none !important;}
-.fl-cursor{position:fixed;left:0;top:0;width:18px;height:18px;border-radius:9px;background:var(--c-accent-bright);pointer-events:none;z-index:10000;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;opacity:0;transition:transform .45s var(--ease-bounce),width .35s var(--ease),height .35s var(--ease),background-color .25s,border-radius .35s,opacity .2s;}
+.fl-cursor{position:fixed;left:0;top:0;width:18px;height:18px;border-radius:9px;background:var(--c-accent-bright);pointer-events:none;z-index:10000;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;opacity:0;transition:transform .45s var(--ease-bounce),width .35s var(--ease),height .35s var(--ease),background-color .25s,border-radius .35s,opacity .2s,box-shadow .25s;}
 .fl-cursor span{font-size:var(--fs-xs);font-weight:400;letter-spacing:var(--tracking);line-height:1.2;color:var(--c-accent);text-align:center;white-space:nowrap;opacity:0;transform:scale(.6);transition:opacity .2s,transform .3s;}
 .fl-cursor.is-on{opacity:1;}
-.fl-cursor.is-hover{background:var(--c-iris-petal);}
+.fl-cursor.is-hover{width:30px;height:30px;border-radius:15px;background:transparent;box-shadow:inset 0 0 0 1.5px var(--c-accent-bright);}
 @media(prefers-reduced-motion:reduce){.fl-cursor{transition:opacity .2s;}}
 .fl-cursor.is-link{width:46px;height:30px;background:transparent;opacity:1;}
 .fl-eyes{position:absolute;left:50%;top:50%;width:46px;height:30px;transform:translate(-50%,-50%) scale(.4);opacity:0;transition:opacity .15s,transform .3s cubic-bezier(.3,1.6,.5,1);overflow:visible;}
@@ -2898,7 +2898,7 @@ function baPick(btn,page,panel){
     items.forEach(function(it){
       var on=it.pg.classList.contains('active')&&it.f.offsetHeight>0;
       it.frozen.forEach(function(el){el.classList.remove('pu-freeze');el.style.top='';});
-      if(!on||reduce)return;
+      if(!on||reduce){if(it._held||it._t){clearTimeout(it._t);it._t=0;it._held=false;it.frozen.forEach(function(el){el.classList.remove('pu-hold');});}return;}
       if(!it.f.style.backgroundColor)it.f.style.backgroundColor=bgOf(it.f.parentElement);
       if(true){   /* all screens: scroll-driven hold (sticky mis-pinned sections when layout shifted) */
         /* phones/touch: no sticky (iOS Safari mis-pins it). A scroll-driven CSS animation holds the content still instead;
@@ -2906,7 +2906,7 @@ function baPick(btn,page,panel){
         var inP=/(auto|scroll)/.test(getComputedStyle(it.pg).overflowY);
         var H2=it.f.offsetHeight,vh2=inP?it.pg.clientHeight:window.innerHeight,D02=Math.min(vh2*0.3,H2*0.45),D2=Math.max(0,H2-1.27*(H2-D02));
         it.pg.style.setProperty('--pu-d',Math.round(D2)+'px');
-        clearTimeout(it._t);it._t=setTimeout(function(){it.frozen.forEach(function(el){el.classList.add('pu-hold');});},900);   /* after the page fade-in */
+        if(!it._held){clearTimeout(it._t);it._t=setTimeout(function(){it._held=true;it.frozen.forEach(function(el){el.classList.add('pu-hold');});},900);}   /* once, after the page fade-in; later relayouts only update --pu-d (re-adding would replay the fade) */
         return;
       }
       it.frozen.forEach(function(el){el.classList.remove('pu-hold');});
