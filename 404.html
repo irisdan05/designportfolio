@@ -742,7 +742,7 @@ nav.nav-on-dark .nav-links a::after{background:rgba(255,255,255,0.6);}
 .ma-card img[src$="carousel-1.jpg"]{filter:saturate(1.1) contrast(1.03) brightness(.8);}
 .pg-float-img img[src$="vanscav.jpg"]{filter:brightness(.8);}
 /* handwriting accent font is always lowercase */
-.about-scrapbook-note,.about-sticker,.pg-sticker,.pg-badge,.ma-cap,.ab-sticky-title,.ab-polaroid figcaption,#trinketsCaption,.ab-note,.ma-hello,.il-text{text-transform:lowercase !important;}
+.about-scrapbook-note,.about-sticker,.pg-sticker,.pg-badge,.ma-cap,.ma-meet,.ab-sticky-title,.ab-polaroid figcaption,#trinketsCaption,.ab-note,.ma-hello,.il-text{text-transform:lowercase !important;}
 /* ─── hero scroll arrow: tablet/desktop only ─── */
 .hero-scroll-arrow{pointer-events:none;}
 @media(min-width:769px){
@@ -1259,6 +1259,9 @@ a:not(.sc-card a):hover,a:not(.sc-card a):focus-visible,button:hover,button:focu
 .ma-hello{font-family:var(--ff-hand);font-weight:400;font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.1;letter-spacing:var(--tracking);color:var(--c-ink);margin:0;}
 @media(max-width:768px){.ma-hello{font-size:2rem;}}
 @media(min-width:769px){.ma-hello{text-align:center;}}
+/* bio section header, handwritten */
+.ma-meet{font-family:var(--ff-hand);font-weight:400;font-size:var(--fs-h2);line-height:1.1;color:var(--c-ink);margin:0 0 var(--stack);}
+@media(max-width:768px){.ma-meet{font-size:var(--fs-xl);}}
 /* mobile: About + Playground headings sit lower, clear of the nav */
 @media(max-width:768px){#page-about .ma-wrap,#page-playground .pg-wrap{padding-top:calc(var(--page-top) + var(--space-6)) !important;}
   #page-about .ma-ring-stage{margin-top:var(--space-10) !important;}
@@ -1504,6 +1507,7 @@ nav .nav-logo:hover .nav-flower{transform:rotate(-10deg);}
       <div class="ma-who">
         <figure class="ma-polaroid"><img class="ma-portrait" src="images/irisimg.jpeg" alt="Iris"><figcaption class="ma-cap"><span>iris <small>= the flower + the song</small></span> <span><span class="zh" lang="zh-Hans">丹枫</span> <small class="ma-py">(dān fēng)</small> <small>= autumn red maples</small></span><span class="ma-cap-note"><small>where &#8220;danna&#8221; comes from</small></span></figcaption></figure>
         <div class="ma-bio">
+          <h2 class="ma-meet">Nice to meet you!</h2>
           <p>I grew up heavily immersed in competitive music; it taught me professionalism, artistry, and that not being good at something is just part of learning.</p>
           <p>I transitioned into film, where craft met storytelling, and each scene I studied expanded my sense of empathy. That mindset now shapes my design practice: human-first, constantly iterative, and of course, visually purposeful.</p>
           <p>Lately, I&#8217;ve helped a startup scale to 7 figures in 8 months and designed content for creators with 1M+ followers.</p>
