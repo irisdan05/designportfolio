@@ -677,7 +677,7 @@ nav.nav-on-dark .nav-links a::after{background:rgba(255,255,255,0.6);}
 @supports (animation-timeline:view()){
   .page{timeline-scope:--pu;}
   .pu-foot{view-timeline-name:--pu;}
-  .page.active .pu-hold.pu-hold.pu-hold,.page .pu-hold.pu-hold.pu-hold{animation:pu-hold linear both;animation-timeline:--pu;animation-range:cover var(--pu-d,0px) cover calc(var(--pu-d,0px) + 4000px);}
+  .page.active .pu-hold.pu-hold.pu-hold,.page .pu-hold.pu-hold.pu-hold{will-change:transform;animation:pu-hold linear both;animation-timeline:--pu;animation-range:cover var(--pu-d,0px) cover calc(var(--pu-d,0px) + 4000px);}
 }
 .fl-footer.pu-foot{overflow-x:clip;display:flex;flex-direction:column;padding-top:var(--block);padding-bottom:0 !important;margin-top:calc(var(--space-14) + var(--space-12)) !important;}
 .fl-footer.pu-foot>.fl-contact-line{margin-bottom:var(--block) !important;}
@@ -693,10 +693,10 @@ nav.nav-on-dark .nav-links a::after{background:rgba(255,255,255,0.6);}
 /* footer: the iris grows from the bottom edge once the footer pulls up (JS adds .grow) */
 .gf-wrap{position:relative;z-index:0;align-self:center;margin:max(calc(var(--block) - var(--gfh) * .07),calc(var(--space-2) + var(--gfh) * .02)) 0 0;}   /* lifted, then 10% back down; petals never reach the links row */
 .fl-footer.pu-foot>.fl-contact-line,.fl-footer.pu-foot>.fl-bottom{position:relative;z-index:1;}
-.gf{position:relative;display:block;height:min(85vh,880px);width:auto;aspect-ratio:1/2;color:var(--c-ink);pointer-events:none;overflow:visible;}
+.gf{position:relative;display:block;height:min(85svh,880px);width:auto;aspect-ratio:1/2;color:var(--c-ink);pointer-events:none;overflow:visible;}
 /* handwritten nudge above the flower head (all screens) */
-.gf-wrap{--gfh:min(85vh,880px);}
-@media(max-width:768px){.gf-wrap{--gfh:min(70vh,600px,calc((100vw - 32px) * 1.6));}}   /* jar always fits the phone width */
+.gf-wrap{--gfh:min(85svh,880px);}
+@media(max-width:768px){.gf-wrap{--gfh:min(70svh,600px,calc((100vw - 32px) * 1.6));}}   /* jar always fits the phone width */
 .gf-tap{display:flex;align-items:center;gap:4px;position:absolute;z-index:2;top:calc(var(--gfh) * .19);right:84%;left:auto;
   font-family:var(--ff-hand);font-size:var(--fs-xl);color:var(--c-ink-2);white-space:nowrap;text-align:right;transform:rotate(-6deg);opacity:0;transition:opacity .6s 2.2s;pointer-events:none;}
 .gf-tap{align-items:flex-start !important;}
@@ -736,8 +736,8 @@ nav.nav-on-dark .nav-links a::after{background:rgba(255,255,255,0.6);}
 .fl-footer.pu-foot::after{content:"";position:absolute;left:0;right:0;bottom:0;z-index:-1;pointer-events:none;border-radius:inherit;
   height:calc(var(--gfh-f) + var(--space-14));
   background:linear-gradient(to bottom,color-mix(in srgb,var(--c-accent-tint) 0%,transparent) 0,var(--c-accent-tint) calc(var(--block) * 1.6),var(--c-accent-tint) 100%);}
-.fl-footer.pu-foot{--gfh-f:min(85vh,880px);isolation:isolate;}
-@media(max-width:768px){.fl-footer.pu-foot{--gfh-f:min(70vh,600px,calc((100vw - 32px) * 1.6));}}
+.fl-footer.pu-foot{--gfh-f:min(85svh,880px);isolation:isolate;}
+@media(max-width:768px){.fl-footer.pu-foot{--gfh-f:min(70svh,600px,calc((100vw - 32px) * 1.6));}}
 /* slightly darker mask on the brightest photos */
 .ma-card img[src$="carousel-1.jpg"]{filter:saturate(1.1) contrast(1.03) brightness(.8);}
 .pg-float-img img[src$="vanscav.jpg"]{filter:brightness(.8);}
@@ -2904,6 +2904,7 @@ function baPick(btn,page,panel){
     items.push({f:f,pg:pg,frozen:frozen});
   });
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var _svh=0,_svw=0;function stableVH(){if(!_svh||window.innerWidth!==_svw){_svw=window.innerWidth;_svh=document.documentElement.clientHeight||window.innerHeight;}return _svh;}   /* ignores the mobile toolbar sliding in/out */
   function topIn(el,scroller){var y=0;while(el&&el!==scroller){y+=el.offsetTop;el=el.offsetParent;}return y;}
   function layout(){
     items.forEach(function(it){
@@ -2915,7 +2916,7 @@ function baPick(btn,page,panel){
         /* phones/touch: no sticky (iOS Safari mis-pins it). A scroll-driven CSS animation holds the content still instead;
            it runs on the browser's compositor, so nothing is computed while scrolling. Unsupported browsers just scroll normally. */
         var inP=/(auto|scroll)/.test(getComputedStyle(it.pg).overflowY);
-        var H2=it.f.offsetHeight,vh2=inP?it.pg.clientHeight:window.innerHeight,D02=Math.min(vh2*0.3,H2*0.45),D2=Math.max(0,H2-1.27*(H2-D02));
+        var H2=it.f.offsetHeight,vh2=inP?it.pg.clientHeight:stableVH(),D02=Math.min(vh2*0.3,H2*0.45),D2=Math.max(0,H2-1.27*(H2-D02));
         var dv=Math.round(D2)+'px';if(it.pg.style.getPropertyValue('--pu-d')!==dv)it.pg.style.setProperty('--pu-d',dv);   /* only touch styles when the value really changes */
         if(!it._held){clearTimeout(it._t);it._t=setTimeout(function(){it._held=true;it.frozen.forEach(function(el){el.classList.add('pu-hold');});},900);}   /* once, after the page fade-in; later relayouts only update --pu-d (re-adding would replay the fade) */
         return;
