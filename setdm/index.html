@@ -741,6 +741,8 @@ nav.nav-on-dark .nav-links a::after{background:rgba(255,255,255,0.6);}
 /* slightly darker mask on the brightest photos */
 .ma-card img[src$="carousel-1.jpg"]{filter:saturate(1.1) contrast(1.03) brightness(.8);}
 .pg-float-img img[src$="vanscav.jpg"]{filter:brightness(.8);}
+/* hero tagline: even line lengths, no lone last word on phones */
+.fl-statement{text-wrap:balance;}
 /* handwriting accent font is always lowercase */
 .about-scrapbook-note,.about-sticker,.pg-sticker,.pg-badge,.ma-cap,.ab-sticky-title,.ab-polaroid figcaption,#trinketsCaption,.ab-note,.ma-hello,.il-text{text-transform:lowercase !important;}
 /* ─── hero scroll arrow: tablet/desktop only ─── */
@@ -1369,7 +1371,7 @@ nav .nav-logo:hover .nav-flower{transform:rotate(-10deg);}
 <!-- HOME -->
 <div class="page active" id="page-home">
   <section class="fl-hero">
-    <h1 class="fl-statement">Iris is a product designer and cognitive<br class="fl-br"> scientist who works through thoughtful<br class="fl-br"> experimentation.</h1>
+    <h1 class="fl-statement">Iris designs products grounded in<br class="fl-br"> cognitive science and visual craft.</h1>
     <p class="fl-sub">Studying <a class="fl-cogs" href="https://cogsys.ubc.ca/" target="_blank" rel="noopener noreferrer"><span class="fl-cogs-s">COGS</span><span class="fl-cogs-l">Cognitive Systems (HCI)</span></a> @ UBC, <span style="white-space:nowrap">designing @ <a class="fl-cogs" href="https://icics.ubc.ca/" target="_blank" rel="noopener noreferrer" style="--open:32em;--pl:.318em"><span class="fl-cogs-s">ICICS</span><span class="fl-cogs-l">Institute for Computing, Information, and Cognitive Systems</span></a></span></p>
     <script>(function(){var cs=document.querySelectorAll('.fl-cogs');cs.forEach(function(c){c.addEventListener('click',function(e){e.stopPropagation();if((!matchMedia('(hover:hover)').matches||document.documentElement.classList.contains('cogs-tap'))&&!c.classList.contains('open')){e.preventDefault();cs.forEach(function(o){o.classList.remove('open');});c.classList.add('open');}});});document.addEventListener('click',function(){cs.forEach(function(c){c.classList.remove('open');});});})();</script>
   </section>
