@@ -24,7 +24,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&text=%E4%B8%B9%E6%9E%AB&display=swap" rel="stylesheet">
 <style>
 @font-face{
@@ -743,23 +742,8 @@ nav.nav-on-dark .nav-links a::after{background:rgba(255,255,255,0.6);}
 .pg-float-img img[src$="vanscav.jpg"]{filter:brightness(.8);}
 /* hero tagline: even line lengths, no lone last word on phones */
 .fl-statement{text-wrap:balance;}
-/* heading font: DT Nightingale (self-hosted, OFL) */
-@font-face{font-family:"DT Nightingale";src:url("fonts/DTNightingale-Light.otf") format("opentype"),url("fonts/DTNightingale-Light.ttf") format("truetype");font-weight:300 400;font-display:swap;}
-:root{--ff-head:"DT Nightingale",Georgia,serif;--ff-mono:"DM Mono",ui-monospace,"SF Mono",Menlo,monospace;}
-.fl-statement,.fl-contact-line,.about-label,.nf-title,
-.cs-page h2,.cs-page h3,.cs-hero-top h2,
-.footer-cta,.cs-problem,.cs-pager-link,.pg-lightbox-title,
-nav .nav-links a,#page-home .sc-title{font-family:var(--ff-head) !important;font-weight:300 !important;}
-/* small labels: DM Mono Light, uppercase, letter-spaced (serif + sans + mono rhythm) */
-.fl-top{font-family:var(--ff-mono) !important;font-weight:300 !important;text-transform:uppercase !important;letter-spacing:.08em !important;font-size:var(--fs-xs) !important;}
-/* case study section eyebrows: display serif, light, sentence case, accent (giangs.art-style) */
-#page-about .ma-label.ma-label,#page-about .ma-facts-h.ma-facts-h,.cs-eyebrow,.cs-page .cs-meta-row>div>div:first-child:first-child,.cs-page.cs-page .cs-hero-top.cs-hero-top>div:first-child>span{font-family:var(--ff-head) !important;font-weight:300 !important;font-size:var(--fs-sm) !important;line-height:1.3 !important;text-transform:none !important;letter-spacing:0 !important;color:var(--c-accent) !important;}
-/* body text: Helvetica Neue Light pairs with Nightingale Light (falls back to regular where Light isn't installed) */
-body{font-weight:300;}
-p,li,dd,.ma-bio p,.cs-page p,.fl-sub,.ma-d,.ma-t,.ma-y,.sc-meta{font-weight:300;}
-strong,b{font-weight:500;}
-/* About bio header: a real heading in Nightingale, not an eyebrow */
-#page-about .ma-meet.ma-meet{font-family:var(--ff-head);font-weight:300;font-size:var(--fs-h2);line-height:1.2;letter-spacing:0;text-transform:none;color:var(--c-ink);margin:0 0 var(--stack);}
+/* phones: hero text anchored to the top, so expanding COGS/ICICS grows downward instead of jolting the heading up */
+@media(max-width:768px){#page-home .fl-hero{align-content:start !important;min-height:0 !important;padding-top:calc(var(--page-top) + var(--space-11)) !important;padding-bottom:var(--space-8) !important;}}
 /* handwriting accent font is always lowercase */
 .about-scrapbook-note,.about-sticker,.pg-sticker,.pg-badge,.ma-cap,.ab-sticky-title,.ab-polaroid figcaption,#trinketsCaption,.ab-note,.ma-hello,.il-text{text-transform:lowercase !important;}
 /* ─── hero scroll arrow: tablet/desktop only ─── */
