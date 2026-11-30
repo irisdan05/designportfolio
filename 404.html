@@ -24,6 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&text=%E4%B8%B9%E6%9E%AB&display=swap" rel="stylesheet">
 <style>
 @font-face{
@@ -743,6 +744,21 @@ nav.nav-on-dark .nav-links a::after{background:rgba(255,255,255,0.6);}
 .pg-float-img img[src$="vanscav.jpg"]{filter:brightness(.8);}
 /* hero tagline: even line lengths, no lone last word on phones */
 .fl-statement{text-wrap:balance;}
+/* heading font: DT Nightingale (self-hosted, OFL) */
+@font-face{font-family:"DT Nightingale";src:url("fonts/DTNightingale-Light.otf") format("opentype"),url("fonts/DTNightingale-Light.ttf") format("truetype");font-weight:300 400;font-display:swap;}
+:root{--ff-head:"DT Nightingale",Georgia,serif;--ff-mono:"DM Mono",ui-monospace,"SF Mono",Menlo,monospace;}
+.fl-statement,.fl-contact-line,.about-label,.nf-title,
+.cs-page h2,.cs-page h3,.cs-hero-top h2,
+.footer-cta,.cs-problem,.cs-pager-link,.pg-lightbox-title,
+nav .nav-links a,#page-home .sc-title{font-family:var(--ff-head) !important;font-weight:300 !important;}
+/* small labels: DM Mono Light, uppercase, letter-spaced (serif + sans + mono rhythm) */
+.fl-top{font-family:var(--ff-mono) !important;font-weight:300 !important;text-transform:uppercase !important;letter-spacing:.08em !important;font-size:var(--fs-xs) !important;}
+/* case study section eyebrows: display serif, light, sentence case, accent (giangs.art-style) */
+#page-about .ma-label.ma-label,#page-about .ma-facts-h.ma-facts-h,#page-about .ma-meet.ma-meet,.cs-eyebrow,.cs-page .cs-meta-row>div>div:first-child:first-child,.cs-page.cs-page .cs-hero-top.cs-hero-top>div:first-child>span{font-family:var(--ff-head) !important;font-weight:300 !important;font-size:var(--fs-sm) !important;line-height:1.3 !important;text-transform:none !important;letter-spacing:0 !important;color:var(--c-accent) !important;}
+/* body text: Helvetica Neue Light pairs with Nightingale Light (falls back to regular where Light isn't installed) */
+body{font-weight:300;}
+p,li,dd,.ma-bio p,.cs-page p,.fl-sub,.ma-d,.ma-t,.ma-y,.sc-meta{font-weight:300;}
+strong,b{font-weight:500;}
 /* handwriting accent font is always lowercase */
 .about-scrapbook-note,.about-sticker,.pg-sticker,.pg-badge,.ma-cap,.ab-sticky-title,.ab-polaroid figcaption,#trinketsCaption,.ab-note,.ma-hello,.il-text{text-transform:lowercase !important;}
 /* ─── hero scroll arrow: tablet/desktop only ─── */
@@ -1776,7 +1792,7 @@ nav .nav-logo:hover .nav-flower{transform:rotate(-10deg);}
 
       <!-- Add-on features -->
       <div style="border-top:1px solid var(--border);padding-top:var(--space-10);margin-top:var(--space-10);">
-        <h3 style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t4) * 1.1);font-weight:400;color:var(--ink);margin-bottom:var(--space-6);line-height:1.35;">Additional Features</h3>
+        <p class="cs-eyebrow">Add-on features</p>
         <div class="lumeno-addl-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6);">
           <div style="background:var(--bg2);border-radius:var(--r-md);padding:var(--space-6) var(--space-6);">
             <p style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t6) * 1.1);font-weight:400;color:var(--ink);margin-bottom:var(--space-2);">Speech to text</p>
@@ -1804,7 +1820,7 @@ nav .nav-logo:hover .nav-flower{transform:rotate(-10deg);}
         <a href="#" data-page="parpro" class="cs-pager-link">Parpro Consulting Ltd. &#8250;</a>
       </div>
       <div class="page-footer" style="padding-left:0;padding-right:0;">
-        <p class="footer-cta">Don't be a stranger. Reach out!</p>
+        <p class="footer-cta">Don&#8217;t be a stranger! Get in touch.</p>
         <div class="footer-bottom">
           <div class="footer-links">
             <a href="mailto:irisdanna05@gmail.com"><span class="arr">→</span> Email</a>
@@ -1876,7 +1892,7 @@ nav .nav-logo:hover .nav-flower{transform:rotate(-10deg);}
         <a href="#" data-page="lumeno" class="cs-pager-link">Lumeno AI &#8250;</a>
       </div>
       <div class="page-footer" style="padding-left:0;padding-right:0;">
-        <p class="footer-cta">Don't be a stranger. Reach out!</p>
+        <p class="footer-cta">Don&#8217;t be a stranger! Get in touch.</p>
         <div class="footer-bottom">
           <div class="footer-links">
             <a href="mailto:irisdanna05@gmail.com"><span class="arr">→</span> Email</a>
@@ -1952,7 +1968,7 @@ nav .nav-logo:hover .nav-flower{transform:rotate(-10deg);}
       </div>
 
       <!-- Main pain points -->
-      <h3 style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t4) * 1.1);font-weight:400;color:var(--ink);margin-bottom:var(--space-6);line-height:1.35;">The main pain points our users had</h3>
+      <p class="cs-eyebrow">Main pain points</p>
       <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-6);margin-bottom:var(--space-8);">
         <div>
           <p style="font-family:var(--ff-body);font-size:var(--t6);font-weight:500;color:var(--ink);margin-bottom:var(--space-2);">🤔 Where do I go?</p>
@@ -2222,7 +2238,7 @@ nav .nav-logo:hover .nav-flower{transform:rotate(-10deg);}
         <a href="#" data-page="setdm" class="cs-pager-link">SetDM AI &#8250;</a>
       </div>
       <div class="page-footer" style="padding-left:0;padding-right:0;">
-        <p class="footer-cta">Don't be a stranger. Reach out!</p>
+        <p class="footer-cta">Don&#8217;t be a stranger! Get in touch.</p>
         <div class="footer-bottom">
           <div class="footer-links">
             <a href="mailto:irisdanna05@gmail.com"><span class="arr">→</span> Email</a>
