@@ -2904,13 +2904,14 @@ html body .cs-page .csx-panel>.reveal:has(+div>.cs-pager)>:last-child{padding-bo
 @media(max-width:420px){html body #page-playground .fj-top .fj-ico:not(.fj-ico-on){display:none;}}
 @media(max-width:374px){html body #page-playground .fj-top .fj-av{display:none;}html body #page-playground .fj-top .fj-share{margin-left:6px;}}
 
-/* ══ desktop side column, Brian style: one size, one font; grey prose, ink for the name and links ══ */
-@media(min-width:1101px){
+/* ══ side column / mobile intro, Brian style: one size, one font; grey prose, ink for the name and links ══ */
+@media all{
   html body :is(#page-home,#page-about,#page-playground) .fl-hero .fl-statement.fl-statement,
   html body :is(#page-home,#page-about,#page-playground) .fl-hero .fl-statement .fl-l{font-family:var(--ff-body) !important;font-size:15px !important;font-weight:400 !important;line-height:1.55 !important;letter-spacing:0 !important;color:var(--c-ink-2) !important;}
   html body :is(#page-home,#page-about,#page-playground) .fl-hero .fl-statement .fl-l{display:inline !important;}
   html body :is(#page-home,#page-about,#page-playground) .fl-hero .fl-statement .fl-name{color:var(--c-ink);}
 }
+@media(max-width:1100px){html body #page-home .fl-hero .fl-sub.fl-sub-list,html body #page-home .fl-hero .fl-sub.fl-sub-list>span{font-size:15px !important;line-height:1.55 !important;}}
 </style>
 </head>
 <body data-view="home">
