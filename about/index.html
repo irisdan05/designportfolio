@@ -5008,12 +5008,9 @@ document.addEventListener('click',function(e){
     setTimeout(function(){f.animate([{opacity:1},{opacity:0}],{duration:900,fill:'forwards'}).onfinish=function(){f.remove();};},calm?1500:(t.classList.contains('m-toy')?2300:7000));
     document.dispatchEvent(new Event('fl-cursor-refresh'));
     if(!t.querySelector('.sbt-petal:not(.gone)')){
-      t._regrowing=true;t.dataset.oops='pending';t.setAttribute('aria-label','The flower is regrowing');
+      /* bare for good: no regrowing until the page is reloaded */
+      t._regrowing=true;t.dataset.oops='pending';t.setAttribute('aria-label','The flower has no petals left');
       setTimeout(function(){t.dataset.oops='done';document.dispatchEvent(new Event('fl-cursor-refresh'));},1000);
-      setTimeout(function(){t.querySelectorAll('.sbt-petal').forEach(function(q){q.classList.remove('gone');q.classList.remove('regrow');
-          /* script-run grow with no fill: whatever happens, the petal ends at its normal, visible style */
-          if(!calm&&q.animate){try{q.animate([{transform:'scale(0)',opacity:0},{transform:'scale(1.08)',opacity:1,offset:.7},{transform:'none',opacity:1}],{duration:550,easing:'ease-out'});}catch(err){}}});
-        t._regrowing=false;delete t.dataset.oops;t.setAttribute('aria-label','Pull a petal off the flower');document.dispatchEvent(new Event('fl-cursor-refresh'));},3400);
     }
   });
 })();
