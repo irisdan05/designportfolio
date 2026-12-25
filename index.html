@@ -2770,6 +2770,9 @@ body .gl-tri{display:inline-block;width:.62em;height:.62em;vertical-align:-.02em
 
 /* light only: no theme switch */
 html body .dock-theme{display:none !important;}
+
+/* flower petals grow from the centre of the bloom */
+body .sb-toy .sbt-petal{transform-box:view-box;transform-origin:12px 13.5px;}
 </style>
 </head>
 <body data-view="home">
@@ -5002,7 +5005,9 @@ document.addEventListener('click',function(e){
     if(!t.querySelector('.sbt-petal:not(.gone)')){
       t._regrowing=true;t.dataset.oops='pending';t.setAttribute('aria-label','The flower is regrowing');
       setTimeout(function(){t.dataset.oops='done';document.dispatchEvent(new Event('fl-cursor-refresh'));},1000);
-      setTimeout(function(){t.querySelectorAll('.sbt-petal').forEach(function(q){q.classList.remove('gone');q.classList.remove('regrow');void q.getBoundingClientRect();q.classList.add('regrow');});
+      setTimeout(function(){t.querySelectorAll('.sbt-petal').forEach(function(q){q.classList.remove('gone');q.classList.remove('regrow');
+          /* script-run grow with no fill: whatever happens, the petal ends at its normal, visible style */
+          if(!calm&&q.animate){try{q.animate([{transform:'scale(0)',opacity:0},{transform:'scale(1.08)',opacity:1,offset:.7},{transform:'none',opacity:1}],{duration:550,easing:'ease-out'});}catch(err){}}});
         t._regrowing=false;delete t.dataset.oops;t.setAttribute('aria-label','Pull a petal off the flower');document.dispatchEvent(new Event('fl-cursor-refresh'));},3400);
     }
   });
