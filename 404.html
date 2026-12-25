@@ -3191,7 +3191,7 @@ html body .cs-page .cs-pager .cs-pager-link .cs-pager-t.cs-pager-t{font-family:v
         <span class="fj-sep" aria-hidden="true"></span>
         <button type="button" class="fj-tool fj-tool-big fj-pen" data-tool="pen" aria-label="Pen"><svg viewBox="0 0 40 56" width="36" height="52"><path d="M13 56 L13 22 L20 4 L27 22 L27 56 Z" fill="#f4f1ec" stroke="var(--c-ink)" stroke-width="1.2" stroke-linejoin="round"/><path d="M17 12.5 L20 4 L23 12.5 Z" fill="var(--c-ink)"/></svg></button>
         <button type="button" class="fj-tool fj-tool-big fj-shape" data-tool="shape" aria-label="Shapes"><svg viewBox="0 0 56 56" width="54" height="54"><circle cx="28" cy="32" r="22" fill="#d9c2fb" stroke="var(--c-ink)" stroke-width="1.2"/></svg></button>
-        <button type="button" class="fj-tool fj-tool-big fj-stickytool" data-tool="sticky" aria-label="Add a sticky note"><svg viewBox="0 0 56 56" width="56" height="56"><rect x="10" y="14" width="34" height="34" rx="2" fill="#f7c873" stroke="var(--c-ink)" stroke-width="1.1" transform="rotate(-8 27 31)"/><path d="M14 10 H46 V36 L38 44 H14 Z" fill="#ffd98a" stroke="var(--c-ink)" stroke-width="1.2" stroke-linejoin="round"/><path d="M46 36 L38 36 L38 44" fill="#f2bb5c" stroke="var(--c-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="fj-tool fj-tool-big fj-stickytool" data-tool="sticky" aria-label="Sticky note"><svg viewBox="0 0 56 56" width="56" height="56"><rect x="10" y="14" width="34" height="34" rx="2" fill="#f7c873" stroke="var(--c-ink)" stroke-width="1.1" transform="rotate(-8 27 31)"/><path d="M14 10 H46 V36 L38 44 H14 Z" fill="#ffd98a" stroke="var(--c-ink)" stroke-width="1.2" stroke-linejoin="round"/><path d="M46 36 L38 36 L38 44" fill="#f2bb5c" stroke="var(--c-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg></button>
         <span class="fj-sep" aria-hidden="true"></span>
         <button type="button" class="fj-tool" data-tool="text" aria-label="Text"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6h12M12 6v13"/></svg></button>
         <button type="button" class="fj-tool" data-tool="connector" aria-label="Connector"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="4.5" cy="18" r="1.3"/><path d="M6 17c4 0 4-10 9-10h3M15.5 4.5 18.5 7l-3 2.5"/></svg></button>
@@ -4922,7 +4922,7 @@ document.addEventListener('click',function(e){
 })();
 </script>
 <script>
-/* whiteboard: frame each section around its stickies; tool buttons; the sticky tool drops a note visitors can write on */
+/* whiteboard: frame each section around its stickies; tool buttons (pen, shape and sticky are decorative) */
 (function(){
   var sc=document.getElementById('pgScatter');if(!sc)return;
   function frame(){
@@ -4939,18 +4939,7 @@ document.addEventListener('click',function(e){
   addEventListener('resize',frame);
   document.addEventListener('click',function(e){if(e.target.closest('.nav-link,[data-page="playground"]'))setTimeout(frame,400);});
   var tools=document.querySelectorAll('.fj-tool');
-  var cols=['#ffe39b','#b9dcff','#c4ecc9','#e9d4fd','#ffcbc2'],n=0;
   tools.forEach(function(b){b.addEventListener('click',function(){
-    if(b.dataset.tool==='sticky'){
-      var c=document.createElement('div');c.className='pg-float-card fj-note';c.dataset.pgNoOpen='1';
-      c.style.setProperty('--fj-c',cols[n++%cols.length]);
-      var w=sc.clientWidth,h=sc.clientHeight;
-      c.style.left=Math.round(w/2-105+(Math.random()*120-60))+'px';c.style.top=Math.round(h/2-80+(Math.random()*80-40))+'px';
-      c.innerHTML='<div class="fj-note-t" contenteditable="true" spellcheck="false" data-ph="Leave Iris a note…" aria-label="Your note"></div><span class="fj-author">You</span>';
-      sc.appendChild(c);window.pgBind&&window.pgBind(c);
-      var t=c.querySelector('.fj-note-t');setTimeout(function(){t.focus();},30);
-      return;
-    }
     if(b.classList.contains('fj-tool-big'))return;
     tools.forEach(function(x){x.classList.toggle('fj-tool-on',x===b);});
     sc.style.cursor=b.dataset.tool==='hand'?'grab':'';
