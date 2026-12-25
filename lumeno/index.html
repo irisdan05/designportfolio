@@ -2786,6 +2786,12 @@ html body .fj-tool-big svg{display:block;margin:0 auto;}
 
 /* side nav: no close ✕ next to the active page */
 html body .side-nav .sn-x,html body .sn-x{display:none !important;}
+
+/* desktop side column: tagline in the heading style */
+@media(min-width:1101px){
+  html body :is(#page-home,#page-about,#page-playground) .fl-hero .fl-statement.fl-statement,
+  html body :is(#page-home,#page-about,#page-playground) .fl-hero .fl-statement .fl-l{font-size:var(--ts-title) !important;font-weight:400 !important;line-height:1.25 !important;letter-spacing:normal !important;color:var(--c-ink) !important;}
+}
 </style>
 </head>
 <body data-view="home">
