@@ -2826,6 +2826,83 @@ html body .cs-page .cs-pager .cs-pager-link .cs-pager-t.cs-pager-t{font-family:v
   html body .page .m-top.m-top{display:flex !important;width:max-content;margin:0 auto var(--space-10);min-height:44px;align-items:center;justify-content:center;
     font-family:var(--ff-body);font-size:var(--ts-caption);color:var(--c-ink-2);}
 }
+
+/* case studies, phones + tablets: "← Work" stays with you as you read */
+@media(max-width:1100px){
+  html body .cs-page .csx-panel>a.cs-back{position:sticky !important;top:var(--space-4) !important;left:auto !important;right:auto !important;z-index:20;align-self:flex-start;justify-self:start;width:max-content;background:var(--c-surface) !important;box-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.06);}
+}
+@media(max-width:768px){
+  html body .cs-page .csx-panel>a.cs-back{top:calc(56px + env(safe-area-inset-top) + var(--space-3)) !important;background:var(--c-bg) !important;}
+}
+
+/* Work, phones: one section gap between the last project and the sign-off */
+@media(max-width:768px){html body #page-home .home-cases.home-cases{padding-bottom:0 !important;margin-bottom:0 !important;}}
+
+/* ══ footer divider: the same space above and below it, on every page ══ */
+@media(max-width:768px){
+  /* sign-off divider (Work, About, Playground): 48 above, 48 below */
+  html body .page .ak-connect.ak-connect{margin-top:var(--space-9) !important;padding-top:var(--space-9) !important;}
+  html body #page-home .home-cases.home-cases{padding-bottom:0 !important;margin-bottom:0 !important;}
+  html body #page-about .ak-connect.ak-connect{margin-top:var(--space-9) !important;}
+  /* Playground: the board stops just under its last note */
+  html body #page-playground #pgScatter.pg-scatter-area{padding-bottom:0 !important;}
+  html body #page-playground .m-connect.m-connect{margin-top:var(--space-9) !important;}
+  /* case studies: Previous / Next divider, 48 above and 48 below */
+  html body .cs-page.cs-page .csx-panel.csx-panel>div:has(>.cs-pager){padding-top:var(--space-9) !important;margin-top:0 !important;border-top:0 !important;}
+  html body .cs-page .cs-pager.cs-pager{padding-top:var(--space-9) !important;}
+}
+@media(min-width:769px){
+  html body .cs-page.cs-page .csx-panel.csx-panel>div:has(>.cs-pager){padding-top:var(--space-10) !important;margin-top:0 !important;border-top:0 !important;}
+  html body .cs-page .cs-pager.cs-pager{padding-top:var(--space-10) !important;}
+}
+html body .cs-page .csx-panel>.reveal:has(+div>.cs-pager)>:last-child{padding-bottom:0 !important;margin-bottom:0 !important;}
+@media(min-width:769px) and (max-width:1100px){html body #page-about .ak-connect.ak-connect{margin-top:var(--space-9) !important;padding-top:var(--space-9) !important;}}
+
+/* ══ Playground on phones: FigJam's mobile layout, built from the desktop board's own pieces ══ */
+@media(max-width:768px){
+  html body #page-playground .fj-board.fj-board{border:1px solid var(--c-line) !important;border-radius:6px !important;background:var(--c-surface) !important;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px rgba(40,30,70,.06) !important;overflow:clip !important;}
+  html body #page-playground .fj-board .fj-top.fj-top,html body #page-playground .fj-board .fj-tools.fj-tools{display:grid !important;}
+  html body #page-playground .fj-board .fj-tools.fj-tools{display:flex !important;}
+  /* top: a card on the left (logo + file name), a pill on the right (people, icons, share) */
+  html body #page-playground .fj-top.fj-top{position:relative;z-index:2;grid-template-columns:auto 1fr auto auto auto auto;grid-template-rows:auto auto;align-items:center;height:auto;padding:12px !important;border-bottom:0;background-image:radial-gradient(circle,#d3d3d8 1.1px,transparent 1.3px);background-size:24px 24px;}
+  html body #page-playground .fj-top-l,html body #page-playground .fj-top-r{display:contents;}
+  html body #page-playground .fj-top::before{content:"";grid-area:1/1/3/3;margin-right:-56px;align-self:stretch;background:var(--c-surface);border:1px solid var(--c-line);border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.06);}
+  html body #page-playground .fj-top::after{content:"";grid-area:1/3/2/7;align-self:stretch;z-index:1;background:var(--c-surface);border:1px solid var(--c-line);border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.06);}
+  html body #page-playground .fj-top .fj-ico{position:relative;z-index:2;width:34px;height:34px;}
+  html body #page-playground .fj-top .fj-ico-on{grid-area:1/1;margin:10px 0 0 8px;align-self:start;}
+  html body #page-playground .fj-top .fj-ico:nth-child(2){grid-area:1/4;}
+  html body #page-playground .fj-top .fj-ico:nth-child(3){grid-area:1/5;}
+  html body #page-playground .fj-top .fj-av{grid-area:1/3;position:relative;z-index:2;margin:9px 2px 9px 10px;}
+  html body #page-playground .fj-top .fj-share{grid-area:1/6;position:relative;z-index:2;margin:6px 6px 6px 4px;}
+  html body #page-playground .fj-top .fj-crumb{grid-area:2/1/3/3;position:relative;z-index:1;display:flex;flex-direction:column-reverse;gap:4px;margin:4px 0 14px 16px;font-size:0;}
+  html body #page-playground .fj-top .fj-crumb b{font-size:16px;line-height:1.25;color:var(--c-ink);}
+  html body #page-playground .fj-top .fj-crumb span{font-size:13px;line-height:1.3;color:var(--c-ink-3);}
+  html body #page-playground .fj-top .fj-zoom{grid-area:2/3/3/7;justify-self:end;align-self:start;position:relative;z-index:2;margin-top:10px;padding:6px 10px;background:var(--c-surface);border:1px solid var(--c-line);border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.06);}
+  /* toolbar: floats at the bottom of the screen while you scroll the board */
+  html body #page-playground .fj-tools.fj-tools{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;margin:0 auto 12px;zoom:.82;}
+}
+@media(max-width:420px){html body #page-playground .fj-tools.fj-tools{zoom:.76;}}
+@media(max-width:374px){html body #page-playground .fj-tools.fj-tools{zoom:.66;}html body #page-playground .fj-top .fj-ico:not(.fj-ico-on){width:28px;}html body #page-playground .fj-top .fj-share{padding:0 10px;}html body #page-playground .fj-top .fj-crumb{padding-right:16px;}}
+@media(max-width:340px){html body #page-playground .fj-tools.fj-tools{zoom:.6;}}
+@media(max-width:768px){html body #page-playground .fj-top .fj-share{white-space:nowrap;}}
+
+/* Playground on phones: the title card is collapsed to one row (logo + name), level with the pill */
+@media(max-width:768px){
+  html body #page-playground .fj-top.fj-top{grid-template-columns:auto minmax(0,max-content) 1fr auto auto auto auto;}
+  html body #page-playground .fj-top::before{grid-area:1/1/2/3;margin-right:0;}
+  html body #page-playground .fj-top::after{grid-area:1/4/2/8;}
+  html body #page-playground .fj-top .fj-ico-on{grid-area:1/1;margin:0 0 0 6px;align-self:center;}
+  html body #page-playground .fj-top .fj-crumb{grid-area:1/2;display:block;min-width:0;margin:0 14px 0 2px;padding:0 !important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  html body #page-playground .fj-top .fj-crumb span{display:none;}
+  html body #page-playground .fj-top .fj-crumb b{font-size:15px;}
+  html body #page-playground .fj-top .fj-av{grid-area:1/4;}
+  html body #page-playground .fj-top .fj-ico:nth-child(2){grid-area:1/5;}
+  html body #page-playground .fj-top .fj-ico:nth-child(3){grid-area:1/6;}
+  html body #page-playground .fj-top .fj-share{grid-area:1/7;}
+  html body #page-playground .fj-top .fj-zoom{grid-area:2/4/3/8;}
+}
+@media(max-width:420px){html body #page-playground .fj-top .fj-ico:not(.fj-ico-on){display:none;}}
+@media(max-width:374px){html body #page-playground .fj-top .fj-av{display:none;}html body #page-playground .fj-top .fj-share{margin-left:6px;}}
 </style>
 </head>
 <body data-view="home">
@@ -5080,8 +5157,19 @@ document.querySelectorAll('.page:not(#page-home) .sb-toy:not(.m-toy)').forEach(f
 (function(){
   var bar=document.getElementById('mbar');if(!bar)return;
   var btn=bar.querySelector('.mbar-btn'),menu=document.getElementById('mmenu');
-  function set(open){btn.setAttribute('aria-expanded',open);btn.setAttribute('aria-label',open?'Close menu':'Open menu');menu.hidden=!open;document.body.classList.toggle('mnav-open',open);}
-  btn.addEventListener('click',function(){set(menu.hidden);});
+  var still=matchMedia('(prefers-reduced-motion: reduce)'),anim=null;
+  function set(open){btn.setAttribute('aria-expanded',open);btn.setAttribute('aria-label',open?'Close menu':'Open menu');document.body.classList.toggle('mnav-open',open);
+    if(anim){anim.cancel();anim=null;}
+    if(still.matches||!menu.animate){menu.hidden=!open;return;}
+    var items=menu.querySelectorAll(':scope>a,.mmenu-links');
+    if(open){menu.hidden=false;
+      anim=menu.animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.7,.2,1)'});
+      items.forEach(function(a,i){a.animate([{opacity:0,transform:'translateY(-4px)'},{opacity:1,transform:'none'}],{duration:260,delay:40+i*35,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});});
+    }else if(!menu.hidden){
+      anim=menu.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-4px)'}],{duration:160,easing:'ease-in'});
+      anim.onfinish=function(){menu.hidden=true;anim=null;};
+    }}
+  btn.addEventListener('click',function(){set(btn.getAttribute('aria-expanded')!=='true');});
   menu.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
   bar.querySelector('.mbar-logo').addEventListener('click',function(){set(false);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){set(false);btn.focus();}});
