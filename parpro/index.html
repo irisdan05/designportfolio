@@ -2773,6 +2773,11 @@ html body .dock-theme{display:none !important;}
 
 /* flower petals grow from the centre of the bloom */
 body .sb-toy .sbt-petal{transform-box:view-box;transform-origin:12px 13.5px;}
+
+/* pause button: bigger touch target on phones, above the card's hover layers */
+html body .vp-btn,html body .vp-btn:hover{color:var(--c-ink) !important;}
+.vp-btn{z-index:5 !important;touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+@media(hover:none){.vp-btn{width:40px !important;height:40px !important;right:8px !important;bottom:8px !important;}.vp-btn svg{width:14px !important;height:14px !important;}}
 </style>
 </head>
 <body data-view="home">
@@ -2853,7 +2858,7 @@ body .sb-toy .sbt-petal{transform-box:view-box;transform-origin:12px 13.5px;}
       <div class="sc-paper">
         <div class="sc-img" style="background:var(--c-surface);display:flex;align-items:center;justify-content:center;">
           <div style="width:80%;overflow:hidden;">
-            <img src="images/lumeno-anim.webp" alt="Lumeno AI" style="width:100%;display:block;margin-top:-32px;margin-bottom:-32px;transform:translateX(-1.7px);">
+            <img src="images/lumeno-anim.webp" data-still="images/lumeno-still.png" class="vp-anim" alt="Lumeno AI" style="width:100%;display:block;margin-top:-32px;margin-bottom:-32px;transform:translateX(-1.7px);">
           </div>
         </div>
         <div class="sc-caption">
@@ -5018,20 +5023,26 @@ document.addEventListener('click',function(e){
 document.querySelectorAll('.page:not(#page-home) .sb-toy:not(.m-toy)').forEach(function(t){t.setAttribute('tabindex','-1');t.setAttribute('aria-hidden','true');t.removeAttribute('aria-label');});
 </script>
 <script>
-/* every looping video gets a pause/play button; reduce-motion users start paused */
+/* every looping video (and the Lumeno animation) gets a pause/play button. Always starts playing. */
 (function(){
-  var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
   var P='<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2.5" y="2" width="2.4" height="8" fill="currentColor"/><rect x="7.1" y="2" width="2.4" height="8" fill="currentColor"/></svg>';
   var Y='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8 L10.2 6 L3 10.2 Z" fill="currentColor"/></svg>';
-  document.querySelectorAll('video.autoplay-on-view').forEach(function(v){
-    var host=v.parentElement;host.classList.add('vp-host');
+  function add(el,host,pause,play){
+    host.classList.add('vp-host');
     var b=document.createElement('button');b.type='button';b.className='vp-btn';
-    function sync(){var paused=v.dataset.user==='paused';b.innerHTML=paused?Y:P;b.classList.toggle('is-paused',paused);b.setAttribute('aria-label',(paused?'Play':'Pause')+' video');}
-    if(calm)v.dataset.user='paused';
-    b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();
-      if(v.dataset.user==='paused'){delete v.dataset.user;v.play();}else{v.dataset.user='paused';v.pause();}sync();});
+    function sync(){var paused=el.dataset.user==='paused';b.innerHTML=paused?Y:P;b.classList.toggle('is-paused',paused);b.setAttribute('aria-label',(paused?'Play':'Pause')+(el.tagName==='IMG'?' animation':' video'));}
+    function toggle(){if(el.dataset.user==='paused'){delete el.dataset.user;play();}else{el.dataset.user='paused';pause();}sync();}
+    /* phones: act as the finger lifts (iOS can swallow the click on cards that change on hover) */
+    var touched=0;
+    b.addEventListener('pointerup',function(e){if(e.pointerType==='mouse')return;e.preventDefault();e.stopPropagation();touched=Date.now();toggle();});
+    b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(Date.now()-touched<800)return;toggle();});
+    ['pointerdown','touchstart','touchend','mousedown'].forEach(function(t){b.addEventListener(t,function(e){e.stopPropagation();},{passive:true});});
     host.appendChild(b);sync();
-  });
+  }
+  document.querySelectorAll('video.autoplay-on-view').forEach(function(v){add(v,v.parentElement,function(){v.pause();},function(){v.play();});});
+  document.querySelectorAll('img.vp-anim[data-still]').forEach(function(im){
+    var anim=im.getAttribute('src'),still=im.dataset.still;(new Image()).src=still;
+    add(im,im.closest('.sc-img')||im.parentElement,function(){im.src=still;},function(){im.src=anim;});});
   /* the view-based autoplay respects a user's pause */
   var po=HTMLMediaElement.prototype.play;
   HTMLMediaElement.prototype.play=function(){if(this.dataset&&this.dataset.user==='paused')return Promise.resolve();var r=po.apply(this,arguments);if(r&&r.catch)r.catch(function(){});return r;};
