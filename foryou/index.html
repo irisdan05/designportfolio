@@ -2792,6 +2792,21 @@ html body .side-nav .sn-x,html body .sn-x{display:none !important;}
   html body :is(#page-home,#page-about,#page-playground) .fl-hero .fl-statement.fl-statement,
   html body :is(#page-home,#page-about,#page-playground) .fl-hero .fl-statement .fl-l{font-size:var(--ts-title) !important;font-weight:400 !important;line-height:1.25 !important;letter-spacing:normal !important;color:var(--c-ink) !important;}
 }
+
+/* ══ type system: Nightingale back for headings (serif says things · Helvetica explains). Remove this block to revert. ══ */
+:root,html[data-theme]{--ff-head:"Nightingale",Georgia,serif !important;}
+html body :is(#page-home,#page-about,#page-playground) .fl-statement,html body :is(#page-home,#page-about,#page-playground) .fl-statement .fl-l,
+html body #page-about .ak-hi,html body #page-about .ak-h,html body #page-about .ma-meet,html body #page-about .ak-cta-h,
+html body #page-playground .pg-sr-h,
+html body .cs-page h1,html body .cs-page h2,html body .cs-page h3,html body .cs-page .csx-left h3,html body .cs-page .cs-problem,
+html body .nf-title,html body .about-label,html body .ma-globe-h{
+  font-family:var(--ff-head) !important;font-weight:300 !important;letter-spacing:0 !important;}
+html body #page-home .sc-caption .sc-title.sc-title,html body #page-home .sc-title.sc-title,
+html body .cs-page .cs-pager .cs-pager-link .cs-pager-t.cs-pager-t{font-family:var(--ff-head) !important;font-weight:300 !important;font-size:var(--ts-title) !important;line-height:1.25 !important;letter-spacing:0 !important;}
+
+/* "Cognition and Brain": no underline at rest (still underlines on hover, so it reads as a link) */
+html body .fl-sub a.fl-sub-a[href*="cogsys.ubc.ca"]{text-decoration:none !important;}
+@media(hover:hover){html body .fl-sub a.fl-sub-a[href*="cogsys.ubc.ca"]:hover{text-decoration:underline solid !important;text-decoration-thickness:1px !important;text-underline-offset:4px !important;text-decoration-color:var(--c-ink) !important;}}
 </style>
 </head>
 <body data-view="home">
