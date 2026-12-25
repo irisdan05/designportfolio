@@ -4456,7 +4456,7 @@ function baPick(btn,page,panel){
   document.addEventListener('fl-cursor-refresh',refresh);
   function state(target){
     var t=target&&target.closest?target:null;
-    var cs=t&&t.closest('.sc-card,.case-card'),sw=!cs&&t&&(t.closest('.ma-card')||t.closest('.ma-ring-stage.is-dragging'));
+    var cs=t&&!t.closest('.vp-btn')&&t.closest('.sc-card,.case-card'),sw=!cs&&t&&(t.closest('.ma-card')||t.closest('.ma-ring-stage.is-dragging'));
     var fl=t&&(t.closest('.grow .gf')||t.closest('#page-home .sb-toy'));   /* footer iris: labelled cursor */
     var pf=!cs&&!sw&&t&&t.closest('.ak-flip');   /* about polaroid: says what clicking does */
     var lbl=pf?(pf.classList.contains('is-flipped')?'Flip back':'Flip'):cs?(cs.classList.contains('sc-locked')?'Locked (for now)':'View case study'):sw?'<i class="sw-a">←</i> Swipe <i class="sw-a">→</i>':fl?[(fl.dataset.oops==='done'?'Oops... I won&#8217;t tell.':'...'),'Again??','And again...','Again','Click'][fl.querySelectorAll('.gf-petal:not(.fallen),.sbt-petal:not(.gone)').length]:'';
