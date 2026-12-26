@@ -4262,6 +4262,11 @@ html body #page-home#page-home .sc-symp .symp-spons .sp-more.sp-more{font-size:.
 html body #page-home#page-home .sc-symp .symp-spons .sp-k.sp-k.sp-k{font-size:.86em !important;}
 html body #page-home#page-home .sc-card .sc-symp .symp-spons.symp-spons{gap:1em !important;}
 @media (min-width:769px){html body #page-home#page-home .sc-card .sc-symp .symp-spons.symp-spons{font-size:min(11px,2.2cqw) !important;}}
+/* phones: "sponsored by" back, as a small line above the logos */
+@media (max-width:768px){
+html body #page-home#page-home .sc-card .sc-symp .symp-spons.symp-spons{flex-direction:column !important;gap:.7em !important;}
+html body #page-home#page-home .sc-symp .symp-spons .sp-k.sp-k.sp-k.sp-k{display:block !important;font-size:.86em !important;}
+}
 </style>
 </head>
 <body data-view="home">
