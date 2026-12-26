@@ -2551,7 +2551,7 @@ body .cs-page.cs-page .csx-panel>.reveal.reveal:not(.cs-hero-top):not(.cs-meta-r
 
 /* ══ side column toy: a line-drawn iris that wakes up in colour; tap to pull petals, which settle on the rule ══ */
 .sb-toy{display:none;}
-@media(min-width:1101px) and (min-height:700px){
+@media(min-width:1101px) and (min-height:420px){
   body .side-bar .sb-toy{display:block;position:absolute;right:2px;bottom:calc(100% + 54px);width:52px;height:104px;padding:0;border:0;background:none;color:var(--c-ink);touch-action:manipulation;}
   body .sb-toy:focus-visible{outline:2px solid var(--c-accent);outline-offset:4px;border-radius:4px;}
   body .sb-toy svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 100%;}
@@ -2574,7 +2574,7 @@ body .cs-page.cs-page .csx-panel>.reveal.reveal:not(.cs-hero-top):not(.cs-meta-r
 }
 
 /* bigger toy: scales with the screen height so it never reaches the nav */
-@media(min-width:1101px) and (min-height:700px){
+@media(min-width:1101px) and (min-height:420px){
   body .side-bar .sb-toy{height:clamp(202px,38.9vh,346px) !important;width:auto !important;aspect-ratio:1/2;right:0 !important;}
   body .sb-toy path{stroke-width:1.25px;}
 }
@@ -2747,7 +2747,7 @@ body .gl-tri{display:inline-block;width:.62em;height:.62em;vertical-align:-.02em
   html body .page .m-toy-bar .mt-tap.no-arrow svg{display:none;}
 }
 /* desktop: the flower lines up with the nav's left edge */
-@media(min-width:1101px) and (min-height:700px){
+@media(min-width:1101px) and (min-height:420px){
   html body .side-bar .sb-toy{left:0 !important;right:auto !important;}
 }
 
@@ -2757,7 +2757,7 @@ body .gl-tri{display:inline-block;width:.62em;height:.62em;vertical-align:-.02em
   html body #page-about .m-toy-bar,html body #page-playground .m-toy-bar{margin-left:0 !important;margin-right:0 !important;}
   html body #page-about .ak-connect,html body #page-playground .m-connect{margin-bottom:var(--space-8) !important;}
 }
-@media(min-width:1101px) and (min-height:700px){html body .side-bar .sb-toy:not(.m-toy){transform:translateX(-16.5%);}}
+@media(min-width:1101px) and (min-height:420px){html body .side-bar .sb-toy:not(.m-toy){transform:translateX(-16.5%);}}
 
 /* About lists on phones: name on one line, role · date underneath (no floating | bars) */
 @media(max-width:768px){
@@ -6870,7 +6870,7 @@ document.querySelectorAll('.page:not(#page-home) .sb-toy:not(.m-toy)').forEach(f
 })();
 </script>
 <script>/* desktop side flower: shrink to fit under the nav, hide if too little room */
-(function(){var mq=matchMedia('(min-width:1101px)');function fit(){document.querySelectorAll('.fl-hero').forEach(function(h){var n=h.querySelector('.fred-nav'),f=h.querySelector('.side-bar .sb-toy:not(.m-toy)');if(!n||!f)return;f.style.removeProperty('height');f.style.removeProperty('visibility');if(!mq.matches||!h.offsetParent)return;var r=f.getBoundingClientRect();if(!r.height)return;var c=h.querySelector('.fl-contact'),nb=n.getBoundingClientRect().bottom;if(c&&c.offsetParent&&getComputedStyle(c).position!=='absolute')nb=Math.max(nb,c.getBoundingClientRect().bottom);var room=r.bottom-nb-32;if(room<r.height){if(room<96)f.style.setProperty('visibility','hidden','important');else f.style.setProperty('height',room+'px','important');}});}
+(function(){var mq=matchMedia('(min-width:1101px)');function fit(){document.querySelectorAll('.fl-hero').forEach(function(h){var n=h.querySelector('.fred-nav'),f=h.querySelector('.side-bar .sb-toy:not(.m-toy)');if(!n||!f)return;f.style.removeProperty('height');f.style.removeProperty('visibility');if(!mq.matches||!h.offsetParent)return;var r=f.getBoundingClientRect();if(!r.height)return;var c=h.querySelector('.fl-contact'),nb=n.getBoundingClientRect().bottom;if(c&&c.offsetParent&&getComputedStyle(c).position!=='absolute')nb=Math.max(nb,c.getBoundingClientRect().bottom);var room=r.bottom-nb-18;if(room<r.height){if(room<48)f.style.setProperty('visibility','hidden','important');else f.style.setProperty('height',room+'px','important');}});}
 addEventListener('resize',fit);addEventListener('load',function(){setTimeout(fit,50);});addEventListener('hashchange',function(){setTimeout(fit,60);});document.addEventListener('click',function(){setTimeout(fit,80);});setTimeout(fit,300);})();</script>
 <script>/* case study side columns: add the home contact sentence above the bottom bar */
 (function(){function add(){var src=document.querySelector('#page-home .fl-contact');if(!src)return;document.querySelectorAll('.cs-side .side-bottom').forEach(function(b){if(b.querySelector('.cs-contact'))return;var p=src.cloneNode(true);p.className='cs-contact';b.insertBefore(p,b.firstChild);});}
