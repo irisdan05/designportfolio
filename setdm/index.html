@@ -4251,6 +4251,17 @@ html body .mbar.mbar.mbar-frost{background:rgba(250,247,251,.72) !important;-web
 html{background:radial-gradient(60vmax 50vmax at 0% 0%,rgba(250,210,228,.62),transparent 70%),radial-gradient(55vmax 45vmax at 100% 100%,rgba(250,214,231,.52),transparent 70%),radial-gradient(50vmax 40vmax at 85% 10%,rgba(234,220,248,.5),transparent 70%),#faf7fb !important;background-repeat:no-repeat !important;min-height:100%;}
 html body,html body .page.page,html body #page-home#page-home,html body #page-about#page-about,html body #page-playground#page-playground,html body .page.cs-page.cs-page{background:transparent !important;}
 }
+/* Symposium sponsor strip scales with the card, so it never runs off the edge */
+html body #page-home#page-home .sc-card .sc-img.sc-symp{container-type:size;}
+html body #page-home#page-home .sc-card .sc-symp .symp-spons.symp-spons{font-size:min(11px,2.55cqw) !important;max-width:94% !important;}
+html body #page-home#page-home .sc-symp .symp-spons .sp-row.sp-row{gap:1em !important;}
+html body #page-home#page-home .sc-symp .symp-spons .sp-logo.sp-logo{font-size:1em !important;gap:.36em !important;}
+html body #page-home#page-home .sc-symp .symp-spons .sp-logo.sp-logo svg{width:.95em !important;height:.95em !important;}
+html body #page-home#page-home .sc-symp .symp-spons .sp-velocity.sp-velocity{font-size:.86em !important;}
+html body #page-home#page-home .sc-symp .symp-spons .sp-more.sp-more{font-size:.95em !important;}
+html body #page-home#page-home .sc-symp .symp-spons .sp-k.sp-k.sp-k{font-size:.86em !important;}
+html body #page-home#page-home .sc-card .sc-symp .symp-spons.symp-spons{gap:1em !important;}
+@media (min-width:769px){html body #page-home#page-home .sc-card .sc-symp .symp-spons.symp-spons{font-size:min(11px,2.2cqw) !important;}}
 </style>
 </head>
 <body data-view="home">
