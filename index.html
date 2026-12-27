@@ -4513,6 +4513,50 @@ html body :is(.lmf,.pf,.sc-atl).is-paused,html body :is(.lmf,.pf,.sc-atl).is-pau
 
 /* very large screens: the work grid stops growing at 1600px and centres in the space beside the sidebar */
 @media (min-width:1101px){html body #page-home .home-cases.home-cases{padding-left:max(80px,calc((100% - 1600px)/2)) !important;padding-right:max(80px,calc((100% - 1600px)/2)) !important;}}
+
+/* the petal strip sits over the contact line: let clicks fall through to LinkedIn / X / Email (the flower stays clickable) */
+html body .fl-hero .side-bar.side-bar{pointer-events:none !important;}
+html body .fl-hero .side-bar.side-bar :is(a,button,.sb-toy,.sb-flower,input,label){pointer-events:auto !important;}
+
+/* tablets (no sidebar): the phone footer (sign-off, tap-me flower, back to top), scaled up */
+@media (min-width:769px) and (max-width:1100px){
+/* sign-off at the end of every main page */
+  body .m-connect{display:block;margin:var(--space-11) var(--gutter,16px) var(--space-10);}
+body .page .m-connect,body #page-about .ak-connect{margin-bottom:var(--space-10) !important;}
+html body #page-playground .m-connect{margin-left:0 !important;margin-right:0 !important;}
+html body .page .m-connect,html body #page-about .ak-connect{margin-top:var(--space-10) !important;}
+html body #page-home#page-home .m-connect{margin-left:var(--gutter) !important;margin-right:var(--gutter) !important;}
+html body .page .m-toy-bar{display:flex;justify-content:center;position:relative;margin:0 var(--gutter) var(--space-10);border-bottom:1px solid var(--c-line);}
+html body .page:not(#_) .m-toy-bar .m-toy{display:block !important;position:relative;width:80px;height:160px;padding:0;border:0;background:none;color:var(--c-ink);touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+html body .m-toy:focus-visible{outline:2px solid var(--c-accent);outline-offset:4px;border-radius:4px;}
+html body .m-toy svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 100%;}
+html body .m-toy path{stroke-width:1.25px;vector-effect:non-scaling-stroke;}
+html body .m-toy [stroke="none"]{stroke:none !important;}
+html body .m-toy .sbt-petal{transition:opacity .25s;}
+html body .m-toy .sbt-petal.gone{opacity:0;}
+html body .m-toy .sbt-petal.regrow{animation:sbt-grow .55s cubic-bezier(.34,1.56,.64,1) both;transform-box:view-box;transform-origin:12px 13.5px;}
+html body .m-toy.bump svg{animation:sbt-bump .5s cubic-bezier(.3,.7,.3,1);}
+html body #page-home .m-connect{margin-bottom:var(--space-8) !important;}
+html body .page .m-toy-bar .mt-tap{display:flex;align-items:flex-start;gap:2px;position:absolute;top:6px;right:calc(50% + 26px);pointer-events:none;
+    font-family:var(--ff-hand);font-size:20px;line-height:1.1;color:var(--c-ink-2);white-space:nowrap;transform:rotate(-5deg);transform-origin:right top;}
+html body .page .m-toy-bar .mt-tap svg{width:22px;height:auto;margin-top:.5em;flex-shrink:0;}
+html body .page .m-toy-bar .mt-tap.no-arrow svg{display:none;}
+html body .page .m-toy-bar .m-toy{color:var(--c-ink) !important;}
+html body .cs-page .m-toy-bar{margin:var(--space-10) 0 0 !important;}
+html body #page-about .m-toy-bar,html body #page-playground .m-toy-bar{margin-left:0 !important;margin-right:0 !important;}
+html body #page-about .ak-connect,html body #page-playground .m-connect{margin-bottom:var(--space-8) !important;}
+html body .page .m-toy-bar{margin-bottom:var(--space-6) !important;}
+html body .page .m-top.m-top{display:flex !important;width:max-content;margin:0 auto var(--space-10);min-height:44px;align-items:center;justify-content:center;
+    font-family:var(--ff-body);font-size:var(--ts-caption);color:var(--c-ink-2);}
+html body #page-playground .m-connect.m-connect{margin-top:var(--space-9) !important;}
+html body #page-home#page-home .m-connect{font-size:clamp(17px,2.1vw,20px) !important;line-height:1.55;margin-top:var(--space-6) !important;}
+html body #page-home#page-home .home-cases.home-cases{padding-bottom:0 !important;}
+html body #page-home#page-home .home-cases .site-foot.site-foot{display:none !important;}
+html body :is(#page-about,#page-playground) .site-foot.site-foot{display:none !important;}
+html body .cs-page .m-top.m-top{display:none !important;}
+html body .page:not(#_) .m-toy-bar .m-toy{width:96px !important;height:192px !important;}
+html body .page .m-toy-bar .mt-tap{font-size:22px;right:calc(50% + 32px) !important;}
+}
 </style>
 </head>
 <body data-view="home">
@@ -4825,9 +4869,10 @@ html body :is(.lmf,.pf,.sc-atl).is-paused,html body :is(.lmf,.pf,.sc-atl).is-pau
           <li class="ak-row"><span class="ak-who"><span class="ak-org">British Columbia Achievement Scholarship</span><span class="ak-role">Government of Canada</span></span><span class="ak-date">2023</span></li>
           <li class="ak-row"><span class="ak-who"><span class="ak-org">Pearson Alumni Entrance Award</span><span class="ak-role">Awarded to 2 students annually</span></span><span class="ak-date">2023</span></li>
           <li class="ak-row"><span class="ak-who"><span class="ak-org">Finalist, UXathon</span><span class="ak-role">UBC UX Hub, Re-Fridge</span></span><span class="ak-date">2023</span></li>
-          <li class="ak-row"><span class="ak-who"><span class="ak-org">Best Business Plan &amp; 3rd Place Overall, UX Open</span><span class="ak-role">UBC BizTech, Jelli AI</span></span><span class="ak-date">2025</span></li>
           <li class="ak-row"><span class="ak-who"><span class="ak-org">Design Award: Social Stream, UX Open</span><span class="ak-role">UBC BizTech, Mintor Match</span></span><span class="ak-date">2024</span></li>
           <li class="ak-row"><span class="ak-who"><span class="ak-org">Honourable Mention, ProduHacks</span><span class="ak-role">UBC BizTech, Injurney</span></span><span class="ak-date">2024</span></li>
+          <li class="ak-row"><span class="ak-who"><span class="ak-org">Best Business Plan &amp; 3rd Place Overall, UX Open</span><span class="ak-role">UBC BizTech, Jelli AI</span></span><span class="ak-date">2025</span></li>
+          <li class="ak-row"><span class="ak-who"><span class="ak-org">Go Global Award</span><span class="ak-role">University of British Columbia</span></span><span class="ak-date">2026</span></li>
         </ul>
       </div>
     </section>
