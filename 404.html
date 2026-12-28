@@ -641,28 +641,7 @@ nav.nav-on-dark .nav-links a::after{background:rgba(255,255,255,0.6);}
   [style*="grid-template-columns:2fr 1.2fr"]{grid-template-columns:1.5fr 1fr .6fr .6fr !important;}
   .page-footer{margin-left:0 !important;margin-right:0 !important;}
   div:has(>.page-footer){margin-left:0 !important;margin-right:0 !important;}
-  /* ─── playground tablet ─── */
-  .pg-scatter-area{
-    min-height:unset !important;
-    display:grid !important;
-    grid-template-columns:1fr 1fr;
-    gap:var(--space-6);
-    padding:var(--space-7) var(--space-6) var(--space-7);
-    overflow:visible;
-    border-radius:var(--r-md);
-    background-image:radial-gradient(circle,#c9cacc 1.5px,transparent 1.5px);
-    background-size:28px 28px;
-  }
-  .pg-float-card{
-    position:relative !important;
-    top:auto !important;
-    left:auto !important;
-    width:100% !important;
-    flex-shrink:0;
-  }
-  .pg-float-card:nth-child(odd){transform:rotate(-2deg) !important;}
-  .pg-float-card:nth-child(even){transform:rotate(2deg) !important;}
-  .pg-float-hint{display:none;}
+  /* (old playground tablet grid removed: tablets use the whiteboard like desktop) */
 }
 
 /* ─── case study back button ─── */
@@ -4568,6 +4547,11 @@ html body .page .m-toy-bar .mt-tap{font-size:22px;right:calc(50% + 32px) !import
 }
 /* hidden (inactive) pages never take clicks, even where a rule above turns pointer events back on */
 html body .page:not(.active) :is(.vp-btn,.side-bar a,.side-bar button,.sb-toy,.sb-flower){pointer-events:none !important;}
+
+/* tablet: About and Playground start at the same height as Work (no doubled top padding) */
+@media (min-width:769px) and (max-width:1100px){
+  html body :is(#page-about,#page-playground) .side-main.side-main{padding-top:0 !important;}
+}
 </style>
 </head>
 <body data-view="home">
@@ -6313,10 +6297,10 @@ function baPick(btn,page,panel){
     var fl=t&&(t.closest('.grow .gf')||t.closest('.page.active .fl-hero .sb-toy'));   /* footer iris: labelled cursor */
     var pf=!cs&&!sw&&t&&t.closest('.ak-flip');   /* about polaroid: says what clicking does */
     var lbl=pf?(pf.classList.contains('is-flipped')?'Flip back':'Flip'):cs?(cs.dataset.cursor||(cs.classList.contains('sc-locked')?'Locked (for now)':'View case study')):sw?'<i class="sw-a">←</i> Swipe <i class="sw-a">→</i>':fl?[(fl.dataset.oops==='done'?'Oops... I won&#8217;t tell.':'...'),'Again??','And again...','Again','Click'][fl.querySelectorAll('.gf-petal:not(.fallen),.sbt-petal:not(.gone)').length]:'';
-    /* once petals start falling, the cursor keeps the flower's line even off the flower (ends 3s after "Oops...") */
+    /* after each pull the cursor keeps the flower's line off the flower for 1.5s ("Oops..." gets its own 1.5s) */
     if(!lbl&&innerWidth>=1101){var at=document.querySelector('.page.active .fl-hero .side-bar .sb-toy:not(.m-toy)');
       if(at&&at.offsetParent){var lf=at.querySelectorAll('.sbt-petal:not(.gone)').length;
-        if(lf<4&&!(at._oopsAt&&Date.now()-at._oopsAt>3000))lbl=[(at.dataset.oops==='done'?'Oops... I won&#8217;t tell.':'...'),'Again??','And again...','Again'][lf];}}
+        var tn=Date.now();if(lf<4&&((at._pullAt&&tn-at._pullAt<1500)||(at._oopsAt&&tn-at._oopsAt<1500)))lbl=[(at.dataset.oops==='done'?'Oops... I won&#8217;t tell.':'...'),'Again??','And again...','Again'][lf];}}
     if(lbl&&lbl!==cur){cur=lbl;sp.innerHTML=lbl;c.style.setProperty('--cw',(sp.scrollWidth+20)+'px');}
     c.classList.toggle('is-case',!!lbl);
     var hov=!lbl&&!!(t&&t.closest('a,button,[data-page],[role="button"],label,summary,select,.pg-float-card,.webring-hub,.fl-cogs,.gl-dial'));
@@ -6848,7 +6832,7 @@ document.addEventListener('click',function(e){
     f.appendChild(p.cloneNode(true));bar.appendChild(f);
     var cx=pr.left-sr.left+pr.width/2,cy=pr.top-sr.top+pr.height/2;f.style.transformOrigin=cx+'px '+cy+'px';
     var gy=(bar.classList.contains('m-toy-bar')?br.bottom:br.top);if(!bar.classList.contains('m-toy-bar')){var ce=[].slice.call((t.closest('.page')||document).querySelectorAll('.fl-contact')).filter(function(x){return x.getBoundingClientRect().height>0})[0];gy=Math.min(gy,sr.bottom);if(ce)gy=Math.min(gy,ce.getBoundingClientRect().top-4);}var restH=Math.min(pr.width,pr.height)*.5,dy=(gy-(pr.top+pr.height/2))-restH-1,dx=DRIFT[k]+(Math.random()*10-5),r=TILT[k]+(Math.random()*16-8);
-    p.classList.add('gone');
+    p.classList.add('gone');t._pullAt=Date.now();setTimeout(function(){document.dispatchEvent(new Event('fl-cursor-refresh'));},1550);
     var anim=f.animate([{transform:'none'},{transform:'translate('+(dx*.5)+'px,'+(dy*.45)+'px) rotate('+(r*.6)+'deg)',offset:.5},{transform:'translate('+dx+'px,'+dy+'px) rotate('+r+'deg)'}],
       {duration:calm?1:1500,easing:'cubic-bezier(.4,.1,.5,1)',fill:'forwards'});
     /* fallen petals stay on the ground (no fade-out) */
@@ -6856,7 +6840,7 @@ document.addEventListener('click',function(e){
     if(!t.querySelector('.sbt-petal:not(.gone)')){
       /* bare for good: no regrowing until the page is reloaded */
       t._regrowing=true;t.dataset.oops='pending';t.setAttribute('aria-label','The flower has no petals left');
-      setTimeout(function(){t.dataset.oops='done';t._oopsAt=Date.now();document.dispatchEvent(new Event('fl-cursor-refresh'));},1000);
+      setTimeout(function(){t.dataset.oops='done';t._oopsAt=Date.now();setTimeout(function(){document.dispatchEvent(new Event('fl-cursor-refresh'));},1550);document.dispatchEvent(new Event('fl-cursor-refresh'));},1000);
     }
   });
 })();
