@@ -4409,8 +4409,8 @@ html body .pf .pf-s5 .pf-mon.pf-photo.pf-photo.pf-disp{width:min(110cqw,150cqh) 
 html body .pf .pf-disp .pf-photo-img{z-index:2;}
 html body .pf .pf-disp .pf-scr.pf-scr.pf-scr{left:0 !important;top:0 !important;width:1304px !important;height:720px !important;transform-origin:0 0;z-index:1;background:#fff !important;}
 
-/* Atelier: the devices sit 0.9% left inside their image; nudge so they are truly centred */
-html body #page-home#page-home .sc-card .sc-atl .atl-win.atl-lap2.atl-lap2.atl-lap2{left:calc(50% + min(1.62cqh,1.06cqw)) !important;}
+/* Atelier: optical centring (phone edge balanced against the laptop screen and base, not the raw box) */
+html body #page-home#page-home .sc-card .sc-atl .atl-win.atl-lap2.atl-lap2.atl-lap2{left:calc(50% + min(4.45cqh,2.92cqw)) !important;}
 
 /* Atelier: the address bar stays, so the page never rescales during the pull-back */
 html body .sc-atl[data-scene="3"] .atl-scr .atl-br-bar.atl-br-bar{animation:none !important;}
@@ -4516,7 +4516,7 @@ html body :is(.lmf,.pf,.sc-atl).is-paused,html body :is(.lmf,.pf,.sc-atl).is-pau
 
 /* the petal strip sits over the contact line: let clicks fall through to LinkedIn / X / Email (the flower stays clickable) */
 html body .fl-hero .side-bar.side-bar{pointer-events:none !important;}
-html body .fl-hero .side-bar.side-bar :is(a,button,.sb-toy,.sb-flower,input,label){pointer-events:auto !important;}
+html body .page.active .fl-hero .side-bar.side-bar :is(a,button,.sb-toy,.sb-flower,input,label){pointer-events:auto !important;}
 
 /* tablets (no sidebar): the phone footer (sign-off, tap-me flower, back to top), scaled up */
 @media (min-width:769px) and (max-width:1100px){
@@ -4557,6 +4557,17 @@ html body .cs-page .m-top.m-top{display:none !important;}
 html body .page:not(#_) .m-toy-bar .m-toy{width:96px !important;height:192px !important;}
 html body .page .m-toy-bar .mt-tap{font-size:22px;right:calc(50% + 32px) !important;}
 }
+
+/* side flower also on About and Playground, and a small wiggle every few seconds (removable) */
+@media(min-width:1101px) and (min-height:420px){
+  html body :is(#page-about,#page-playground) .fl-hero .side-bar .sb-toy:not(.m-toy){display:block !important;}
+}
+@keyframes sbt-wiggle{0%,82%,100%{transform:rotate(0);}85%{transform:rotate(-5deg);}88%{transform:rotate(4deg);}91%{transform:rotate(-3deg);}94%{transform:rotate(1.5deg);}97%{transform:rotate(0);}}
+@media(prefers-reduced-motion:no-preference){
+  body .sb-toy:not(.m-toy) svg{animation:sbt-wiggle 4.5s ease-in-out infinite;transform-origin:50% 100%;}
+}
+/* hidden (inactive) pages never take clicks, even where a rule above turns pointer events back on */
+html body .page:not(.active) :is(.vp-btn,.side-bar a,.side-bar button,.sb-toy,.sb-flower){pointer-events:none !important;}
 </style>
 </head>
 <body data-view="home">
@@ -6820,7 +6831,7 @@ document.addEventListener('click',function(e){
   var ORDER=['1','2','0','3'],TILT={'0':96,'1':-14,'2':18,'3':84},DRIFT={'0':-10,'1':-22,'2':14,'3':6};
   var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
   document.addEventListener('click',function(e){
-    var t=e.target.closest&&e.target.closest('.sb-toy');if(!t||!(t.closest('#page-home')||t.classList.contains('m-toy')))return;
+    var t=e.target.closest&&e.target.closest('.sb-toy');if(!t||!(t.closest('#page-home,#page-about,#page-playground')||t.classList.contains('m-toy')))return;
     t.classList.add('awake');t.classList.remove('bump');void t.offsetWidth;t.classList.add('bump');
     if(t._regrowing)return;
     var k=null;for(var i=0;i<ORDER.length;i++){var c=t.querySelector('.sbt-petal[data-k="'+ORDER[i]+'"]:not(.gone)');if(c){k=ORDER[i];break;}}
@@ -6848,7 +6859,7 @@ document.addEventListener('click',function(e){
 </script>
 <script>
 /* copies of the side column outside Work: the flower is decorative there */
-document.querySelectorAll('.page:not(#page-home) .sb-toy:not(.m-toy)').forEach(function(t){t.setAttribute('tabindex','-1');t.setAttribute('aria-hidden','true');t.removeAttribute('aria-label');});
+document.querySelectorAll('.page:not(#page-home):not(#page-about):not(#page-playground) .sb-toy:not(.m-toy)').forEach(function(t){t.setAttribute('tabindex','-1');t.setAttribute('aria-hidden','true');t.removeAttribute('aria-label');});
 </script>
 <script>
 /* every looping video (and the Lumeno animation) gets a pause/play button. Always starts playing. */
