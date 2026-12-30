@@ -4705,6 +4705,20 @@ html body #page-atelier .atl-bt figcaption{padding:10px 0 0 !important;gap:2px !
 html body #page-atelier .atl-bt-t{font-size:15px !important;}
 html body #page-atelier .atl-bt-d{font-size:14px !important;}
 html body #page-atelier .atl-bento{gap:24px 16px !important;}
+/* Atelier walkthrough frame: crop just above the hero's divider so the Sessions heading never peeks in at the bottom */
+html body #page-atelier .atl-cs-hero .atl-cs-vid.atl-cs-vid{aspect-ratio:1600/740;margin-bottom:0 !important;}
+html body #page-atelier .atl-cs-hero .atl-cs-vid video{width:100%;height:100% !important;object-fit:cover;object-position:50% 0;}
+/* section labels: one style site-wide, same as the case-study eyebrow (15/22, regular, ink-2, 12px below) */
+html body #page-about#page-about p.ak-label.ak-label{font-family:var(--ff-body) !important;font-size:15px !important;line-height:22px !important;font-weight:400 !important;color:var(--c-ink-2) !important;letter-spacing:-0.16px !important;margin-bottom:12px !important;}
+html body .cs-page#page-foryou .csx-panel .cs-eyebrow.cs-eyebrow{margin-bottom:12px !important;}
+/* side flower on desktop: 30% smaller */
+@media(min-width:1101px) and (min-height:420px){html body .side-bar .sb-toy.sb-toy:not(.m-toy){height:clamp(141px,27.2vh,242px) !important;}}
+@media(min-width:1101px) and (max-height:780px){html body .side-bar .sb-toy.sb-toy.sb-toy:not(.m-toy){height:clamp(81px,15.1vh,242px) !important;}}
+/* Lumeno thumbnail: only the speech-to-text scene, scaled up to fill the card */
+html body #page-home .lmf .lmf-s10 .lmf-kick{display:none !important;}
+html body #page-home .lmf .lmf-s10 .lmf-au2{transform:scale(1.45);transform-origin:50% 50%;}
+@media (max-width:768px){html body #page-home .lmf .lmf-s10 .lmf-au2{transform:scale(1.08);}}
+@media (prefers-reduced-motion:reduce){html body #page-home .lmf .lmf-s10 :is(.lmf-chat,.lmf-ask,.lmf-ask-t span:not(.lmf-ask-ph)){opacity:1 !important;}html body #page-home .lmf .lmf-s10 .lmf-ask-ph{opacity:0 !important;}}
 </style>
 </head>
 <body data-view="home">
@@ -4784,7 +4798,7 @@ html body #page-atelier .atl-bento{gap:24px 16px !important;}
 
     <div class="sc-card reveal" data-page="lumeno" style="cursor:none;">
       <div class="sc-paper">
-        <div class="sc-img sc-cover sc-cover--lumeno lmf" data-scene="0" role="img" aria-label="Short film: a student says they won't use a platform if they can't change the info display; AI answers arrive as walls of text; an affinity map and a WCAG 2.2 audit with two failures; Lumeno's reading controls enlarge the text and spacing.">
+        <div class="sc-img sc-cover sc-cover--lumeno lmf" data-scene="0" role="img" aria-label="Short film: a student asks Lumeno&#8217;s AI study chat a question out loud and it types itself into the chat box, next to an answer they can listen to">
           <div class="lmf-s lmf-s11"><svg class="lmf-logo2" viewBox="0 0 658 147" fill="none" aria-hidden="true">
 <path d="M65.3842 147C71.984 147 77.3342 141.65 77.3342 135.05C77.3342 128.45 71.984 123.1 65.3842 123.1C58.7843 123.1 53.4341 128.45 53.4341 135.05C53.4341 141.65 58.7843 147 65.3842 147Z" fill="url(#lmfp0_linear_2247_3479_b)"/>
 <path d="M122.893 92.8944L78.5615 76.0378C77.5599 75.6562 76.9112 74.6926 76.9144 73.621C76.9144 73.6147 76.9144 73.6083 76.9144 73.6019C76.9144 73.5956 76.9144 73.5892 76.9144 73.5829C76.9144 72.5112 77.5599 71.5477 78.5615 71.1661L122.893 54.3095C129.917 51.6384 132.881 43.3102 129.122 36.801C125.363 30.2917 116.673 28.6954 110.844 33.443L74.0811 63.404C73.2479 64.0813 72.0873 64.1576 71.1587 63.6202C71.1492 63.6139 71.1365 63.6075 71.1269 63.6012C70.1984 63.0669 69.6896 62.0239 69.8613 60.9682L77.4263 14.1506C78.6251 6.73185 72.895 0 65.3809 0C57.8636 0 52.1366 6.72867 53.3354 14.1506L60.9004 60.9682C61.0721 62.0239 60.5601 63.0669 59.6348 63.6012C59.6252 63.6075 59.6125 63.6139 59.603 63.6202C58.6744 64.1576 57.5138 64.0813 56.6807 63.404L19.9178 33.443C14.0923 28.6954 5.39841 30.2917 1.63977 36.801C-2.11887 43.3102 0.844798 51.6352 7.86919 54.3095L52.2002 71.1661C53.2018 71.5477 53.8505 72.5112 53.8474 73.5829C53.8474 73.5892 53.8474 73.5956 53.8474 73.6019C53.8474 73.6083 53.8474 73.6147 53.8474 73.621C53.8474 74.6926 53.2018 75.6562 52.2002 76.0378L7.86919 92.8944C0.844798 95.5655 -2.11887 103.894 1.63977 110.403C5.39841 116.912 14.0891 118.508 19.9178 113.761L56.6807 83.7999C57.5138 83.1226 58.6744 83.0462 59.603 83.5836C59.6125 83.59 59.6252 83.5964 59.6348 83.6027C60.5633 84.1369 61.0721 85.18 60.9004 86.2357L57.9558 104.463C57.2181 109.036 60.7477 113.185 65.3809 113.185C70.014 113.185 73.5468 109.036 72.8059 104.463L69.8613 86.2357C69.6896 85.18 70.2016 84.1369 71.1269 83.6027C71.1365 83.5964 71.1492 83.59 71.1587 83.5836C72.0873 83.0462 73.2479 83.1226 74.0811 83.7999L110.844 113.761C116.669 118.508 125.363 116.912 129.122 110.403C132.881 103.894 129.917 95.5687 122.893 92.8944Z" fill="url(#lmfp1_linear_2247_3479_b)"/>
@@ -5868,34 +5882,20 @@ html body #page-atelier .atl-bento{gap:24px 16px !important;}
 
     <!-- 08 Results -->
     <div class="reveal" style="border-top:1px solid var(--border);padding-top:var(--space-10);margin-bottom:var(--space-10);">
-      <p class="cs-eyebrow">Outcome</p>
-      <h3 role="heading" aria-level="2" style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t4) * 1.1);font-weight:400;color:var(--ink);margin-bottom:var(--space-8);line-height:1.35;">What the judges said</h3>
-      <p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:var(--space-5);">We presented the redesign to the FLUI judges at the end of the sprint, and they scored us highly across the judging categories. They also told us the project showed a clear grasp of the whole design process, from research through to the final screens.</p>
-      <p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:var(--space-8);">I don&#8217;t have the score sheet anymore, so I can&#8217;t share exact numbers. These are the areas we were judged on:</p>
+      <p class="cs-eyebrow">Results</p>
+      <h3 role="heading" aria-level="2" style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t4) * 1.1);font-weight:400;color:var(--ink);margin-bottom:var(--space-8);line-height:1.35;">What the redesign achieved</h3>
       <div class="pp-results" style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-6);">
         <div>
-          <p style="font-family:var(--ff-body);font-size:var(--t6);font-weight:500;color:var(--ink);margin-bottom:var(--space-2);">Research and problem framing</p>
-          <p style="font-family:var(--ff-body);font-size:var(--t7);color:var(--text-soft);line-height:1.65;">Every change traced back to the CEO interview and our user tests.</p>
+          <p style="font-family:var(--ff-body);font-size:var(--t6);font-weight:500;color:var(--ink);margin-bottom:var(--space-2);">Higher user retention</p>
+          <p style="font-family:var(--ff-body);font-size:var(--t7);color:var(--text-soft);line-height:1.65;">By reducing redundant text, stock images, and unneeded features, and adding non-distracting animations, users stay engaged on the site for longer.</p>
         </div>
         <div>
-          <p style="font-family:var(--ff-body);font-size:var(--t6);font-weight:500;color:var(--ink);margin-bottom:var(--space-2);">Information architecture</p>
-          <p style="font-family:var(--ff-body);font-size:var(--t7);color:var(--text-soft);line-height:1.65;">Navigation and content were restructured so people can find services, resources and how to get in touch without hunting.</p>
+          <p style="font-family:var(--ff-body);font-size:var(--t6);font-weight:500;color:var(--ink);margin-bottom:var(--space-2);">More accessible experience</p>
+          <p style="font-family:var(--ff-body);font-size:var(--t7);color:var(--text-soft);line-height:1.65;">The redesigned site is more intuitive for people who may not be tech-literate, making the experience easier and more inclusive across multiple groups of users.</p>
         </div>
         <div>
-          <p style="font-family:var(--ff-body);font-size:var(--t6);font-weight:500;color:var(--ink);margin-bottom:var(--space-2);">Visual design and branding</p>
-          <p style="font-family:var(--ff-body);font-size:var(--t7);color:var(--text-soft);line-height:1.65;">The new logo and design system gave Parpro a consistent identity that feels professional with a hint of personality.</p>
-        </div>
-        <div>
-          <p style="font-family:var(--ff-body);font-size:var(--t6);font-weight:500;color:var(--ink);margin-bottom:var(--space-2);">Usability</p>
-          <p style="font-family:var(--ff-body);font-size:var(--t7);color:var(--text-soft);line-height:1.65;">Clearer form directions and calls to action, plus removing the popup and the misleading map that made people distrust the site.</p>
-        </div>
-        <div>
-          <p style="font-family:var(--ff-body);font-size:var(--t6);font-weight:500;color:var(--ink);margin-bottom:var(--space-2);">Accessibility</p>
-          <p style="font-family:var(--ff-body);font-size:var(--t7);color:var(--text-soft);line-height:1.65;">A clearer type hierarchy throughout, and an audio option so articles can be read aloud.</p>
-        </div>
-        <div>
-          <p style="font-family:var(--ff-body);font-size:var(--t6);font-weight:500;color:var(--ink);margin-bottom:var(--space-2);">Presentation</p>
-          <p style="font-family:var(--ff-body);font-size:var(--t7);color:var(--text-soft);line-height:1.65;">Telling the story of the redesign clearly, from the problem to the final pages, within the competition&#8217;s time limit.</p>
+          <p style="font-family:var(--ff-body);font-size:var(--t6);font-weight:500;color:var(--ink);margin-bottom:var(--space-2);">Friendlier and trustworthy brand</p>
+          <p style="font-family:var(--ff-body);font-size:var(--t7);color:var(--text-soft);line-height:1.65;">Parpro now has a hint of personality while maintaining a professional, neat brand identity. More cohesion in the branding gives potential clients more reasons to trust the company.</p>
         </div>
       </div>
     </div>
@@ -7369,8 +7369,8 @@ setTimeout(add,100);addEventListener('load',function(){setTimeout(add,100);});})
   }
   var L=document.querySelector('#page-home .lmf');
   if(L){var v1=L.querySelector('.lmf-v1'),v2=L.querySelector('.lmf-v2');
-    film(L,[[0,1,null],[2900,2],[5300,14,v1],[7900,10],[11500,6],[12800,0,null]],12900,
-      function(){L.setAttribute('data-scene','4');v1.addEventListener('loadeddata',function(){v1.currentTime=Math.min(3,v1.duration-.1);},{once:true});});}
+    film(L,[[0,0,null],[150,10],[5400,0,null]],5900,
+      function(){L.setAttribute('data-scene','10');v1.addEventListener('loadeddata',function(){v1.currentTime=Math.min(3,v1.duration-.1);},{once:true});});}
   var F=document.querySelector('#page-home .pf');
   if(F){var pv=F.querySelector('.pf-v');
   var A=document.querySelector('#page-home .sc-atl');if(A)film(A,[[0,1],[2117,2],[5400,3,A.querySelector('.atl-ph-v')]],10150,function(){A.setAttribute('data-scene','3');});
@@ -7460,6 +7460,19 @@ function play(v){if(v.preload==='none')v.preload='auto';var p=v.play();if(p&&p.c
 function stop(v){v.pause();}
 if(hover){vs.forEach(function(v){var t=v.closest('.atl-bt');t.addEventListener('mouseenter',function(){play(v)});t.addEventListener('mouseleave',function(){stop(v)});});}
 else if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){var pg=e.target.closest('.page');if(e.isIntersecting&&e.intersectionRatio>.6&&pg&&pg.classList.contains('active'))play(e.target);else stop(e.target);});},{threshold:[0,.6,1]});vs.forEach(function(v){io.observe(v)});}})();
+</script>
+<script>
+/* Atelier walkthrough: only plays once the loader is gone and the Atelier page is open; starts from the beginning each time the page opens */
+(function(){var v=document.getElementById('atl-walk');if(!v)return;var pg=v.closest('.page');if(!pg)return;
+function loaded(){return window.__irisLoaded||!document.getElementById('irisLoader');}
+function ok(){return pg.classList.contains('active')&&loaded();}
+v.addEventListener('play',function(){if(!ok())v.pause();});
+if(!ok())v.pause();
+function start(){if(!ok()||v.dataset.user==='paused')return;try{v.currentTime=0;}catch(e){}var r=v.play();if(r&&r.catch)r.catch(function(){});}
+var was=pg.classList.contains('active');
+new MutationObserver(function(){var a=pg.classList.contains('active');if(a&&!was)setTimeout(start,200);if(!a)v.pause();was=a;}).observe(pg,{attributes:true,attributeFilter:['class']});
+window.addEventListener('irisloaded',function(){if(pg.classList.contains('active'))setTimeout(start,200);});
+})();
 </script>
 </body>
 </html>
