@@ -446,7 +446,7 @@ nav.nav-on-dark .nav-links a::after{background:rgba(255,255,255,0.6);}
 .audio-track-label{font-size:var(--t6);letter-spacing:var(--tracking-caps);text-transform:uppercase;color:var(--text-soft);white-space:nowrap;}
 .page-footer{background:transparent;padding:var(--space-9) var(--space-9) var(--space-9);margin-top:var(--space-11);border-top:none;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:0;}
 #page-home .page-footer{background-image:linear-gradient(to right,transparent 52px,rgba(36,39,42,.18) 52px,rgba(36,39,42,.18) calc(100% - 52px),transparent calc(100% - 52px));background-size:100% 1px;background-repeat:no-repeat;background-position:top;}
-#page-about .page-footer,#page-playground .page-footer,#page-lumeno .page-footer,#page-setdm .page-footer,#page-parpro .page-footer,#page-foryou .page-footer{border-top:1px solid var(--c-line);}
+#page-about .page-footer,#page-playground .page-footer,#page-lumeno .page-footer,#page-setdm .page-footer,#page-parpro .page-footer,#page-foryou .page-footer,#page-atelier .page-footer{border-top:1px solid var(--c-line);}
 .page-footer{margin-top:0!important;}
 .footer-eyebrow{display:none;}
 .footer-cta{font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(clamp(var(--t4),3vw,var(--t3)) * 1.1);font-weight:400;color:var(--text);line-height:1.2;margin-bottom:var(--space-6);}
@@ -572,7 +572,7 @@ nav.nav-on-dark .nav-links a::after{background:rgba(255,255,255,0.6);}
   .hero-visual{display:none !important;}
 
   /* ─── parpro (was missing) ─── */
-  #page-parpro>div{padding:var(--space-11) var(--space-5) var(--space-8) !important;}
+  #page-parpro>div,#page-atelier>div{padding:var(--space-11) var(--space-5) var(--space-8) !important;}
 
   /* ─── work layout: hide sidebar, full-width main ─── */
   .work-layout{grid-template-columns:1fr !important;gap:0 !important;}
@@ -631,7 +631,7 @@ nav.nav-on-dark .nav-links a::after{background:rgba(255,255,255,0.6);}
   .page-footer{padding:var(--space-9) var(--space-8) var(--space-8);}
   #page-about>div{padding:var(--space-13) var(--space-10) 0 !important;}
   #page-playground>div{padding:var(--space-13) var(--space-8) 0 !important;}
-  #page-lumeno>div,#page-setdm>div,#page-parpro>div,#page-foryou>div{padding:var(--space-13) var(--space-9) var(--space-10) !important;}
+  #page-lumeno>div,#page-setdm>div,#page-parpro>div,#page-foryou>div,#page-atelier>div{padding:var(--space-13) var(--space-9) var(--space-10) !important;}
   .about-grid{grid-template-columns:1fr;gap:var(--space-7);}
   .about-image-wrap{position:static;order:-1;}
   .about-photo-frame{flex:none;}
@@ -2388,7 +2388,7 @@ body #page-about .ak-hi-top{text-align:center !important;}
 
 /* case-study mockup backgrounds matched to each project's own media */
 body #page-lumeno .csx-hero.csx-hero{background:#d0e9fe !important;}
-body #page-parpro .csx-hero.csx-hero{background:linear-gradient(90deg,#93c5e3 0%,#8ec0dc 15%,#80b0c6 85%,#79acc1 100%) !important;}
+body #page-parpro .csx-hero.csx-hero,body #page-atelier .csx-hero.csx-hero{background:linear-gradient(90deg,#93c5e3 0%,#8ec0dc 15%,#80b0c6 85%,#79acc1 100%) !important;}
 
 /* Get in touch: colours swap on hover */
 body .fj-share{border:1px solid var(--c-accent);transition:background-color .2s var(--ease),color .2s var(--ease);}
@@ -3608,25 +3608,25 @@ html body #page-home#page-home .sc-card .sc-atl .atl-photo.atl-photo{right:4% !i
 @media (max-width:768px){.lmf-crit{display:none;}.lmf-row{grid-template-columns:1fr auto;font-size:min(3.6cqw,6cqh);}.lmf-kick{font-size:min(4.6cqw,8cqh) !important;}}
 
 /* ══ case-study vertical rhythm: one scale ══ */
-html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel > div.reveal:has(> .cs-eyebrow){margin-top:64px !important;padding-top:64px !important;}
-html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel > .csx-hero + div.reveal:has(> .cs-eyebrow),html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel > .cs-mockup-wrap + div.reveal:has(> .cs-eyebrow){margin-top:0 !important;padding-top:56px !important;border-top:0 !important;}
-html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel > .cs-mockup-wrap.csx-hero{padding-top:40px !important;padding-bottom:16px !important;}
-html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel .cs-eyebrow{margin-bottom:12px !important;}
-html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel .csx-row{row-gap:12px !important;}
-html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel .csx-row + *{margin-top:32px;}
-html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel .csx-row{margin-bottom:0 !important;}
-html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel .vp-host{margin-bottom:56px !important;}
-html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel .vp-host:last-of-type{margin-bottom:0 !important;}
-html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel .vp-host > p:first-child{margin-bottom:6px !important;}
-html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel .vp-host > p + p{margin-bottom:20px !important;}
-html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel div.reveal > div:has(> .cs-eyebrow){margin-top:56px !important;padding-top:0 !important;border-top:0 !important;}
-html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel > div:has(> .cs-pager){padding-top:80px !important;}
-html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel > div:has(> .cs-pager) .cs-pager{padding-top:40px !important;}
+html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel > div.reveal:has(> .cs-eyebrow),html body .cs-page:is(#page-lumeno,#page-atelier,#page-setdm) .csx-panel > div.reveal:has(> .cs-eyebrow){margin-top:64px !important;padding-top:64px !important;}
+html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel > .csx-hero + div.reveal:has(> .cs-eyebrow),html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel > .cs-mockup-wrap + div.reveal:has(> .cs-eyebrow),html body .cs-page:is(#page-lumeno,#page-atelier,#page-setdm) .csx-panel > .csx-hero + div.reveal:has(> .cs-eyebrow),html body .cs-page:is(#page-lumeno,#page-atelier,#page-setdm) .csx-panel > .cs-mockup-wrap + div.reveal:has(> .cs-eyebrow){margin-top:0 !important;padding-top:56px !important;border-top:0 !important;}
+html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel > .cs-mockup-wrap.csx-hero,html body .cs-page:is(#page-lumeno,#page-atelier,#page-setdm) .csx-panel > .cs-mockup-wrap.csx-hero{padding-top:40px !important;padding-bottom:16px !important;}
+html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel .cs-eyebrow,html body .cs-page:is(#page-lumeno,#page-atelier,#page-setdm) .csx-panel .cs-eyebrow{margin-bottom:12px !important;}
+html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel .csx-row,html body .cs-page:is(#page-lumeno,#page-atelier,#page-setdm) .csx-panel .csx-row{row-gap:12px !important;}
+html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel .csx-row + *,html body .cs-page:is(#page-lumeno,#page-atelier,#page-setdm) .csx-panel .csx-row + *{margin-top:32px;}
+html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel .csx-row,html body .cs-page:is(#page-lumeno,#page-atelier,#page-setdm) .csx-panel .csx-row{margin-bottom:0 !important;}
+html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel .vp-host,html body .cs-page:is(#page-lumeno,#page-atelier,#page-setdm) .csx-panel .vp-host{margin-bottom:56px !important;}
+html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel .vp-host:last-of-type,html body .cs-page:is(#page-lumeno,#page-atelier,#page-setdm) .csx-panel .vp-host:last-of-type{margin-bottom:0 !important;}
+html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel .vp-host > p:first-child,html body .cs-page:is(#page-lumeno,#page-atelier,#page-setdm) .csx-panel .vp-host > p:first-child{margin-bottom:6px !important;}
+html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel .vp-host > p + p,html body .cs-page:is(#page-lumeno,#page-atelier,#page-setdm) .csx-panel .vp-host > p + p{margin-bottom:20px !important;}
+html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel div.reveal > div:has(> .cs-eyebrow),html body .cs-page:is(#page-lumeno,#page-atelier,#page-setdm) .csx-panel div.reveal > div:has(> .cs-eyebrow){margin-top:56px !important;padding-top:0 !important;border-top:0 !important;}
+html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel > div:has(> .cs-pager),html body .cs-page:is(#page-lumeno,#page-atelier,#page-setdm) .csx-panel > div:has(> .cs-pager){padding-top:80px !important;}
+html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel > div:has(> .cs-pager) .cs-pager,html body .cs-page:is(#page-lumeno,#page-atelier,#page-setdm) .csx-panel > div:has(> .cs-pager) .cs-pager{padding-top:40px !important;}
 @media (max-width:768px){
-  html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel > div.reveal:has(> .cs-eyebrow){margin-top:40px !important;padding-top:40px !important;}
-  html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel .vp-host{margin-bottom:40px !important;}
-  html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel div.reveal > div:has(> .cs-eyebrow){margin-top:40px !important;}
-  html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel > div:has(> .cs-pager){padding-top:56px !important;}
+  html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel > div.reveal:has(> .cs-eyebrow),html body .cs-page:is(#page-lumeno,#page-atelier,#page-setdm) .csx-panel > div.reveal:has(> .cs-eyebrow){margin-top:40px !important;padding-top:40px !important;}
+  html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel .vp-host,html body .cs-page:is(#page-lumeno,#page-atelier,#page-setdm) .csx-panel .vp-host{margin-bottom:40px !important;}
+  html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel div.reveal > div:has(> .cs-eyebrow),html body .cs-page:is(#page-lumeno,#page-atelier,#page-setdm) .csx-panel div.reveal > div:has(> .cs-eyebrow){margin-top:40px !important;}
+  html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel > div:has(> .cs-pager),html body .cs-page:is(#page-lumeno,#page-atelier,#page-setdm) .csx-panel > div:has(> .cs-pager){padding-top:56px !important;}
 }
 
 .pf-kick4{margin-bottom:4cqh !important;}
@@ -3634,9 +3634,9 @@ html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel > div:ha
 
 .pf .pf-wipe{top:58% !important;}
 
-html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel > div.reveal:has(> .cs-eyebrow){margin-bottom:0 !important;}
+html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel > div.reveal:has(> .cs-eyebrow),html body .cs-page:is(#page-lumeno,#page-atelier,#page-setdm) .csx-panel > div.reveal:has(> .cs-eyebrow){margin-bottom:0 !important;}
 
-@media(min-width:1101px){html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel>.cs-side.cs-side{box-shadow:inset -1px 0 0 var(--c-line) !important;}}
+@media(min-width:1101px){html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel>.cs-side.cs-side,html body .cs-page:is(#page-lumeno,#page-atelier,#page-setdm) .csx-panel>.cs-side.cs-side{box-shadow:inset -1px 0 0 var(--c-line) !important;}}
 
 /* ══ Dec 25 batch ══ */
 /* Lumeno bridge scene: process -> result */
@@ -3658,8 +3658,8 @@ html body .cs-page#page-setdm .csx-panel > .setdm-meta-row + div.reveal:has(> .c
 html body .lmf .lmf-v1,html body .lmf .lmf-v2{animation:none !important;transform:scale(1.12) !important;transform-origin:50% 88% !important;}
 /* case studies: side column and gutter match home exactly */
 @media(min-width:1101px){
-  html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel.csx-panel{grid-template-columns:var(--side) minmax(0,1fr) !important;column-gap:clamp(var(--space-8),5.5vw,var(--space-11)) !important;padding-right:clamp(var(--space-8),5.5vw,var(--space-11)) !important;}
-  html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel>.cs-side.cs-side{width:auto !important;max-width:none !important;}
+  html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel.csx-panel,html body .cs-page:is(#page-lumeno,#page-atelier,#page-setdm) .csx-panel.csx-panel{grid-template-columns:var(--side) minmax(0,1fr) !important;column-gap:clamp(var(--space-8),5.5vw,var(--space-11)) !important;padding-right:clamp(var(--space-8),5.5vw,var(--space-11)) !important;}
+  html body .cs-page:is(#page-lumeno,#page-parpro,#page-setdm) .csx-panel>.cs-side.cs-side,html body .cs-page:is(#page-lumeno,#page-atelier,#page-setdm) .csx-panel>.cs-side.cs-side{width:auto !important;max-width:none !important;}
 }
 /* Parpro walkthrough: the supplied desk mockup photo, site video placed on its screen */
 html body .pf .pf-s5.pf-s5{background:#e8eaee !important;}
@@ -4552,6 +4552,159 @@ html body .page:not(.active) :is(.vp-btn,.side-bar a,.side-bar button,.sb-toy,.s
 @media (min-width:769px) and (max-width:1100px){
   html body :is(#page-about,#page-playground) .side-main.side-main{padding-top:0 !important;}
 }
+
+/* Atelier case study: video frames, scrollable explorations (removable) */
+html body #page-atelier .atl-cs-vid{border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;background:#f3efe2;}
+html body #page-atelier .atl-cs-vid video{display:block;width:100%;height:auto;}
+html body #page-atelier .atl-cs-hero{width:min(100%,960px);margin:0 auto var(--space-8);}
+html body #page-atelier .atl-cs-cap{font-family:var(--ff-body);font-size:var(--t7);color:var(--text-soft);margin-top:var(--space-3);text-align:center;}
+html body #page-atelier .atl-cs-explore{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-6);}
+html body #page-atelier .atl-cs-explore figure{margin:0;min-width:0;}
+html body #page-atelier .atl-cs-scroll{height:clamp(320px,46vw,560px);overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--border);border-radius:var(--r-md);background:#fff;scrollbar-width:thin;}
+html body #page-atelier .atl-cs-scroll img{display:block;width:100%;height:auto;}
+html body #page-atelier .atl-cs-explore figcaption{font-family:var(--ff-body);font-size:var(--t7);color:var(--text-soft);margin-top:var(--space-3);}
+html body #page-atelier .atl-cs-hint{font-family:var(--ff-body);font-size:var(--t7);color:var(--text-faint);margin-top:var(--space-4);}
+html body #page-atelier .cs-eyebrow + p + .atl-cs-vid,html body #page-atelier .cs-eyebrow + p + p + .atl-cs-vid{margin-top:var(--space-2);}
+@media (max-width:768px){
+  html body #page-atelier .atl-cs-explore{grid-template-columns:1fr;gap:var(--space-7);}
+  html body #page-atelier .atl-cs-scroll{height:420px;}
+  html body #page-atelier .atl-cs-who{grid-template-columns:1fr !important;}
+}
+
+/* Atelier case study hero: plum panel from Atelier's own palette instead of Parpro's blue */
+html body #page-atelier .atl-cs-hero.atl-cs-hero{background:linear-gradient(90deg,#7b4669 0%,#6c3b5d 55%,#5c3150 100%) !important;}
+html body #page-atelier .atl-cs-hero .atl-cs-vid{border-color:rgba(255,255,255,.18);}
+html body #page-atelier .atl-cs-hero .atl-cs-cap{color:rgba(255,248,236,.82);}
+
+/* case studies: labels inside a section (e.g. "Pen cursor", "Home page") read as subheadings, not as grey body text */
+html body .cs-page .csx-panel div.reveal div > p.cs-eyebrow.cs-eyebrow{color:var(--c-ink) !important;font-weight:500 !important;font-size:16px !important;}
+html body .page.cs-page .csx-panel p[style*="font-weight:500"].cs-fade,html body .page.cs-page .csx-panel p[style*="font-weight:500"],html body .page.cs-page .csx-panel .csx-right.csx-right > p[style*="font-weight: 500"],html body .page.cs-page .csx-panel p[style*="font-weight: 500"].cs-fade{color:var(--c-ink) !important;font-weight:500 !important;font-size:16px !important;line-height:24px !important;}
+
+/* Atelier case study: link out to the live site */
+html body #page-atelier .atl-cs-visit{display:inline-flex;align-items:center;gap:8px;margin:0 0 var(--space-8);padding:10px 16px;border:1px solid var(--c-accent);border-radius:var(--r-pill);font-family:var(--ff-body);font-size:15px;line-height:1;color:var(--c-accent);text-decoration:none;background:transparent;transition:background .2s ease,color .2s ease;}
+html body #page-atelier .atl-cs-visit:hover,html body #page-atelier .atl-cs-visit:focus-visible{background:var(--c-accent);color:#fff;}
+html body #page-atelier .atl-cs-visit svg{transition:transform .2s ease;}
+html body #page-atelier .atl-cs-visit:hover svg{transform:translate(2px,-2px);}
+html body #page-atelier a.atl-cs-visit.atl-cs-visit{color:var(--c-accent) !important;text-decoration:none !important;}
+html body #page-atelier a.atl-cs-visit.atl-cs-visit:is(:hover,:focus-visible){color:#fff !important;background:var(--c-accent) !important;border-color:var(--c-accent) !important;}
+
+/* Atelier reception as a group chat: one colour + label per sender */
+html body #page-parpro .atl-cs-visit{display:inline-flex;align-items:center;gap:8px;margin:0 0 var(--space-8);padding:10px 16px;border:1px solid var(--c-accent);border-radius:var(--r-pill);font-family:var(--ff-body);font-size:15px;line-height:1;color:var(--c-accent);text-decoration:none;background:transparent;transition:background .2s ease,color .2s ease;}
+html body #page-parpro .atl-cs-visit:hover,html body #page-parpro .atl-cs-visit:focus-visible{background:var(--c-accent);color:#fff;}
+html body #page-parpro .atl-cs-visit svg{transition:transform .2s ease;}
+html body #page-parpro .atl-cs-visit:hover svg{transform:translate(2px,-2px);}
+html body #page-parpro .pp-cs-video:hover svg{transform:none;}
+html body #page-parpro a.atl-cs-visit.atl-cs-visit{color:var(--c-accent) !important;text-decoration:none !important;}
+html body #page-parpro a.atl-cs-visit.atl-cs-visit:is(:hover,:focus-visible){color:#fff !important;background:var(--c-accent) !important;border-color:var(--c-accent) !important;}
+
+html body .page a.atl-cs-visit.atl-cs-visit{color:var(--c-accent) !important;border-color:var(--c-accent) !important;background:transparent !important;}
+html body .page a.atl-cs-visit.atl-cs-visit:is(:hover,:focus-visible){color:#fff !important;background:var(--c-accent) !important;border-color:var(--c-accent) !important;}
+html body .page button.ba-tab.ba-tab:not(.ba-on):is(:hover,:focus-visible){background:var(--c-accent) !important;border-color:var(--c-accent) !important;color:#fff !important;}
+html body .page button.ba-tab.ba-tab.ba-on,html body .page button.ba-tab.ba-tab.ba-on:hover{background:var(--c-accent) !important;border-color:var(--c-accent) !important;color:#fff !important;}
+html body #page-atelier .atl-chat{display:flex;flex-direction:column;align-items:flex-start;gap:12px;max-width:520px;padding-left:8px;}
+html body #page-atelier .atl-chat p.atl-chat-time{align-self:center;margin:0 0 4px !important;font-family:var(--ff-body);font-size:12px !important;line-height:1.3 !important;color:#8e8e93 !important;font-weight:500 !important;letter-spacing:.01em;}
+html body #page-atelier .atl-chat p.atl-bub{position:relative;margin:0 !important;padding:9px 15px;max-width:min(80%,420px);background:#e9e9eb;border-radius:20px;font-family:var(--ff-body);font-size:16px !important;line-height:1.35 !important;color:#111 !important;font-weight:400 !important;}
+html body #page-atelier .atl-chat p.atl-bub::before{content:"";position:absolute;left:-6px;bottom:0;width:17px;height:21px;background:#e9e9eb;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 21'%3E%3Cpath d='M17 0V21H4C2.3 21 .8 20.7 0 20.2C4.6 18.3 7 14.2 7 8V0Z'/%3E%3C/svg%3E") no-repeat 0 0/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 21'%3E%3Cpath d='M17 0V21H4C2.3 21 .8 20.7 0 20.2C4.6 18.3 7 14.2 7 8V0Z'/%3E%3C/svg%3E") no-repeat 0 0/100% 100%;pointer-events:none;}
+html body #page-atelier .atl-chat p.atl-chat-note{margin:8px 0 0 !important;font-family:var(--ff-body);font-size:13px !important;line-height:1.4 !important;color:var(--c-ink-2) !important;font-weight:400 !important;}
+@media (max-width:600px){html body #page-atelier .atl-chat p.atl-bub{max-width:88%;font-size:15px !important;}}
+html body .page.cs-page .csx-panel p:not(.cs-eyebrow):not([style*="font-weight"]):not([class*="atl-"]):has(+ p:not(.cs-eyebrow):not([style*="font-weight"]):not([class*="atl-"])){margin-bottom:24px !important;}
+html body #page-atelier figure.atl-cs-old{margin:0;max-width:400px;}
+html body #page-atelier figure.atl-cs-old .atl-cs-scroll{height:clamp(360px,40vw,520px);}
+html body #page-atelier figure.atl-cs-old figcaption{font-family:var(--ff-body);font-size:var(--t7);color:var(--text-soft);margin-top:var(--space-3);}
+html body #page-atelier .atl-chat{gap:14px !important;padding-left:0 !important;}
+html body #page-atelier .atl-msg{display:flex;align-items:flex-end;gap:12px;max-width:100%;}
+html body #page-atelier .atl-av{flex:none;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.04);}
+html body #page-atelier .atl-msg p.atl-bub{max-width:min(calc(100% - 42px),420px) !important;}
+html body #page-atelier .atl-chat p.atl-chat-note{margin-left:42px !important;}
+html body #page-atelier .atl-chat p.atl-chat-time{margin-left:42px !important;}
+html body .cs-page#page-atelier .csx-panel > .cs-mockup-wrap.csx-hero.atl-cs-hero{padding-bottom:40px !important;}
+@media (max-width:768px){html body .cs-page#page-atelier .csx-panel > .cs-mockup-wrap.csx-hero.atl-cs-hero{padding-top:16px !important;padding-bottom:16px !important;}}
+html body #page-atelier .atl-cs-explore.atl-cs-explore2{grid-template-columns:repeat(2,minmax(0,1fr));}
+@media (max-width:768px){html body #page-atelier .atl-cs-explore.atl-cs-explore2{grid-template-columns:1fr;}}
+html body #page-atelier .atl-cs-thanks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:var(--space-8);max-width:600px;}
+html body #page-atelier .atl-cs-thanks figure{margin:0;min-width:0;}
+html body #page-atelier .atl-cs-thanks .atl-th-wide{grid-column:1 / -1;}
+html body #page-atelier .atl-cs-thanks img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-md);}
+html body #page-atelier .atl-cs-thanks .atl-th-wide img{aspect-ratio:16/10;object-position:50% 45%;}
+@media (max-width:600px){html body #page-atelier .atl-cs-thanks{grid-template-columns:minmax(0,1fr);gap:10px;}}
+html body #page-atelier a.atl-inline-link.atl-inline-link{color:inherit !important;text-decoration:underline !important;text-decoration-color:rgba(117,88,176,.5) !important;text-underline-offset:3px;text-decoration-thickness:1px;transition:color .2s ease,text-decoration-color .2s ease;}
+html body #page-atelier a.atl-inline-link.atl-inline-link:hover{color:var(--c-accent) !important;text-decoration-color:var(--c-accent) !important;}
+html body #page-atelier .atl-tr + .atl-tr{margin-top:var(--space-9);}
+html body #page-atelier .atl-tr p.atl-sw{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 var(--space-6) !important;font-family:var(--ff-hand) !important;font-size:26px !important;line-height:1.2 !important;font-weight:400 !important;color:var(--c-ink) !important;}
+html body #page-atelier .atl-sw-x{position:relative;color:var(--c-ink-2);}
+html body #page-atelier .atl-sw-ok{position:relative;}
+html body #page-atelier .atl-sw svg{fill:none;stroke-linecap:round;stroke-linejoin:round;}
+html body #page-atelier .atl-sw-strike{position:absolute;left:-4%;top:28%;width:108%;height:50%;stroke:var(--c-ink);stroke-width:1.6;opacity:.75;}
+html body #page-atelier .atl-sw-uline{position:absolute;left:-3%;bottom:-6px;width:106%;height:10px;stroke:var(--c-accent);stroke-width:2.2;}
+html body #page-atelier .atl-sw-arrow{flex:none;width:44px;height:23px;stroke:var(--c-ink-2);stroke-width:1.5;}
+html body #page-atelier .atl-tr-pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-6);margin:0 0 var(--space-6);}
+html body #page-atelier .atl-tr-pics figure{margin:0;min-width:0;}
+html body #page-atelier .atl-tr-pics img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--border);border-radius:var(--r-md);}
+html body #page-atelier .atl-tr-pics figcaption{font-family:var(--ff-body);font-size:var(--t7);color:var(--text-soft);margin-top:var(--space-3);}
+html body #page-atelier .atl-tr p.atl-tr-cost{margin-bottom:0 !important;}
+html body #page-atelier .atl-tr-ck{color:var(--c-ink);font-weight:500;}
+@media (max-width:600px){html body #page-atelier .atl-tr-pics{grid-template-columns:minmax(0,1fr);gap:var(--space-5);}html body #page-atelier .atl-tr p.atl-sw{font-size:23px !important;}}
+html body .page.cs-page#page-atelier .atl-tr > p[style*="font-weight"]{color:var(--c-ink) !important;font-weight:500 !important;font-size:16px !important;line-height:24px !important;}
+html body #page-atelier img.atl-cs-shot{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border:1px solid var(--border);border-radius:var(--r-md);background:#fff;}
+html body #page-atelier figure.atl-cs-old{max-width:360px !important;}
+html body #page-atelier .atl-cs-explore.atl-cs-explore2{max-width:740px;}
+html body #page-atelier .atl-full{margin:var(--space-8) 0 var(--space-9);}
+html body .page.cs-page#page-atelier .atl-full > p[style*="font-weight"]{color:var(--c-ink) !important;font-weight:500 !important;font-size:16px !important;line-height:24px !important;}
+html body #page-atelier .atl-ch{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;width:min(100%,960px);margin:14px auto var(--space-8);text-align:left;}
+html body #page-atelier button.atl-ch-b{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;cursor:pointer;min-width:0;}
+html body #page-atelier .atl-ch-b img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--border);border-radius:8px;transition:border-color .2s ease,transform .2s ease;}
+html body #page-atelier .atl-ch-b span{font-family:var(--ff-body);font-size:13px;line-height:1.3;color:var(--c-ink-2);transition:color .2s ease;}
+html body #page-atelier .atl-ch-b:hover img,html body #page-atelier .atl-ch-b:focus-visible img{border-color:var(--c-accent);}
+html body #page-atelier .atl-ch-b:hover span,html body #page-atelier .atl-ch-b:focus-visible span{color:var(--c-accent);}
+html body #page-atelier .atl-ch-b.is-on img{border-color:var(--c-accent);box-shadow:0 0 0 1px var(--c-accent);}
+html body #page-atelier .atl-ch-b.is-on span{color:var(--c-ink);font-weight:500;}
+@media (max-width:768px){html body #page-atelier .atl-ch{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;margin-top:12px;}}
+html body .cs-page#page-atelier .csx-panel > .cs-mockup-wrap.atl-cs-hero:has(+ .atl-ch){margin-bottom:0 !important;}
+html body #page-atelier .atl-tabs{margin-top:var(--space-7);}
+html body #page-atelier .atl-tab-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:var(--space-6);}
+html body #page-atelier .atl-tp[hidden]{display:none !important;}
+html body #page-atelier .atl-tp > p:last-of-type{margin-bottom:var(--space-6) !important;}
+html body #page-atelier .atl-tp{min-height:0;}
+/* walkthrough card: soft wash, video bleeds off the bottom */
+html body .cs-page#page-atelier .csx-panel > .cs-mockup-wrap.atl-cs-hero.atl-cs-hero{background:linear-gradient(135deg,#ece6f7 0%,#f6f2ea 48%,#fbe3d2 100%) !important;padding:48px 48px 0 !important;border-radius:24px !important;overflow:hidden !important;margin-bottom:var(--space-10) !important;}
+html body #page-atelier .atl-cs-hero .atl-cs-vid{border:0 !important;border-radius:14px 14px 0 0 !important;overflow:hidden;margin-bottom:-7%;box-shadow:0 18px 50px rgba(70,50,110,.16),0 2px 6px rgba(70,50,110,.06);}
+@media (max-width:768px){html body .cs-page#page-atelier .csx-panel > .cs-mockup-wrap.atl-cs-hero.atl-cs-hero{padding:20px 20px 0 !important;border-radius:16px !important;}html body #page-atelier .atl-cs-hero .atl-cs-vid{border-radius:10px 10px 0 0 !important;}}
+/* bento of site sections */
+html body #page-atelier .atl-bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:var(--space-7);}
+html body #page-atelier .atl-bt{margin:0;min-width:0;display:flex;flex-direction:column;background:#f4f1f8;border-radius:18px;padding:10px 10px 16px;}
+html body #page-atelier .atl-bt-v{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:#ece7f2;}
+html body #page-atelier .atl-bt-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+html body #page-atelier .atl-bt figcaption{display:flex;flex-direction:column;gap:3px;padding:12px 6px 0;}
+html body #page-atelier .atl-bt-t{font-family:var(--ff-body);font-size:15px;line-height:1.3;font-weight:500;color:var(--c-ink);}
+html body #page-atelier .atl-bt-d{font-family:var(--ff-body);font-size:14px;line-height:1.5;color:var(--text-soft);}
+html body #page-atelier .atl-bt-pen{grid-column:span 4;grid-row:span 2;}
+html body #page-atelier .atl-bt-pen .atl-bt-v{aspect-ratio:auto;flex:1;min-height:260px;}
+html body #page-atelier .atl-bt-hero,html body #page-atelier .atl-bt-sessions,html body #page-atelier .atl-bt-events,html body #page-atelier .atl-bt-week,html body #page-atelier .atl-bt-footer{grid-column:span 2;}
+@media (max-width:900px){html body #page-atelier .atl-bento{grid-template-columns:repeat(2,minmax(0,1fr));}html body #page-atelier .atl-bt-pen{grid-column:1 / -1;grid-row:auto;}html body #page-atelier .atl-bt-pen .atl-bt-v{aspect-ratio:16/10;flex:none;min-height:0;}html body #page-atelier .atl-bt-hero,html body #page-atelier .atl-bt-sessions,html body #page-atelier .atl-bt-events,html body #page-atelier .atl-bt-week,html body #page-atelier .atl-bt-footer{grid-column:span 1;}}
+@media (max-width:560px){html body #page-atelier .atl-bento{grid-template-columns:minmax(0,1fr);}}
+/* trade-offs as numbered cards on a soft panel */
+html body #page-atelier .atl-trs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:20px;background:#f4f1f8;border-radius:24px;}
+html body #page-atelier .atl-tr{background:#fff;border-radius:16px;padding:26px 28px 28px;min-width:0;}
+html body #page-atelier .atl-tr + .atl-tr{margin-top:0 !important;}
+html body #page-atelier .atl-tr p.atl-tr-num{margin:0 0 4px !important;font-family:var(--ff-hand) !important;font-size:30px !important;line-height:1 !important;color:var(--c-accent) !important;font-weight:400 !important;}
+html body #page-atelier .atl-tr p.atl-sw{font-size:23px !important;margin-bottom:var(--space-5) !important;}
+html body #page-atelier .atl-tr .atl-tr-pics{gap:12px;margin-bottom:var(--space-5);}
+html body #page-atelier .atl-tr .atl-tr-pics figcaption{font-size:13px;margin-top:6px;}
+@media (max-width:900px){html body #page-atelier .atl-trs{grid-template-columns:minmax(0,1fr);padding:12px;gap:12px;border-radius:18px;}html body #page-atelier .atl-tr{padding:22px 20px 24px;}}
+html body #page-atelier .atl-bt-pen .atl-bt-v video{object-position:0% 0%;}
+/* design-system pass: solid ground, token radii, calmer bento */
+html body .cs-page#page-atelier .csx-panel > .cs-mockup-wrap.atl-cs-hero.atl-cs-hero{background:#e2d7f4 !important;border-radius:var(--r-md) !important;}
+html body #page-atelier .atl-cs-hero .atl-cs-vid{border-radius:var(--r-sm) var(--r-sm) 0 0 !important;box-shadow:0 10px 30px rgba(70,50,110,.12) !important;}
+html body .cs-page#page-atelier .csx-panel > .cs-mockup-wrap.atl-cs-hero.atl-cs-hero{border-radius:var(--r-md) !important;}
+html body #page-atelier .atl-trs{background:var(--c-sunken) !important;border-radius:var(--r-md) !important;}
+html body #page-atelier .atl-tr{border-radius:var(--r-md) !important;}
+html body #page-atelier .atl-tr .atl-tr-pics img{border-radius:var(--r-sm) !important;}
+html body #page-atelier .atl-bt{background:none !important;padding:0 !important;border-radius:0 !important;}
+html body #page-atelier .atl-bt-v{border:1px solid var(--border);border-radius:var(--r-md) !important;background:var(--c-sunken) !important;}
+html body #page-atelier .atl-bt figcaption{padding:10px 0 0 !important;gap:2px !important;}
+html body #page-atelier .atl-bt-t{font-size:15px !important;}
+html body #page-atelier .atl-bt-d{font-size:14px !important;}
+html body #page-atelier .atl-bento{gap:24px 16px !important;}
 </style>
 </head>
 <body data-view="home">
@@ -4693,6 +4846,19 @@ html body .page:not(.active) :is(.vp-btn,.side-bar a,.side-bar button,.sb-toy,.s
       </div>
     </div>
 
+    <div class="sc-card reveal" data-page="atelier" style="cursor:none;">
+      <div class="sc-paper">
+        <div class="sc-img sc-atl" data-scene="3">
+          <div class="atl-win atl-lap2"><img class="atl-dev" src="images/atelier-devices.png" alt="The Atelier website on a laptop and a phone"><div class="atl-ph" aria-hidden="true"><div class="atl-ph-in"><video class="atl-ph-v" src="images/atelier-mobile.mp4" muted loop playsinline preload="auto"></video></div></div><div class="atl-scr" aria-hidden="true"><div class="atl-br-bar"><i></i><i></i><i></i><span class="atl-br-url"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2.5" y="5.5" width="7" height="5" rx="1"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/></svg>atelier.place</span></div><div class="atl-br-page"><img src="images/atelier-cover.jpg" alt=""></div></div></div><div class="atl-br" aria-hidden="true"><div class="atl-br-bar"><i></i><i></i><i></i><span class="atl-br-url"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2.5" y="5.5" width="7" height="5" rx="1"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/></svg>atelier.place</span></div><div class="atl-br-load"></div><div class="atl-br-page"><img src="images/atelier-cover.jpg" alt=""></div></div>
+          <div class="atl-search" aria-hidden="true"><div class="atl-sb"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg><span class="atl-q"><span style="--i:0">c</span><span style="--i:1">o</span><span style="--i:2">m</span><span style="--i:3">m</span><span style="--i:4">u</span><span style="--i:5">n</span><span style="--i:6">i</span><span style="--i:7">t</span><span style="--i:8">i</span><span style="--i:9">e</span><span style="--i:10">s</span><span style="--i:11">&#160;</span><span style="--i:12">o</span><span style="--i:13">f</span><span style="--i:14">&#160;</span><span style="--i:15">c</span><span style="--i:16">r</span><span style="--i:17">e</span><span style="--i:18">a</span><span style="--i:19">t</span><span style="--i:20">o</span><span style="--i:21">r</span><span style="--i:22">s</span><span style="--i:23">&#160;</span><span style="--i:24">i</span><span style="--i:25">n</span><span style="--i:26">&#160;</span><span style="--i:27">v</span><span style="--i:28">a</span><span style="--i:29">n</span><span style="--i:30">c</span><span style="--i:31">o</span><span style="--i:32">u</span><span style="--i:33">v</span><span style="--i:34">e</span><span style="--i:35">r</span></span><i class="atl-caret"></i><svg class="atl-x" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg><i class="atl-div"></i><svg class="atl-mic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="7.5" y="2.5" width="5" height="9" rx="2.5"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5"/></svg><svg class="atl-lens" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M13 3h2a2 2 0 0 1 2 2v2M17 13v2a2 2 0 0 1-2 2h-2M7 17H5a2 2 0 0 1-2-2v-2"/><circle cx="10" cy="10" r="2.6"/></svg></div><div class="atl-tabs"><span class="on">All</span><span>Images</span><span>Maps</span><span>News</span><span>Videos</span><span>More</span></div><div class="atl-res"><div class="atl-r atl-r1"><span class="atl-site"><i class="atl-fav">A</i><span class="atl-src"><b>Atelier</b><em>https://atelier.place</em></span></span><span class="atl-t">Atelier: makers of all kinds</span><span class="atl-d">A creative community in Vancouver, bringing ideas to life.</span></div><div class="atl-r atl-r2"><span class="atl-site"><i class="atl-fav atl-fav2">V</i><span class="atl-src"><b>Vancouver Makers Guide</b><em>https://vanmakers.ca &#8250; communities</em></span></span><span class="atl-t">12 creative communities to join in Vancouver</span><span class="atl-d">From life drawing nights to zine swaps, here are the groups where local artists meet.</span></div><div class="atl-r atl-r3"><span class="atl-site"><i class="atl-fav atl-fav3">S</i><span class="atl-src"><b>Studio Commons</b><em>https://studiocommons.ca &#8250; join</em></span></span><span class="atl-t">Shared studios and open sessions for creators</span><span class="atl-d">Drop in to a weekly open studio and meet other makers in the city.</span></div></div><svg class="atl-cur" viewBox="0 0 16 20"><path d="M1.5 1.5v15l4-3.6 2.6 5.6 2.4-1.1-2.6-5.5 5.4-.4z" fill="#1f1d24" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="sc-caption">
+          <span class="sc-title">Giving Atelier a website that matches its brand</span>
+          <span class="sc-meta">Atelier · Web design and development</span>
+        </div>
+      </div>
+    </div>
+
     <div class="sc-card reveal" data-page="parpro" style="cursor:none;">
       <div class="sc-paper">
         <div class="sc-img sc-cover sc-cover--parpro">
@@ -4713,18 +4879,18 @@ html body .page:not(.active) :is(.vp-btn,.side-bar a,.side-bar button,.sb-toy,.s
       </div>
     </div>
 
-    <div class="sc-card sc-locked reveal">
+    <div class="sc-card reveal" data-page="setdm" style="cursor:none;" data-cursor="Under NDA">
       <div class="sc-paper">
-        <div class="sc-img sc-atl" data-scene="3">
-          <div class="atl-win atl-lap2"><img class="atl-dev" src="images/atelier-devices.png" alt="The Atelier website on a laptop and a phone"><div class="atl-ph" aria-hidden="true"><div class="atl-ph-in"><video class="atl-ph-v" src="images/atelier-mobile.mp4" muted loop playsinline preload="auto"></video></div></div><div class="atl-scr" aria-hidden="true"><div class="atl-br-bar"><i></i><i></i><i></i><span class="atl-br-url"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2.5" y="5.5" width="7" height="5" rx="1"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/></svg>atelier.place</span></div><div class="atl-br-page"><img src="images/atelier-cover.jpg" alt=""></div></div></div><div class="atl-br" aria-hidden="true"><div class="atl-br-bar"><i></i><i></i><i></i><span class="atl-br-url"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2.5" y="5.5" width="7" height="5" rx="1"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/></svg>atelier.place</span></div><div class="atl-br-load"></div><div class="atl-br-page"><img src="images/atelier-cover.jpg" alt=""></div></div>
-          <div class="atl-search" aria-hidden="true"><div class="atl-sb"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg><span class="atl-q"><span style="--i:0">c</span><span style="--i:1">o</span><span style="--i:2">m</span><span style="--i:3">m</span><span style="--i:4">u</span><span style="--i:5">n</span><span style="--i:6">i</span><span style="--i:7">t</span><span style="--i:8">i</span><span style="--i:9">e</span><span style="--i:10">s</span><span style="--i:11">&#160;</span><span style="--i:12">o</span><span style="--i:13">f</span><span style="--i:14">&#160;</span><span style="--i:15">c</span><span style="--i:16">r</span><span style="--i:17">e</span><span style="--i:18">a</span><span style="--i:19">t</span><span style="--i:20">o</span><span style="--i:21">r</span><span style="--i:22">s</span><span style="--i:23">&#160;</span><span style="--i:24">i</span><span style="--i:25">n</span><span style="--i:26">&#160;</span><span style="--i:27">v</span><span style="--i:28">a</span><span style="--i:29">n</span><span style="--i:30">c</span><span style="--i:31">o</span><span style="--i:32">u</span><span style="--i:33">v</span><span style="--i:34">e</span><span style="--i:35">r</span></span><i class="atl-caret"></i><svg class="atl-x" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg><i class="atl-div"></i><svg class="atl-mic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="7.5" y="2.5" width="5" height="9" rx="2.5"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5"/></svg><svg class="atl-lens" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M13 3h2a2 2 0 0 1 2 2v2M17 13v2a2 2 0 0 1-2 2h-2M7 17H5a2 2 0 0 1-2-2v-2"/><circle cx="10" cy="10" r="2.6"/></svg></div><div class="atl-tabs"><span class="on">All</span><span>Images</span><span>Maps</span><span>News</span><span>Videos</span><span>More</span></div><div class="atl-res"><div class="atl-r atl-r1"><span class="atl-site"><i class="atl-fav">A</i><span class="atl-src"><b>Atelier</b><em>https://atelier.place</em></span></span><span class="atl-t">Atelier: makers of all kinds</span><span class="atl-d">A creative community in Vancouver, bringing ideas to life.</span></div><div class="atl-r atl-r2"><span class="atl-site"><i class="atl-fav atl-fav2">V</i><span class="atl-src"><b>Vancouver Makers Guide</b><em>https://vanmakers.ca &#8250; communities</em></span></span><span class="atl-t">12 creative communities to join in Vancouver</span><span class="atl-d">From life drawing nights to zine swaps, here are the groups where local artists meet.</span></div><div class="atl-r atl-r3"><span class="atl-site"><i class="atl-fav atl-fav3">S</i><span class="atl-src"><b>Studio Commons</b><em>https://studiocommons.ca &#8250; join</em></span></span><span class="atl-t">Shared studios and open sessions for creators</span><span class="atl-d">Drop in to a weekly open studio and meet other makers in the city.</span></div></div><svg class="atl-cur" viewBox="0 0 16 20"><path d="M1.5 1.5v15l4-3.6 2.6 5.6 2.4-1.1-2.6-5.5 5.4-.4z" fill="#1f1d24" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg></div>
+        <div class="sc-img" style="overflow:hidden;padding:0;">
+          <img class="sc-luma" src="images/setdm-cover.jpg" alt="Luma Ventures logo. The SetDM product is under NDA.">
         </div>
         <div class="sc-caption">
-          <span class="sc-title">Giving a creative community its look</span>
-          <span class="sc-meta">Atelier · Graphic design</span>
+          <span class="sc-title">A data-tracking inbox system for high ticket sales leads</span>
+          <span class="sc-meta">SetDM AI (Luma Ventures) · Founding product designer</span>
         </div>
       </div>
     </div>
+
 
     <div class="sc-card sc-locked reveal">
       <div class="sc-paper">
@@ -4738,19 +4904,6 @@ html body .page:not(.active) :is(.vp-btn,.side-bar a,.side-bar button,.sb-toy,.s
         </div>
       </div>
     </div>
-
-    <div class="sc-card reveal" data-page="setdm" style="cursor:none;" data-cursor="Under NDA">
-      <div class="sc-paper">
-        <div class="sc-img" style="overflow:hidden;padding:0;">
-          <img class="sc-luma" src="images/setdm-cover.jpg" alt="Luma Ventures logo. The SetDM product is under NDA.">
-        </div>
-        <div class="sc-caption">
-          <span class="sc-title">A data-tracking inbox system for high ticket sales leads</span>
-          <span class="sc-meta">SetDM AI (Luma Ventures) · Founding product designer</span>
-        </div>
-      </div>
-    </div>
-
   </div>
 
   <p class="ak-connect m-connect">Don&#8217;t be a stranger! Get in touch on <a class="fl-sub-a" href="https://linkedin.com/in/irisdan" target="_blank" rel="noopener noreferrer">LinkedIn</a>, <a class="fl-sub-a" href="https://twitter.com/irisdanna_" target="_blank" rel="noopener noreferrer">X</a>, or <a class="fl-sub-a" href="mailto:irisdanna05@gmail.com">Email</a>.</p>
@@ -5049,13 +5202,13 @@ html body .page:not(.active) :is(.vp-btn,.side-bar a,.side-bar button,.sb-toy,.s
 
     <!-- 02 Problem -->
     <div class="reveal" style="border-top:1px solid var(--border);padding-top:var(--space-10);margin-bottom:var(--space-11);">
-      <p class="cs-eyebrow">Problem</p>
+      <p class="cs-eyebrow">Readability</p>
       <p class="cs-problem">Lumeno's AI chat offers no reading customisation, giving students no way to adapt the features to their needs, leading to difficult and unusable product experiences.</p>
     </div>
 
     <!-- 03 Audit -->
     <div id="cs-s03" class="reveal" style="border-top:1px solid var(--border);padding-top:var(--space-10);margin-bottom:var(--space-10);">
-      <p class="cs-eyebrow">Audit</p>
+      <p class="cs-eyebrow">Accessibility audit</p>
       <h3 role="heading" aria-level="2" style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t4) * 1.1);font-weight:400;color:var(--ink);margin-bottom:var(--space-6);line-height:1.35;">Finding what the product was getting wrong</h3>
       <p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:var(--space-5);">I ran a WCAG 2.2 compliance review, a heuristic evaluation of the app's key flows, and looked into the beta feedback given to us. From the feedback, I knew to prioritise tackling the wall of text the product would produce, as it was the most emphasised problem from the users.</p>
 
@@ -5102,7 +5255,7 @@ html body .page:not(.active) :is(.vp-btn,.side-bar a,.side-bar button,.sb-toy,.s
 
     <!-- 04 What we shipped -->
     <div id="cs-s04" class="reveal" style="border-top:1px solid var(--border);padding-top:var(--space-10);margin-bottom:var(--space-10);">
-      <p class="cs-eyebrow">Solution</p>
+      <p class="cs-eyebrow">Reading controls</p>
       <h3 role="heading" aria-level="2" style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t4) * 1.1);font-weight:400;color:var(--ink);margin-bottom:var(--space-6);line-height:1.35;">Users get the control</h3>
       <p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:var(--space-8);">The audit made clear that students had no control over how information was presented to them. The solution was to give that control back directly through in-app features.</p>
 
@@ -5122,7 +5275,7 @@ html body .page:not(.active) :is(.vp-btn,.side-bar a,.side-bar button,.sb-toy,.s
 
       <!-- Add-on features -->
       <div style="border-top:1px solid var(--border);padding-top:var(--space-10);margin-top:var(--space-10);">
-        <p class="cs-eyebrow">Add-on features</p>
+        <p class="cs-eyebrow">Voice features</p>
         <div class="lumeno-addl-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6);">
           <div style="background:var(--bg2);border-radius:var(--r-md);padding:var(--space-6) var(--space-6);">
             <p style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t6) * 1.1);font-weight:400;color:var(--ink);margin-bottom:var(--space-2);">Speech to text</p>
@@ -5138,16 +5291,23 @@ html body .page:not(.active) :is(.vp-btn,.side-bar a,.side-bar button,.sb-toy,.s
 
     <!-- 05 Reflections -->
     <div id="cs-s05" class="reveal" style="border-top:1px solid var(--border);padding-top:var(--space-10);margin-bottom:0;">
-      <p class="cs-eyebrow">Reflections</p>
+      <p class="cs-eyebrow">Reflection</p>
       <h3 role="heading" aria-level="2" style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t4) * 1.1);font-weight:400;color:var(--ink);margin-bottom:var(--space-6);line-height:1.35;">What this project taught me</h3>
       <p style="font-family:var(--ff-body);font-size:var(--t6);font-weight:500;color:var(--ink);margin-bottom:var(--space-3);">Accessibility should be kept front and centre</p>
       <p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:var(--space-8);">As I was given the accessibility audit task after most of the main product was already built out, it made me realise how often accessibility goes overlooked in products. My main takeaway is that accessibility should be looked at in the early stages of building a product, and not as an add-on.</p>
     </div>
 
+    <!-- Thank you -->
+    <div class="reveal" style="border-top:1px solid var(--border);padding-top:var(--space-10);margin-bottom:var(--space-10);">
+      <p class="cs-eyebrow">Credits</p>
+      <h3 role="heading" aria-level="2" style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t4) * 1.1);font-weight:400;color:var(--ink);line-height:1.35;margin-bottom:var(--space-6);">Learning from the team</h3>
+      <p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:0;">This internship taught me so much about working in a team. Massive thanks to my fellow designers, for teaching me your skills, and the devs, for being so patient with me while I learned how to do a clean handoff!</p>
+    </div>
+
     <div style="margin-top:auto;padding-top:var(--space-10);margin-left:-75px;margin-right:-75px;">
       <div class="cs-pager" role="navigation" aria-label="More case studies">
         <a href="#" data-page="setdm" class="cs-pager-link cs-prev"><span class="cs-pager-k">&#8592; Previous</span><span class="cs-pager-t">SetDM AI</span></a>
-        <a href="#" data-page="parpro" class="cs-pager-link cs-next"><span class="cs-pager-k">Next &#8594;</span><span class="cs-pager-t">Parpro Consulting Ltd.</span></a>
+        <a href="#" data-page="atelier" class="cs-pager-link cs-next"><span class="cs-pager-k">Next &#8594;</span><span class="cs-pager-t">Atelier</span></a>
       </div>
 <div class="m-toy-bar"><span class="mt-tap" aria-hidden="true"><span class="mt-tap-t">tap me</span><svg viewBox="0 0 28 36" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5 C14 6 19 14 17 32"/><path d="M12 26.5 L17 33 L22 26"/></svg></span><button type="button" class="sb-toy m-toy" aria-label="Pull a petal off the flower"><svg class="sbt" viewBox="0 0 24 48" fill="none" stroke="currentColor" stroke-width="0.6" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10" aria-hidden="true"><g class="sbt-stem"><path d="M12 17.5 V45"/><path d="M11.70 45.00 Q10.78 34.15 6.60 26.20 Q5.89 35.48 11.70 45.00 Z" fill="var(--c-iris-leaf)"/><path d="M11.55 43.83 Q9.32 36.97 7.62 29.96 Q9.11 37.02 11.24 43.91 Z" fill="#4f7348" opacity=".85" stroke="none"/><path d="M11.70 45.00 Q10.78 34.15 6.60 26.20 Q5.89 35.48 11.70 45.00 Z"/><path d="M12.20 45.00 Q16.62 39.35 17.20 32.20 Q13.68 38.20 12.20 45.00 Z" fill="var(--c-iris-leaf)"/><path d="M12.65 44.29 Q14.68 39.63 16.20 34.76 Q14.48 39.55 12.35 44.17 Z" fill="#4f7348" opacity=".85" stroke="none"/><path d="M12.20 45.00 Q16.62 39.35 17.20 32.20 Q13.68 38.20 12.20 45.00 Z"/><path d="M12.00 22.40 Q9.66 19.39 6.00 18.30 Q8.02 21.79 12.00 22.40 Z" fill="var(--c-iris-leaf)"/><path d="M11.73 22.02 Q9.40 20.67 7.20 19.12 Q9.27 20.85 11.55 22.29 Z" fill="#4f7348" opacity=".85" stroke="none"/><path d="M12.00 22.40 Q9.66 19.39 6.00 18.30 Q8.02 21.79 12.00 22.40 Z"/><path d="M12.00 26.20 Q15.78 25.25 17.40 21.70 Q13.98 23.09 12.00 26.20 Z" fill="var(--c-iris-leaf)"/><path d="M12.43 26.05 Q14.48 24.46 16.32 22.60 Q14.35 24.29 12.22 25.81 Z" fill="#4f7348" opacity=".85" stroke="none"/><path d="M12.00 26.20 Q15.78 25.25 17.40 21.70 Q13.98 23.09 12.00 26.20 Z"/></g><g class="sbt-bloom"><g class="sbt-petal" data-k="0"><path d="M12.00 13.00 Q17.05 7.73 12.60 4.00 Q8.23 7.14 12.00 13.00 Z" fill="var(--c-iris-petal)"/><path d="M12.00 13.00 Q14.29 9.23 12.42 6.70 Q10.46 8.97 12.00 13.00 Z" fill="#7a68c8" stroke="none" opacity=".8"/><path d="M12.22 11.93 Q12.38 8.87 12.48 5.80 Q12.18 8.85 11.92 11.91 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M12.18 11.90 Q11.42 9.76 11.14 7.52 Q11.27 9.79 11.96 11.94 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M12.18 11.95 Q13.08 9.90 13.44 7.67 Q12.94 9.86 11.97 11.89 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M12.16 11.92 Q11.84 9.29 11.81 6.66 Q11.72 9.30 11.98 11.92 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M12.16 11.94 Q12.73 9.36 12.96 6.74 Q12.61 9.34 11.98 11.90 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M12.00 13.00 Q17.05 7.73 12.60 4.00 Q8.23 7.14 12.00 13.00 Z"/></g><g class="sbt-petal" data-k="1"><path d="M11.60 13.40 Q6.40 11.37 4.20 15.20 Q7.77 17.00 11.60 13.40 Z" fill="var(--c-iris-petal)"/><path d="M11.60 13.40 Q8.16 12.81 6.42 14.66 Q8.76 15.25 11.60 13.40 Z" fill="#7a68c8" stroke="none" opacity=".8"/><path d="M11.16 13.51 Q9.45 12.89 7.90 14.30 Q9.93 14.84 11.16 13.51 Z" fill="#f2c14e" stroke="none"/><path d="M10.68 13.47 Q8.17 14.13 5.68 14.84 Q8.22 14.33 10.75 13.76 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M10.66 13.52 Q9.10 14.59 7.36 15.29 Q9.17 14.72 10.76 13.71 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M10.71 13.51 Q8.84 13.43 7.00 13.83 Q8.85 13.57 10.72 13.73 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M10.68 13.53 Q8.64 14.41 6.52 15.06 Q8.68 14.52 10.74 13.70 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M10.70 13.53 Q8.50 13.78 6.34 14.33 Q8.51 13.90 10.73 13.70 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M11.60 13.40 Q6.40 11.37 4.20 15.20 Q7.77 17.00 11.60 13.40 Z"/></g><g class="sbt-petal" data-k="2"><path d="M12.50 13.50 Q15.71 17.77 19.60 16.60 Q18.06 12.38 12.50 13.50 Z" fill="var(--c-iris-petal)"/><path d="M12.50 13.50 Q15.02 15.85 17.47 15.67 Q16.05 13.51 12.50 13.50 Z" fill="#7a68c8" stroke="none" opacity=".8"/><path d="M12.93 13.69 Q13.92 15.24 16.05 15.05 Q14.74 13.36 12.93 13.69 Z" fill="#f2c14e" stroke="none"/><path d="M13.29 14.01 Q15.73 15.02 18.18 15.98 Q15.81 14.83 13.41 13.73 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M13.33 13.98 Q15.23 14.15 17.03 14.73 Q15.26 14.01 13.38 13.76 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M13.29 13.96 Q14.71 15.25 16.42 16.14 Q14.79 15.13 13.42 13.78 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M13.32 13.96 Q15.50 14.54 17.61 15.36 Q15.54 14.43 13.38 13.79 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M13.31 13.95 Q15.23 15.14 17.30 16.06 Q15.29 15.03 13.40 13.79 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M12.50 13.50 Q15.71 17.77 19.60 16.60 Q18.06 12.38 12.50 13.50 Z"/></g><g class="sbt-petal" data-k="3"><path d="M12.10 14.00 Q10.66 16.67 12.50 18.60 Q13.98 16.39 12.10 14.00 Z" fill="var(--c-iris-petal)"/><path d="M12.10 14.00 Q11.54 15.83 12.38 17.22 Q12.97 15.71 12.10 14.00 Z" fill="#7a68c8" stroke="none" opacity=".8"/><path d="M12.00 14.56 Q12.18 16.12 12.42 17.68 Q12.38 16.11 12.30 14.54 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M12.04 14.58 Q12.52 15.62 12.77 16.72 Q12.66 15.58 12.25 14.52 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M12.04 14.54 Q11.82 15.65 11.91 16.80 Q11.97 15.67 12.26 14.56 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M12.06 14.57 Q12.39 15.87 12.60 17.20 Q12.51 15.85 12.24 14.54 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M12.06 14.55 Q12.02 15.90 12.16 17.24 Q12.14 15.90 12.24 14.55 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M12.10 14.00 Q10.66 16.67 12.50 18.60 Q13.98 16.39 12.10 14.00 Z"/></g></g></svg></button></div>
 <button type="button" class="fl-top m-top"><svg class="arr" viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10.5V1.8M2.4 5.2 6 1.6l3.6 3.6"/></svg>Back to top</button>
@@ -5198,13 +5358,13 @@ html body .page:not(.active) :is(.vp-btn,.side-bar a,.side-bar button,.sb-toy,.s
 
     <!-- 02 Problem -->
     <div class="reveal" style="border-top:1px solid var(--border);padding-top:var(--space-10);margin-bottom:var(--space-11);">
-      <p class="cs-eyebrow">Problem</p>
+      <p class="cs-eyebrow">Missing piece</p>
       <p class="cs-problem">There is no easy, intentional way to pass these stories down. The camera captures, the camera roll stores, and nothing delivers a message meant to be watched years later.</p>
     </div>
 
     <!-- 03 Research -->
     <div id="fy-s03" class="reveal" style="border-top:1px solid var(--border);padding-top:var(--space-10);margin-bottom:var(--space-10);">
-      <p class="cs-eyebrow">Research</p>
+      <p class="cs-eyebrow">Existing behaviour</p>
       <h3 role="heading" aria-level="2" style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t4) * 1.1);font-weight:400;color:var(--ink);margin-bottom:var(--space-6);line-height:1.35;">The behaviour already existed, without a product</h3>
       <p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:var(--space-5);">We started from what people were already doing. Viral videos of “wannabe parents” recording messages to future kids, chronicling relationships and making time capsules showed the need was real. A New Yorker piece on falling birth rates, “The End of Children”, gave us the contrast to open with.</p>
       <p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:var(--space-8);">To check the audience was more than a trend, we recorded friends talking to their future children. Those clips became the heart of our pitch. A child’s drawing (“To relax my dad likes to…”) reminded us that kids do become curious about their parents as people.</p>
@@ -5220,7 +5380,7 @@ html body .page:not(.active) :is(.vp-btn,.side-bar a,.side-bar button,.sb-toy,.s
 
     <!-- 04 Solution -->
     <div id="fy-s04" class="reveal" style="border-top:1px solid var(--border);padding-top:var(--space-10);margin-bottom:var(--space-10);">
-      <p class="cs-eyebrow">Solution</p>
+      <p class="cs-eyebrow">Two products</p>
       <h3 role="heading" aria-level="2" style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t4) * 1.1);font-weight:400;color:var(--ink);margin-bottom:var(--space-6);line-height:1.35;">An app for the storyteller, a website for the child</h3>
       <p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:var(--space-6);">We split the product around two different people. The app makes capturing and organising effortless for the parent. The website makes the stories meaningful for the child. Each failure point gets a direct answer:</p>
       <div class="fy-grid fy-grid-3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-5);margin-bottom:var(--space-8);"><div style="background:var(--bg2);border-radius:var(--r-md);padding:var(--space-6);"><p style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t6) * 1.1);font-weight:400;color:var(--ink);margin-bottom:var(--space-2);">Capture</p><p style="font-family:var(--ff-body);font-size:var(--t7);line-height:1.75;color:var(--text-soft);margin:0;">The app opens straight to the camera. Prompts give a first line, so starting costs one tap.</p></div><div style="background:var(--bg2);border-radius:var(--r-md);padding:var(--space-6);"><p style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t6) * 1.1);font-weight:400;color:var(--ink);margin-bottom:var(--space-2);">Organise</p><p style="font-family:var(--ff-body);font-size:var(--t7);line-height:1.75;color:var(--text-soft);margin:0;">On save, the story gets a title, description and folder in the same step, while the parent still has full context.</p></div><div style="background:var(--bg2);border-radius:var(--r-md);padding:var(--space-6);"><p style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t6) * 1.1);font-weight:400;color:var(--ink);margin-bottom:var(--space-2);">Deliver</p><p style="font-family:var(--ff-body);font-size:var(--t7);line-height:1.75;color:var(--text-soft);margin:0;">Those same fields build the private website. Any story can unlock on a date or at a milestone.</p></div></div>
@@ -5231,7 +5391,7 @@ html body .page:not(.active) :is(.vp-btn,.side-bar a,.side-bar button,.sb-toy,.s
 
     <!-- 05 Decisions -->
     <div id="fy-s05" class="reveal" style="border-top:1px solid var(--border);padding-top:var(--space-10);margin-bottom:var(--space-10);">
-      <p class="cs-eyebrow">Decisions</p>
+      <p class="cs-eyebrow">Key decisions</p>
       <h3 role="heading" aria-level="2" style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t4) * 1.1);font-weight:400;color:var(--ink);margin-bottom:var(--space-6);line-height:1.35;">The calls that shaped the product</h3>
       <div style="margin-bottom:var(--space-10);"><p style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t5) * 1.1);font-weight:400;color:var(--ink);margin-bottom:var(--space-2);">Prompts that give permission to start</p><p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:var(--space-6);">Talking to a blank camera is hard, and a good question gives you permission to begin. We tested a one-at-a-time card deck against a list, and the list won because it shows many ways in at once. Prompts stay practical (“Tell the story of your first job”) rather than sentimental, with small hints underneath to keep answers personal. One category is about the parent as a person, since kids rarely ask about their parents until they’re grown.</p><div class="fy-ph" style="aspect-ratio:16/9;"><span class="fy-ph-k">Visual coming soon</span><span class="fy-ph-v">Prompt list</span></div></div>
       <div style="margin-bottom:var(--space-10);"><p style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t5) * 1.1);font-weight:400;color:var(--ink);margin-bottom:var(--space-2);">Organising that never feels like a chore</p><p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:var(--space-6);">A child will never dig through hundreds of clips, so every story goes into a folder, and folders become chapters on the website. Organising happens right after recording, never as a separate task. Every input does double duty: the title becomes the website headline, the description becomes the line read before pressing play, and the folder becomes a section.</p><div class="fy-ph" style="aspect-ratio:16/9;"><span class="fy-ph-k">Visual coming soon</span><span class="fy-ph-v">Library and folders</span></div></div>
@@ -5284,7 +5444,7 @@ html body .page:not(.active) :is(.vp-btn,.side-bar a,.side-bar button,.sb-toy,.s
 
     <!-- 10 AI -->
     <div id="fy-s10" class="reveal" style="border-top:1px solid var(--border);padding-top:var(--space-10);margin-bottom:var(--space-10);">
-      <p class="cs-eyebrow">Working with AI</p>
+      <p class="cs-eyebrow">AI workflow</p>
       <h3 role="heading" aria-level="2" style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t4) * 1.1);font-weight:400;color:var(--ink);margin-bottom:var(--space-6);line-height:1.35;">Breadth from AI, judgement from us</h3>
       <p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:var(--space-6);">We worked with Claude directly in a shared design canvas, with code running in a cloud workspace. We split the work deliberately:</p>
       <div class="fy-grid fy-grid-2" style="display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-5);margin-bottom:var(--space-8);"><div style="background:var(--bg2);border-radius:var(--r-md);padding:var(--space-6);"><p style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t6) * 1.1);font-weight:400;color:var(--ink);margin-bottom:var(--space-2);">What Claude did</p><p style="font-family:var(--ff-body);font-size:var(--t7);line-height:1.75;color:var(--text-soft);margin:0;">Generated lo-fi wireframes and hi-fi directions in volume, built the website screens and the interactive app prototype, drafted brand pages and early scripts, cleaned up our smiley sketch into a vector, designed the slides, and edited video with speech-to-text timestamps and ffmpeg.</p></div><div style="background:var(--bg2);border-radius:var(--r-md);padding:var(--space-6);"><p style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t6) * 1.1);font-weight:400;color:var(--ink);margin-bottom:var(--space-2);">What we did</p><p style="font-family:var(--ff-body);font-size:var(--t7);line-height:1.75;color:var(--text-soft);margin:0;">Came up with the concept, audience and research, sketched the logo, made every call on direction, picked the clip timestamps by ear, wrote the final script and the exploration write-up, and corrected the output again and again.</p></div></div>
@@ -5293,7 +5453,7 @@ html body .page:not(.active) :is(.vp-btn,.side-bar a,.side-bar button,.sb-toy,.s
 
     <!-- 11 Reflections -->
     <div id="fy-s11" class="reveal" style="border-top:1px solid var(--border);padding-top:var(--space-10);margin-bottom:0;">
-      <p class="cs-eyebrow">Reflections</p>
+      <p class="cs-eyebrow">Reflection</p>
       <h3 role="heading" aria-level="2" style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t4) * 1.1);font-weight:400;color:var(--ink);margin-bottom:var(--space-6);line-height:1.35;">What this project taught me</h3>
       <p style="font-family:var(--ff-body);font-size:var(--t6);font-weight:500;color:var(--ink);margin-bottom:var(--space-3);">Rejecting options is part of designing</p>
       <p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:var(--space-8);">Seeing ten home layouts and four hi-fi directions we didn’t like taught us more about the brand than any single good one. Breadth is only useful if you’re willing to say no to most of it.</p>
@@ -5354,7 +5514,7 @@ html body .page:not(.active) :is(.vp-btn,.side-bar a,.side-bar button,.sb-toy,.s
 
     <!-- 02 Problem -->
     <div class="reveal" style="border-top:1px solid var(--border);padding-top:var(--space-10);margin-bottom:var(--space-11);">
-      <p class="cs-eyebrow">Problem</p>
+      <p class="cs-eyebrow">Inbox overload</p>
       <p class="cs-problem">DM setters juggle hundreds of conversations a day in an inbox with no pipeline visibility and nothing to reduce cognitive load, making it slow, error-prone, and impossible to sustain without burning out.</p>
     </div>
 
@@ -5378,6 +5538,13 @@ html body .page:not(.active) :is(.vp-btn,.side-bar a,.side-bar button,.sb-toy,.s
         <p class="nda-h" role="heading" aria-level="2">This project is under NDA</p>
         <p class="nda-p">I can&#8217;t share screens publicly yet, but I&#8217;m happy to walk you through the work, my process and the outcomes on a call. Reach out by <a class="fl-sub-a" href="mailto:irisdanna05@gmail.com">Email</a> or on <a class="fl-sub-a" href="https://linkedin.com/in/irisdan" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
       </div>
+    </div>
+
+    <!-- Credits -->
+    <div class="reveal" style="border-top:1px solid var(--border);padding-top:var(--space-10);margin-bottom:var(--space-10);">
+      <p class="cs-eyebrow">Credits</p>
+      <h3 role="heading" aria-level="2" style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t4) * 1.1);font-weight:400;color:var(--ink);line-height:1.35;margin-bottom:var(--space-6);">The team behind SetDM</h3>
+      <p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:0;">Thank you Ayden, our CEO, for teaching me everything I know about business thinking and building products. And to the rest of the team: your energy and ambition pushed me to keep getting better as a designer and product builder. Thank you for trusting me and growing with me!</p>
     </div>
 
     <div style="margin-top:auto;padding-top:var(--space-10);margin-left:-75px;margin-right:-75px;">
@@ -5415,6 +5582,7 @@ html body .page:not(.active) :is(.vp-btn,.side-bar a,.side-bar button,.sb-toy,.s
       </div>
       <h1 style="font-family:var(--ff-body);font-size:calc(clamp(var(--t2),6vw,var(--t1)) * 1.1);font-weight:400;color:var(--ink);line-height:1.05;letter-spacing:var(--tracking);margin-bottom:var(--space-7);">Giving a bookkeeping firm a brand people trust</h1>
       <div class="cs-tldr"><p class="tldr-line">In 2.5 days, our team of four rebuilt Parpro&#8217;s brand and website to increase their consultation bookings and customer trust.</p></div>
+      <a class="atl-cs-visit pp-cs-video" href="https://youtu.be/PkFDXc490_Q?t=124" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 12 12" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M3.5 2.2v7.6L9.8 6z"/></svg>Watch our process walkthrough</a>
       <img loading="lazy" class="cs-mockup-wrap" src="images/parprocasestudy.png" alt="Parpro Consulting — case study mockup" style="width:70%;border-radius:var(--r-md);display:block;margin-bottom:var(--space-8);margin-left:auto;margin-right:auto;">
     </div>
 
@@ -5435,13 +5603,13 @@ html body .page:not(.active) :is(.vp-btn,.side-bar a,.side-bar button,.sb-toy,.s
 
     <!-- 02 Problem -->
     <div class="reveal" style="border-top:1px solid var(--border);padding-top:var(--space-10);margin-bottom:var(--space-10);">
-      <p class="cs-eyebrow">Problem</p>
+      <p class="cs-eyebrow">Trust gap</p>
       <p class="cs-problem" style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:0;">Parpro's current website design suffers from a weak establishment of brand identity and a lack of uniqueness, which results in diminished bookings, reduced trust, and lower engagement levels.</p>
     </div>
 
     <!-- 04 Empathise Phase -->
     <div class="reveal" style="border-top:1px solid var(--border);padding-top:var(--space-10);margin-bottom:var(--space-10);">
-      <p class="cs-eyebrow">Empathise</p>
+      <p class="cs-eyebrow">User research</p>
       <h3 role="heading" aria-level="2" style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t4) * 1.1);font-weight:400;color:var(--ink);margin-bottom:var(--space-6);line-height:1.35;">Getting to the root of the problem</h3>
       <p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:var(--space-8);">We started by interviewing the CEO to understand the brand's needs. We began by gauging the brand identity, asking questions like, "if your company was a person, what car would they drive?", and then moved onto questions regarding his goals and current results.</p>
 
@@ -5527,7 +5695,7 @@ html body .page:not(.active) :is(.vp-btn,.side-bar a,.side-bar button,.sb-toy,.s
 
     <!-- 05 Define Phase -->
     <div class="reveal" style="border-top:1px solid var(--border);padding-top:var(--space-10);margin-bottom:var(--space-10);">
-      <p class="cs-eyebrow">Define</p>
+      <p class="cs-eyebrow">Priorities</p>
       <h3 role="heading" aria-level="2" style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t4) * 1.1);font-weight:400;color:var(--ink);margin-bottom:var(--space-6);line-height:1.35;">Starting the redesign</h3>
       <p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:var(--space-8);">With research complete, we identified three specific things to prioritise for the redesign.</p>
 
@@ -5557,7 +5725,7 @@ html body .page:not(.active) :is(.vp-btn,.side-bar a,.side-bar button,.sb-toy,.s
 
     <!-- 06 Ideate -->
     <div class="reveal" style="border-top:1px solid var(--border);padding-top:var(--space-10);margin-bottom:var(--space-10);">
-      <p class="cs-eyebrow">Ideate</p>
+      <p class="cs-eyebrow">Visual identity</p>
       <h3 role="heading" aria-level="2" style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t4) * 1.1);font-weight:400;color:var(--ink);margin-bottom:var(--space-6);line-height:1.35;">Logo, design system, and animation brainstorming</h3>
 
       <p style="font-family:var(--ff-body);font-size:var(--t6);font-weight:500;color:var(--ink);margin-bottom:var(--space-3);">Logo redesign</p>
@@ -5583,7 +5751,7 @@ html body .page:not(.active) :is(.vp-btn,.side-bar a,.side-bar button,.sb-toy,.s
 
     <!-- 07 Design -->
     <div class="reveal" style="border-top:1px solid var(--border);padding-top:var(--space-10);margin-bottom:var(--space-10);">
-      <p class="cs-eyebrow">Design</p>
+      <p class="cs-eyebrow">Every page</p>
       <h3 role="heading" aria-level="2" style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t4) * 1.1);font-weight:400;color:var(--ink);margin-bottom:var(--space-8);line-height:1.35;">The redesign across every page</h3>
 
       <!-- Before/after rows -->
@@ -5700,27 +5868,41 @@ html body .page:not(.active) :is(.vp-btn,.side-bar a,.side-bar button,.sb-toy,.s
 
     <!-- 08 Results -->
     <div class="reveal" style="border-top:1px solid var(--border);padding-top:var(--space-10);margin-bottom:var(--space-10);">
-      <p class="cs-eyebrow">Results</p>
-      <h3 role="heading" aria-level="2" style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t4) * 1.1);font-weight:400;color:var(--ink);margin-bottom:var(--space-8);line-height:1.35;">What the redesign achieved</h3>
+      <p class="cs-eyebrow">Outcome</p>
+      <h3 role="heading" aria-level="2" style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t4) * 1.1);font-weight:400;color:var(--ink);margin-bottom:var(--space-8);line-height:1.35;">What the judges said</h3>
+      <p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:var(--space-5);">We presented the redesign to the FLUI judges at the end of the sprint, and they scored us highly across the judging categories. They also told us the project showed a clear grasp of the whole design process, from research through to the final screens.</p>
+      <p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:var(--space-8);">I don&#8217;t have the score sheet anymore, so I can&#8217;t share exact numbers. These are the areas we were judged on:</p>
       <div class="pp-results" style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-6);">
         <div>
-          <p style="font-family:var(--ff-body);font-size:var(--t6);font-weight:500;color:var(--ink);margin-bottom:var(--space-2);">Higher user retention</p>
-          <p style="font-family:var(--ff-body);font-size:var(--t7);color:var(--text-soft);line-height:1.65;">By reducing redundant text, stock images, and unneeded features, and adding non-distracting animations, users stay engaged on the site for longer.</p>
+          <p style="font-family:var(--ff-body);font-size:var(--t6);font-weight:500;color:var(--ink);margin-bottom:var(--space-2);">Research and problem framing</p>
+          <p style="font-family:var(--ff-body);font-size:var(--t7);color:var(--text-soft);line-height:1.65;">Every change traced back to the CEO interview and our user tests.</p>
         </div>
         <div>
-          <p style="font-family:var(--ff-body);font-size:var(--t6);font-weight:500;color:var(--ink);margin-bottom:var(--space-2);">More accessible experience</p>
-          <p style="font-family:var(--ff-body);font-size:var(--t7);color:var(--text-soft);line-height:1.65;">The redesigned site is more intuitive for people who may not be tech-literate, making the experience easier and more inclusive across multiple groups of users.</p>
+          <p style="font-family:var(--ff-body);font-size:var(--t6);font-weight:500;color:var(--ink);margin-bottom:var(--space-2);">Information architecture</p>
+          <p style="font-family:var(--ff-body);font-size:var(--t7);color:var(--text-soft);line-height:1.65;">Navigation and content were restructured so people can find services, resources and how to get in touch without hunting.</p>
         </div>
         <div>
-          <p style="font-family:var(--ff-body);font-size:var(--t6);font-weight:500;color:var(--ink);margin-bottom:var(--space-2);">Friendlier and trustworthy brand</p>
-          <p style="font-family:var(--ff-body);font-size:var(--t7);color:var(--text-soft);line-height:1.65;">Parpro now has a hint of personality while maintaining a professional, neat brand identity. More cohesion in the branding gives potential clients more reasons to trust the company.</p>
+          <p style="font-family:var(--ff-body);font-size:var(--t6);font-weight:500;color:var(--ink);margin-bottom:var(--space-2);">Visual design and branding</p>
+          <p style="font-family:var(--ff-body);font-size:var(--t7);color:var(--text-soft);line-height:1.65;">The new logo and design system gave Parpro a consistent identity that feels professional with a hint of personality.</p>
+        </div>
+        <div>
+          <p style="font-family:var(--ff-body);font-size:var(--t6);font-weight:500;color:var(--ink);margin-bottom:var(--space-2);">Usability</p>
+          <p style="font-family:var(--ff-body);font-size:var(--t7);color:var(--text-soft);line-height:1.65;">Clearer form directions and calls to action, plus removing the popup and the misleading map that made people distrust the site.</p>
+        </div>
+        <div>
+          <p style="font-family:var(--ff-body);font-size:var(--t6);font-weight:500;color:var(--ink);margin-bottom:var(--space-2);">Accessibility</p>
+          <p style="font-family:var(--ff-body);font-size:var(--t7);color:var(--text-soft);line-height:1.65;">A clearer type hierarchy throughout, and an audio option so articles can be read aloud.</p>
+        </div>
+        <div>
+          <p style="font-family:var(--ff-body);font-size:var(--t6);font-weight:500;color:var(--ink);margin-bottom:var(--space-2);">Presentation</p>
+          <p style="font-family:var(--ff-body);font-size:var(--t7);color:var(--text-soft);line-height:1.65;">Telling the story of the redesign clearly, from the problem to the final pages, within the competition&#8217;s time limit.</p>
         </div>
       </div>
     </div>
 
     <!-- 09 Reflections -->
     <div class="reveal" style="border-top:1px solid var(--border);padding-top:var(--space-10);margin-bottom:var(--space-10);">
-      <p class="cs-eyebrow">Reflections</p>
+      <p class="cs-eyebrow">Reflection</p>
       <h3 role="heading" aria-level="2" style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t4) * 1.1);font-weight:400;color:var(--ink);margin-bottom:var(--space-6);line-height:1.35;">What this project taught me</h3>
       <p style="font-family:var(--ff-body);font-size:var(--t6);font-weight:500;color:var(--ink);margin-bottom:var(--space-3);">Designing for an audience you are not</p>
       <p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:var(--space-8);">I have never used a bookkeeping service before so this project really stressed the empathy part in empathetic design. Learning how to put on not only the potential user's shoes, but also the founder's shoes, meant taking extra time to figure out how to align the business goals with what would best resonate with a potential customer.</p>
@@ -5728,10 +5910,173 @@ html body .page:not(.active) :is(.vp-btn,.side-bar a,.side-bar button,.sb-toy,.s
       <p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:0;">This was my first time being told by a client that they want their brand and website to be "a bit boring", which really taught me how to assess already existing brands so I could design towards what they wanted their image to be like. The time we spent prepping questions for the founder before our preliminary meeting and the meeting itself was a crucial part in learning about his vision, and the process of asking <em>good questions</em> is something that I will carry forward into future branding and design projects.</p>
     </div>
 
+    <!-- Thank you -->
+    <div class="reveal" style="border-top:1px solid var(--border);padding-top:var(--space-10);margin-bottom:var(--space-10);">
+      <p class="cs-eyebrow">Credits</p>
+      <h3 role="heading" aria-level="2" style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t4) * 1.1);font-weight:400;color:var(--ink);line-height:1.35;margin-bottom:var(--space-6);">To my sprint team</h3>
+      <p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:0;">Max, Aubrey, and Audrey: you brought so much energy and dedication to this project, and I felt motivated just by working alongside you. Ying, you were so kind and helpful with your feedback, and I&#8217;m so thankful we had your input throughout. And to the organisers at Emily Carr University&#8217;s FLUI team, thank you for running this sprint!</p>
+    </div>
+
+    <div style="padding-top:0;margin-left:-75px;margin-right:-75px;">
+      <div class="cs-pager" role="navigation" aria-label="More case studies">
+        <a href="#" data-page="atelier" class="cs-pager-link cs-prev"><span class="cs-pager-k">&#8592; Previous</span><span class="cs-pager-t">Atelier</span></a>
+        <a href="#" data-page="setdm" class="cs-pager-link cs-next"><span class="cs-pager-k">Next &#8594;</span><span class="cs-pager-t">SetDM AI</span></a>
+      </div>
+<div class="m-toy-bar"><span class="mt-tap" aria-hidden="true"><span class="mt-tap-t">tap me</span><svg viewBox="0 0 28 36" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5 C14 6 19 14 17 32"/><path d="M12 26.5 L17 33 L22 26"/></svg></span><button type="button" class="sb-toy m-toy" aria-label="Pull a petal off the flower"><svg class="sbt" viewBox="0 0 24 48" fill="none" stroke="currentColor" stroke-width="0.6" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10" aria-hidden="true"><g class="sbt-stem"><path d="M12 17.5 V45"/><path d="M11.70 45.00 Q10.78 34.15 6.60 26.20 Q5.89 35.48 11.70 45.00 Z" fill="var(--c-iris-leaf)"/><path d="M11.55 43.83 Q9.32 36.97 7.62 29.96 Q9.11 37.02 11.24 43.91 Z" fill="#4f7348" opacity=".85" stroke="none"/><path d="M11.70 45.00 Q10.78 34.15 6.60 26.20 Q5.89 35.48 11.70 45.00 Z"/><path d="M12.20 45.00 Q16.62 39.35 17.20 32.20 Q13.68 38.20 12.20 45.00 Z" fill="var(--c-iris-leaf)"/><path d="M12.65 44.29 Q14.68 39.63 16.20 34.76 Q14.48 39.55 12.35 44.17 Z" fill="#4f7348" opacity=".85" stroke="none"/><path d="M12.20 45.00 Q16.62 39.35 17.20 32.20 Q13.68 38.20 12.20 45.00 Z"/><path d="M12.00 22.40 Q9.66 19.39 6.00 18.30 Q8.02 21.79 12.00 22.40 Z" fill="var(--c-iris-leaf)"/><path d="M11.73 22.02 Q9.40 20.67 7.20 19.12 Q9.27 20.85 11.55 22.29 Z" fill="#4f7348" opacity=".85" stroke="none"/><path d="M12.00 22.40 Q9.66 19.39 6.00 18.30 Q8.02 21.79 12.00 22.40 Z"/><path d="M12.00 26.20 Q15.78 25.25 17.40 21.70 Q13.98 23.09 12.00 26.20 Z" fill="var(--c-iris-leaf)"/><path d="M12.43 26.05 Q14.48 24.46 16.32 22.60 Q14.35 24.29 12.22 25.81 Z" fill="#4f7348" opacity=".85" stroke="none"/><path d="M12.00 26.20 Q15.78 25.25 17.40 21.70 Q13.98 23.09 12.00 26.20 Z"/></g><g class="sbt-bloom"><g class="sbt-petal" data-k="0"><path d="M12.00 13.00 Q17.05 7.73 12.60 4.00 Q8.23 7.14 12.00 13.00 Z" fill="var(--c-iris-petal)"/><path d="M12.00 13.00 Q14.29 9.23 12.42 6.70 Q10.46 8.97 12.00 13.00 Z" fill="#7a68c8" stroke="none" opacity=".8"/><path d="M12.22 11.93 Q12.38 8.87 12.48 5.80 Q12.18 8.85 11.92 11.91 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M12.18 11.90 Q11.42 9.76 11.14 7.52 Q11.27 9.79 11.96 11.94 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M12.18 11.95 Q13.08 9.90 13.44 7.67 Q12.94 9.86 11.97 11.89 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M12.16 11.92 Q11.84 9.29 11.81 6.66 Q11.72 9.30 11.98 11.92 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M12.16 11.94 Q12.73 9.36 12.96 6.74 Q12.61 9.34 11.98 11.90 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M12.00 13.00 Q17.05 7.73 12.60 4.00 Q8.23 7.14 12.00 13.00 Z"/></g><g class="sbt-petal" data-k="1"><path d="M11.60 13.40 Q6.40 11.37 4.20 15.20 Q7.77 17.00 11.60 13.40 Z" fill="var(--c-iris-petal)"/><path d="M11.60 13.40 Q8.16 12.81 6.42 14.66 Q8.76 15.25 11.60 13.40 Z" fill="#7a68c8" stroke="none" opacity=".8"/><path d="M11.16 13.51 Q9.45 12.89 7.90 14.30 Q9.93 14.84 11.16 13.51 Z" fill="#f2c14e" stroke="none"/><path d="M10.68 13.47 Q8.17 14.13 5.68 14.84 Q8.22 14.33 10.75 13.76 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M10.66 13.52 Q9.10 14.59 7.36 15.29 Q9.17 14.72 10.76 13.71 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M10.71 13.51 Q8.84 13.43 7.00 13.83 Q8.85 13.57 10.72 13.73 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M10.68 13.53 Q8.64 14.41 6.52 15.06 Q8.68 14.52 10.74 13.70 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M10.70 13.53 Q8.50 13.78 6.34 14.33 Q8.51 13.90 10.73 13.70 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M11.60 13.40 Q6.40 11.37 4.20 15.20 Q7.77 17.00 11.60 13.40 Z"/></g><g class="sbt-petal" data-k="2"><path d="M12.50 13.50 Q15.71 17.77 19.60 16.60 Q18.06 12.38 12.50 13.50 Z" fill="var(--c-iris-petal)"/><path d="M12.50 13.50 Q15.02 15.85 17.47 15.67 Q16.05 13.51 12.50 13.50 Z" fill="#7a68c8" stroke="none" opacity=".8"/><path d="M12.93 13.69 Q13.92 15.24 16.05 15.05 Q14.74 13.36 12.93 13.69 Z" fill="#f2c14e" stroke="none"/><path d="M13.29 14.01 Q15.73 15.02 18.18 15.98 Q15.81 14.83 13.41 13.73 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M13.33 13.98 Q15.23 14.15 17.03 14.73 Q15.26 14.01 13.38 13.76 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M13.29 13.96 Q14.71 15.25 16.42 16.14 Q14.79 15.13 13.42 13.78 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M13.32 13.96 Q15.50 14.54 17.61 15.36 Q15.54 14.43 13.38 13.79 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M13.31 13.95 Q15.23 15.14 17.30 16.06 Q15.29 15.03 13.40 13.79 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M12.50 13.50 Q15.71 17.77 19.60 16.60 Q18.06 12.38 12.50 13.50 Z"/></g><g class="sbt-petal" data-k="3"><path d="M12.10 14.00 Q10.66 16.67 12.50 18.60 Q13.98 16.39 12.10 14.00 Z" fill="var(--c-iris-petal)"/><path d="M12.10 14.00 Q11.54 15.83 12.38 17.22 Q12.97 15.71 12.10 14.00 Z" fill="#7a68c8" stroke="none" opacity=".8"/><path d="M12.00 14.56 Q12.18 16.12 12.42 17.68 Q12.38 16.11 12.30 14.54 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M12.04 14.58 Q12.52 15.62 12.77 16.72 Q12.66 15.58 12.25 14.52 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M12.04 14.54 Q11.82 15.65 11.91 16.80 Q11.97 15.67 12.26 14.56 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M12.06 14.57 Q12.39 15.87 12.60 17.20 Q12.51 15.85 12.24 14.54 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M12.06 14.55 Q12.02 15.90 12.16 17.24 Q12.14 15.90 12.24 14.55 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M12.10 14.00 Q10.66 16.67 12.50 18.60 Q13.98 16.39 12.10 14.00 Z"/></g></g></svg></button></div>
+<button type="button" class="fl-top m-top"><svg class="arr" viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10.5V1.8M2.4 5.2 6 1.6l3.6 3.6"/></svg>Back to top</button>
+      <div class="page-footer" style="padding-left:0;padding-right:0;">
+        <div class="footer-bottom">
+          <div class="footer-links">
+            <a href="mailto:irisdanna05@gmail.com"><span class="arr">→</span> Email</a>
+            <a href="https://linkedin.com/in/irisdan" target="_blank"><span class="arr">→</span> LinkedIn</a>
+            <a href="https://twitter.com/irisdanna_" target="_blank"><span class="arr">→</span> Twitter</a>
+          </div>
+          <div class="webring webring-hub" style="color:var(--text-faint);display:flex;justify-content:center;align-items:center;gap:0.5em;margin-top:0;"><a href="https://socratica.info/webring/irisdan.xyz/prev" target="_blank" rel="noopener noreferrer" style="color:inherit" aria-label="Previous site in the Socratica webring"><svg style="display:block" viewBox="0 -960 960 960" width="1em" height="1em" fill="currentColor"><path d="m313-440 196 196q12 12 11.5 28T508-188q-12 11-28 11.5T452-188L188-452q-6-6-8.5-13t-2.5-15q0-8 2.5-15t8.5-13l264-264q11-11 27.5-11t28.5 11q12 12 12 28.5T508-715L313-520h447q17 0 28.5 11.5T800-480q0 17-11.5 28.5T760-440H313Z"/></svg></a><a href="https://socrati.ca/webring/" style="color:inherit" aria-label="Socratica webring"><svg style="display:block" viewBox="0 0 215 212" width="1em" height="1em" fill="currentColor"><path d="M107.64 105.928c-6.011 0-9.646-3.913-9.366-10l1.398-28.546-25.303 17.389c-1.537 1.16-3.495 1.739-5.731 1.739-4.474 0-8.807-3.623-8.807-9.709 0-3.767 1.677-6.23 5.312-8.405l26.7-14.635-26.7-14.636c-3.635-2.029-5.312-4.637-5.312-8.405 0-5.94 4.334-9.563 8.807-9.563 2.236 0 4.194.58 5.731 1.593l25.303 16.955-1.398-29.706C97.994 3.913 101.629 0 107.64 0c5.731 0 9.086 3.623 8.946 9.999l-1.537 29.706 25.023-16.954c1.537-1.015 3.494-1.594 5.731-1.594 4.473 0 8.807 3.622 8.807 9.563 0 3.768-1.678 6.376-5.312 8.405l-26.7 14.636 26.7 14.635c3.634 2.174 5.312 4.638 5.312 8.405 0 6.086-4.334 9.709-8.807 9.709-2.237 0-4.194-.58-5.731-1.739l-25.023-17.389 1.537 28.547c.28 6.376-3.215 9.999-8.946 9.999M47.809 212c-6.011 0-9.646-3.913-9.366-9.999l1.398-28.546-25.303 17.388c-1.537 1.16-3.494 1.739-5.731 1.739-4.473 0-8.807-3.622-8.807-9.708 0-3.768 1.678-6.231 5.312-8.405l26.7-14.636-26.7-14.635C1.678 143.169 0 140.56 0 136.793c0-5.941 4.334-9.564 8.807-9.564 2.237 0 4.194.58 5.731 1.594l25.303 16.954-1.398-29.706c-.28-6.086 3.355-9.999 9.366-9.999 5.731 0 9.086 3.623 8.947 9.999l-1.538 29.706 25.023-16.954c1.537-1.014 3.494-1.594 5.731-1.594 4.473 0 8.807 3.623 8.807 9.564 0 3.767-1.678 6.376-5.312 8.405l-26.7 14.635 26.7 14.636c3.634 2.174 5.312 4.637 5.312 8.405 0 6.086-4.334 9.708-8.807 9.708-2.237 0-4.194-.579-5.731-1.739l-25.023-17.388 1.537 28.546c.28 6.376-3.215 9.999-8.946 9.999m120.221 0c-6.011 0-9.646-3.913-9.366-9.999l1.398-28.546-25.303 17.388c-1.537 1.16-3.494 1.739-5.731 1.739-4.473 0-8.807-3.622-8.807-9.708 0-3.768 1.678-6.231 5.312-8.405l26.7-14.636-26.7-14.635c-3.634-2.029-5.312-4.638-5.312-8.405 0-5.941 4.334-9.564 8.807-9.564 2.237 0 4.194.58 5.731 1.594l25.303 16.954-1.398-29.706c-.28-6.086 3.355-9.999 9.366-9.999 5.731 0 9.086 3.623 8.947 9.999l-1.538 29.706 25.023-16.954c1.537-1.014 3.494-1.594 5.731-1.594 4.473 0 8.807 3.623 8.807 9.564 0 3.767-1.678 6.376-5.312 8.405l-26.7 14.635 26.7 14.636c3.634 2.174 5.312 4.637 5.312 8.405 0 6.086-4.334 9.708-8.807 9.708-2.237 0-4.194-.579-5.731-1.739l-25.023-17.388 1.538 28.546c.279 6.376-3.216 9.999-8.947 9.999"/></svg></a><a href="https://socratica.info/webring/irisdan.xyz/next" target="_blank" rel="noopener noreferrer" style="color:inherit" aria-label="Next site in the Socratica webring"><svg style="display:block" viewBox="0 -960 960 960" width="1em" height="1em" fill="currentColor"><path d="M647-440H200q-17 0-28.5-11.5T160-480q0-17 11.5-28.5T200-520h447L451-716q-12-12-11.5-28t12.5-28q12-11 28-11.5t28 11.5l264 264q6 6 8.5 13t2.5 15q0 8-2.5 15t-8.5 13L508-188q-11 11-27.5 11T452-188q-12-12-12-28.5t12-28.5l195-195Z"/></svg></a><span class="webring-tip" role="tooltip"><strong>what's this?</strong> this is a webring that leads to the other portfolios in the <a href="https://socratica.info" target="_blank" rel="noopener noreferrer">Socratica</a> network! click the arrows to browse my friends' websites</span></div>
+          <div class="footer-left">Made for you by Iris D. Liu</div>
+        </div>
+      </div>
+    
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-atelier">
+  <a href="#" data-page="home" class="cs-back"><svg width="14" height="10" viewBox="0 0 14 10" fill="none"><line x1="13" y1="5" x2="1" y2="5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><polyline points="5,1 1,5 5,9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Work</a>
+  <div style="padding:var(--space-14) var(--space-13) var(--space-11);min-height:100vh;display:flex;flex-direction:column;">
+
+    <div class="reveal cs-hero-top" style="text-align:center;margin-bottom:var(--space-10);">
+      <div style="margin-bottom:var(--space-6);">
+        <span style="font-family:var(--ff-body);font-size:var(--t6);letter-spacing:var(--tracking);color:var(--purple-text);">Atelier · Web Design and Development</span>
+      </div>
+      <h1 style="font-family:var(--ff-body);font-size:calc(clamp(var(--t2),6vw,var(--t1)) * 1.1);font-weight:400;color:var(--ink);line-height:1.05;letter-spacing:var(--tracking);margin-bottom:var(--space-7);">Giving Atelier a website that matches its brand</h1>
+      <div class="cs-tldr"><p class="tldr-line">In one week, I designed the hi-fi screens and built Atelier&#8217;s new website to match the community&#8217;s new editorial brand.</p></div>
+      <a class="atl-cs-visit" href="https://atelier.place" target="_blank" rel="noopener noreferrer">Visit atelier.place<svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a>
+      <div class="cs-mockup-wrap atl-cs-hero"><div class="atl-cs-vid"><video id="atl-walk" src="images/atelier-cs-full.mp4" poster="images/atelier-cs-full-poster.jpg" loop muted playsinline class="autoplay-on-view" aria-label="A walkthrough of the finished Atelier website, from the hero to the footer"></video></div></div>
+    </div>
+
+    <div class="reveal cs-meta-row parpro-meta-row atl-meta-row" style="display:flex;gap:var(--space-9);flex-wrap:wrap;justify-content:center;padding:var(--space-5) 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:var(--space-10);">
+      <div><div style="font-family:var(--ff-body);font-size:var(--t6);letter-spacing:var(--tracking);color:var(--purple-text);margin-bottom:var(--space-2);">Role</div><div style="font-family:var(--ff-body);font-size:var(--t6);color:var(--text);">Hi-fi Designer, Front-end Developer</div></div>
+      <div><div style="font-family:var(--ff-body);font-size:var(--t6);letter-spacing:var(--tracking);color:var(--purple-text);margin-bottom:var(--space-2);">Team</div><div style="font-family:var(--ff-body);font-size:var(--t6);color:var(--text);">Seneca, Chloe-Amelie, Rae, Me</div></div>
+      <div><div style="font-family:var(--ff-body);font-size:var(--t6);letter-spacing:var(--tracking);color:var(--purple-text);margin-bottom:var(--space-2);">Organisation</div><div style="font-family:var(--ff-body);font-size:var(--t6);color:var(--text);">Vancouver Coworking Atelier Society</div></div>
+      <div><div style="font-family:var(--ff-body);font-size:var(--t6);letter-spacing:var(--tracking);color:var(--purple-text);margin-bottom:var(--space-2);">Timeline</div><div style="font-family:var(--ff-body);font-size:var(--t6);color:var(--text);">1 Week</div></div>
+    </div>
+
+    <!-- 01 Overview -->
+    <div class="reveal" style="margin-bottom:var(--space-10);">
+      <p class="cs-eyebrow">Overview</p>
+      <h3 role="heading" aria-level="2" style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t4) * 1.1);font-weight:400;color:var(--ink);line-height:1.35;margin-bottom:var(--space-6);">A creative community with two identities</h3>
+      <p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:var(--space-5);">The Vancouver Coworking Atelier Society (&#8220;Atelier&#8221; for short) is a BC non-profit where creatives in Vancouver work on high-effort passion projects together, from painting and programming apps to learning instruments (and once, a pancake-flipping robot). Our one rule is that you can work on anything, as long as it isn&#8217;t school or work.</p>
+      <p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:var(--space-5);">We&#8217;re a node of <a class="atl-inline-link" href="https://socratica.info" target="_blank" rel="noopener noreferrer">Socratica</a>, an organisation that started at the University of Waterloo and now has nodes all over the world.</p>
+      <p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:var(--space-8);">I hosted at Atelier from April 2025 to December 2027 and mostly led media: photos, videos, ads, social media, and teams of media volunteers at events of 200+ people. For this website, I did the hi-fi design and the build, including the animations, interactions, and colours.</p>
+      <p style="font-family:var(--ff-body);font-size:var(--t6);font-weight:500;color:var(--ink);margin-bottom:var(--space-3);">Two brands</p>
+      <p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:var(--space-5);">Atelier had just moved to a new editorial-style brand, but the website still used the old one. Our visual identity didn&#8217;t match across the two, which made us look confusing to potential attendees and sponsors.</p>
+      <p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:var(--space-8);">The new site had to show multi-faceted creators that there&#8217;s a place for them here, and attract sponsors by highlighting the creative work that our community hosts.</p>
+      <figure class="atl-cs-old"><img class="atl-cs-shot" loading="lazy" src="images/atelier-cs-old-top.jpg" alt="The previous Atelier website, with hand-drawn characters and a sketchy, colourful style"><figcaption>Previous website design (by Kelly)</figcaption></figure>
+    </div>
+
+    <!-- 02 Handoff -->
+    <div class="reveal" style="border-top:1px solid var(--border);padding-top:var(--space-10);margin-bottom:var(--space-10);">
+      <p class="cs-eyebrow">Handoff</p>
+      <h3 role="heading" aria-level="2" style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t4) * 1.1);font-weight:400;color:var(--ink);line-height:1.35;margin-bottom:var(--space-6);">Picking up where the last designers left off</h3>
+      <p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:var(--space-5);">Seneca, Chloe-Amelie, and Rae created the brand and moodboards and designed the lo-fi frames before the project was handed off to me. I talked with them first to understand their vision.</p>
+      <p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:var(--space-8);">The brand, moodboards, and lo-fi layout were already set. The hi-fi design, colours, animations, and interactions were up to me. They&#8217;d also proposed a few different layouts for the hero section, including a dark mode gradient, a version without the gradient, a minimal one, and some with photos.</p>
+      <div class="atl-cs-explore atl-cs-explore2">
+        <figure><img class="atl-cs-shot" loading="lazy" src="images/atelier-cs-lofi-top.jpg" alt="The lo-fi frames handed over by the previous designers"></figure>
+        <figure><img class="atl-cs-shot" loading="lazy" src="images/atelier-cs-gradient-top.jpg" alt="Dark gradient hero exploration of the Atelier website"></figure>
+      </div>
+    </div>
+
+    <!-- 03 Trade-offs -->
+    <div class="reveal" style="border-top:1px solid var(--border);padding-top:var(--space-10);margin-bottom:var(--space-10);">
+      <p class="cs-eyebrow">Trade-offs</p>
+      <h3 role="heading" aria-level="2" style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t4) * 1.1);font-weight:400;color:var(--ink);line-height:1.35;margin-bottom:var(--space-6);">What I chose, and what I gave up</h3>
+      <div class="atl-trs">
+        <div class="atl-tr">
+          <p class="atl-tr-num" aria-hidden="true">01</p>
+          <p style="font-family:var(--ff-body);font-size:var(--t6);font-weight:500;color:var(--ink);margin-bottom:var(--space-3);">Keeping the colour</p>
+          <p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:var(--space-5);">Black and white was my first direction, but attendees told us they associate Atelier with colour.</p>
+          <p class="atl-sw" aria-label="I went with colour over black and white"><span class="atl-sw-x" aria-hidden="true">black and white<svg class="atl-sw-strike" viewBox="0 0 120 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12.5C18 8.5 30 14.5 46 10.5S78 13 94 9.5 112 11 117 9"/><path d="M6 9.5C26 12 44 7.5 64 11.5S100 8 115 12.5"/></svg></span><svg class="atl-sw-arrow" viewBox="0 0 46 24" aria-hidden="true"><path d="M3 15C13 6 27 5 41 12"/><path d="M33.5 6.5 41.5 12.2 33 16.5"/></svg><span class="atl-sw-ok" aria-hidden="true">colour<svg class="atl-sw-uline" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7.5C26 4.5 52 9.5 80 6S108 5 118 6.5"/></svg></span></p>
+          <div class="atl-tr-pics"><figure><img loading="lazy" src="images/atelier-tr-bw.jpg" alt="The black and white version of the Atelier hero"></figure><figure><img loading="lazy" src="images/atelier-tr-colour.jpg" alt="The final Atelier hero in colour"></figure></div>
+          <p class="atl-tr-cost" style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:var(--space-5);"><span class="atl-tr-ck">What it cost:</span> a starker, more editorial look.</p>
+        </div>
+        <div class="atl-tr">
+          <p class="atl-tr-num" aria-hidden="true">02</p>
+          <p style="font-family:var(--ff-body);font-size:var(--t6);font-weight:500;color:var(--ink);margin-bottom:var(--space-3);">Giving everything room</p>
+          <p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:var(--space-5);">The lo-fi frames felt cluttered, so I added more space and made the text smaller.</p>
+          <p class="atl-sw" aria-label="I went with spacious and quiet over tight and loud"><span class="atl-sw-x" aria-hidden="true">tight and loud<svg class="atl-sw-strike" viewBox="0 0 120 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12.5C18 8.5 30 14.5 46 10.5S78 13 94 9.5 112 11 117 9"/><path d="M6 9.5C26 12 44 7.5 64 11.5S100 8 115 12.5"/></svg></span><svg class="atl-sw-arrow" viewBox="0 0 46 24" aria-hidden="true"><path d="M3 15C13 6 27 5 41 12"/><path d="M33.5 6.5 41.5 12.2 33 16.5"/></svg><span class="atl-sw-ok" aria-hidden="true">spacious and quiet<svg class="atl-sw-uline" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7.5C26 4.5 52 9.5 80 6S108 5 118 6.5"/></svg></span></p>
+          <div class="atl-tr-pics"><figure><img loading="lazy" src="images/atelier-tr-tight.jpg" alt="The session cards in the lo-fi frames, tightly packed"></figure><figure><img loading="lazy" src="images/atelier-tr-roomy.jpg" alt="The final session cards with more space around them"></figure></div>
+          <p class="atl-tr-cost" style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:var(--space-5);"><span class="atl-tr-ck">What it cost:</span> some of the bold feeling.</p>
+        </div>
+        <div class="atl-tr">
+          <p class="atl-tr-num" aria-hidden="true">03</p>
+          <p style="font-family:var(--ff-body);font-size:var(--t6);font-weight:500;color:var(--ink);margin-bottom:var(--space-3);">The pen stays on desktop</p>
+          <p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:var(--space-5);">Making it work on mobile would have been way too messy.</p>
+          <p class="atl-sw" aria-label="I went with pen on desktop over pen everywhere"><span class="atl-sw-x" aria-hidden="true">pen everywhere<svg class="atl-sw-strike" viewBox="0 0 120 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12.5C18 8.5 30 14.5 46 10.5S78 13 94 9.5 112 11 117 9"/><path d="M6 9.5C26 12 44 7.5 64 11.5S100 8 115 12.5"/></svg></span><svg class="atl-sw-arrow" viewBox="0 0 46 24" aria-hidden="true"><path d="M3 15C13 6 27 5 41 12"/><path d="M33.5 6.5 41.5 12.2 33 16.5"/></svg><span class="atl-sw-ok" aria-hidden="true">pen on desktop<svg class="atl-sw-uline" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7.5C26 4.5 52 9.5 80 6S108 5 118 6.5"/></svg></span></p>
+          <div class="atl-tr-pics"><figure><img loading="lazy" src="images/atelier-tr-mobile.jpg" alt="The Atelier site on a phone, without the pen cursor"></figure><figure><img loading="lazy" src="images/atelier-tr-pen.jpg" alt="A heart drawn with the pen cursor on the desktop site"></figure></div>
+          <p class="atl-tr-cost" style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:var(--space-5);"><span class="atl-tr-ck">What it cost:</span> phone visitors can&#8217;t draw on the site.</p>
+        </div>
+        <div class="atl-tr">
+          <p class="atl-tr-num" aria-hidden="true">04</p>
+          <p style="font-family:var(--ff-body);font-size:var(--t6);font-weight:500;color:var(--ink);margin-bottom:var(--space-3);">Making room for sponsors</p>
+          <p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:var(--space-5);">The old event cards were repetitive and the text only covered one type of event. Sponsors need to see everything we run, so I added more cards and text.</p>
+          <p class="atl-sw" aria-label="I went with more variety over repetitive cards"><span class="atl-sw-x" aria-hidden="true">repetitive cards<svg class="atl-sw-strike" viewBox="0 0 120 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12.5C18 8.5 30 14.5 46 10.5S78 13 94 9.5 112 11 117 9"/><path d="M6 9.5C26 12 44 7.5 64 11.5S100 8 115 12.5"/></svg></span><svg class="atl-sw-arrow" viewBox="0 0 46 24" aria-hidden="true"><path d="M3 15C13 6 27 5 41 12"/><path d="M33.5 6.5 41.5 12.2 33 16.5"/></svg><span class="atl-sw-ok" aria-hidden="true">more variety<svg class="atl-sw-uline" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7.5C26 4.5 52 9.5 80 6S108 5 118 6.5"/></svg></span></p>
+          <div class="atl-tr-pics"><figure><img loading="lazy" src="images/atelier-tr-oldevents.jpg" alt="The proposed events section, with the same Showcase photo repeated"></figure><figure><img loading="lazy" src="images/atelier-tr-newevents.jpg" alt="The final events section with Showcases, Summerfest, the beach music jam, and Atelier Labs"></figure></div>
+          <p class="atl-tr-cost" style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:var(--space-5);"><span class="atl-tr-ck">What it cost:</span> some of the lightness, so I kept the cards playful.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 05 Design -->
+    <div class="reveal" style="border-top:1px solid var(--border);padding-top:var(--space-10);margin-bottom:var(--space-10);">
+      <p class="cs-eyebrow">Interactions</p>
+      <h3 role="heading" aria-level="2" style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t4) * 1.1);font-weight:400;color:var(--ink);line-height:1.35;margin-bottom:var(--space-6);">The final website</h3>
+      <p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:var(--space-8);">I added a lot of interactive elements to catch people&#8217;s attention. They reflect how people learn at Atelier: by trying things out and seeing what happens. When a website lets you play with it, you get the feeling it&#8217;s okay to experiment here, even before you&#8217;ve read anything.</p>
+      <div class="atl-bento">
+        <figure class="atl-bt atl-bt-pen"><div class="atl-bt-v"><video src="images/atelier-cs-hi.mp4" loop muted playsinline preload="metadata" class="autoplay-on-view" aria-label="Writing hi with the pen cursor over the events section"></video></div><figcaption><span class="atl-bt-t">Pen cursor</span><span class="atl-bt-d">Draw anywhere on the page.</span></figcaption></figure>
+        <figure class="atl-bt atl-bt-hero"><div class="atl-bt-v"><video src="images/atelier-cs-load.mp4" poster="images/atelier-bt-hero.jpg" loop muted playsinline preload="none" class="atl-bt-hover" aria-label="The Atelier hero section loading in"></video></div><figcaption><span class="atl-bt-t">Hero</span><span class="atl-bt-d">Words and objects float around.</span></figcaption></figure>
+        <figure class="atl-bt atl-bt-sessions"><div class="atl-bt-v"><video src="images/atelier-cs-sessions.mp4" poster="images/atelier-bt-sessions.jpg" loop muted playsinline preload="none" class="atl-bt-hover" aria-label="Hovering over the Sunday and Tuesday session cards"></video></div><figcaption><span class="atl-bt-t">Sessions</span><span class="atl-bt-d">Cards react when you hover.</span></figcaption></figure>
+        <figure class="atl-bt atl-bt-events"><div class="atl-bt-v"><video src="images/atelier-cs-events.mp4" poster="images/atelier-bt-events.jpg" loop muted playsinline preload="none" class="atl-bt-hover" aria-label="Dragging event polaroids around the page"></video></div><figcaption><span class="atl-bt-t">Events</span><span class="atl-bt-d">Drag the polaroids around.</span></figcaption></figure>
+        <figure class="atl-bt atl-bt-week"><div class="atl-bt-v"><video src="images/atelier-cs-ribbons.mp4" poster="images/atelier-bt-week.jpg" loop muted playsinline preload="none" class="atl-bt-hover" aria-label="Ribbons of creator types sliding across the page"></video></div><figcaption><span class="atl-bt-t">Every week</span><span class="atl-bt-d">Ribbons of the people who come.</span></figcaption></figure>
+        <figure class="atl-bt atl-bt-footer"><div class="atl-bt-v"><video src="images/atelier-cs-join.mp4" poster="images/atelier-bt-footer.jpg" loop muted playsinline preload="none" class="atl-bt-hover" aria-label="The definition of atelier typing out, then the footer"></video></div><figcaption><span class="atl-bt-t">Footer</span><span class="atl-bt-d">Atelier types out its definition.</span></figcaption></figure>
+      </div>
+    </div>
+
+    <!-- 06 Results -->
+    <div class="reveal" style="border-top:1px solid var(--border);padding-top:var(--space-10);margin-bottom:var(--space-10);">
+      <p class="cs-eyebrow">After launch</p>
+      <h3 role="heading" aria-level="2" style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t4) * 1.1);font-weight:400;color:var(--ink);line-height:1.35;margin-bottom:var(--space-6);">What people said</h3>
+      <p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:var(--space-8);">The response was positive from long-time attendees, newer attendees, old and new hosts, and even people who&#8217;d never come to a session.</p>
+      <div class="atl-chat" role="list" aria-label="What people said about the site">
+        <div class="atl-msg" role="listitem"><span class="atl-av" style="background:linear-gradient(135deg,#f4b8c5,#e58aa0)" aria-hidden="true"></span><p class="atl-bub">this is GORGEOUS</p></div>
+        <div class="atl-msg" role="listitem"><span class="atl-av" style="background:linear-gradient(135deg,#b9d3f5,#7fa8e0)" aria-hidden="true"></span><p class="atl-bub">it&#8217;s so playful, it feels so Atelier</p></div>
+        <div class="atl-msg" role="listitem"><span class="atl-av" style="background:linear-gradient(135deg,#ffd59a,#f4a95c)" aria-hidden="true"></span><p class="atl-bub">wait, I can draw on it?? that&#8217;s so creative</p></div>
+        <div class="atl-msg" role="listitem"><span class="atl-av" style="background:linear-gradient(135deg,#c4e3b5,#8cc37a)" aria-hidden="true"></span><p class="atl-bub">the little animations make it feel kind of magical</p></div>
+        <div class="atl-msg" role="listitem"><span class="atl-av" style="background:linear-gradient(135deg,#d6c6f2,#a88be0)" aria-hidden="true"></span><p class="atl-bub">ok this makes me want to go make something</p></div>
+        <p class="atl-chat-note">Paraphrased or quoted from messages and conversations</p>
+      </div>
+    </div>
+
+    <!-- 07 Reflections -->
+    <div class="reveal" style="border-top:1px solid var(--border);padding-top:var(--space-10);margin-bottom:var(--space-10);">
+      <p class="cs-eyebrow">Reflection</p>
+      <h3 role="heading" aria-level="2" style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t4) * 1.1);font-weight:400;color:var(--ink);line-height:1.35;margin-bottom:var(--space-6);">What this project taught me</h3>
+      <p style="font-family:var(--ff-body);font-size:var(--t6);font-weight:500;color:var(--ink);margin-bottom:var(--space-3);">Carrying someone else&#8217;s vision forward</p>
+      <p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:0;">Building on past designers&#8217; work taught me how to carry their vision forward while still taking creative experiments, and how to tell which ones would work best for the brand. It also showed me what handoff is like from the other side.</p>
+    </div>
+
+    <!-- Thank you -->
+    <div class="reveal" style="border-top:1px solid var(--border);padding-top:var(--space-10);margin-bottom:var(--space-10);">
+      <p class="cs-eyebrow">Credits</p>
+      <h3 role="heading" aria-level="2" style="font-family:var(--ff-body);letter-spacing:var(--tracking);font-size:calc(var(--t4) * 1.1);font-weight:400;color:var(--ink);line-height:1.35;margin-bottom:var(--space-6);">To my friends and co-hosts from Atelier</h3>
+      <p style="font-family:var(--ff-body);font-size:var(--t6);line-height:1.8;color:var(--text-soft);margin-bottom:0;">Seneca, Chloe-Amelie, and Rae: your work on the branding and website design is beautiful, and I&#8217;m so grateful you worked with me to bring your vision to life. To the Atelier community, thank you for supporting my creative endeavours and trusting me to host.</p>
+      <div class="atl-cs-thanks"><figure class="atl-th-wide"><img loading="lazy" src="images/atelier-cs-showcase.jpg" alt="A selfie from the stage at an Atelier Showcase, with a packed room of people waving behind"></figure><figure><img loading="lazy" src="images/atelier-cs-community.jpg" alt="A big group of Atelier members and hosts posing together in a living room"></figure><figure><img loading="lazy" src="images/atelier-cs-beach.jpg" alt="Atelier members sitting in a circle on the beach with guitars and ukuleles at a music jam"></figure></div>
+    </div>
+
+
     <div style="padding-top:0;margin-left:-75px;margin-right:-75px;">
       <div class="cs-pager" role="navigation" aria-label="More case studies">
         <a href="#" data-page="lumeno" class="cs-pager-link cs-prev"><span class="cs-pager-k">&#8592; Previous</span><span class="cs-pager-t">Lumeno AI</span></a>
-        <a href="#" data-page="setdm" class="cs-pager-link cs-next"><span class="cs-pager-k">Next &#8594;</span><span class="cs-pager-t">SetDM AI</span></a>
+        <a href="#" data-page="parpro" class="cs-pager-link cs-next"><span class="cs-pager-k">Next &#8594;</span><span class="cs-pager-t">Parpro Consulting Ltd.</span></a>
       </div>
 <div class="m-toy-bar"><span class="mt-tap" aria-hidden="true"><span class="mt-tap-t">tap me</span><svg viewBox="0 0 28 36" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5 C14 6 19 14 17 32"/><path d="M12 26.5 L17 33 L22 26"/></svg></span><button type="button" class="sb-toy m-toy" aria-label="Pull a petal off the flower"><svg class="sbt" viewBox="0 0 24 48" fill="none" stroke="currentColor" stroke-width="0.6" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10" aria-hidden="true"><g class="sbt-stem"><path d="M12 17.5 V45"/><path d="M11.70 45.00 Q10.78 34.15 6.60 26.20 Q5.89 35.48 11.70 45.00 Z" fill="var(--c-iris-leaf)"/><path d="M11.55 43.83 Q9.32 36.97 7.62 29.96 Q9.11 37.02 11.24 43.91 Z" fill="#4f7348" opacity=".85" stroke="none"/><path d="M11.70 45.00 Q10.78 34.15 6.60 26.20 Q5.89 35.48 11.70 45.00 Z"/><path d="M12.20 45.00 Q16.62 39.35 17.20 32.20 Q13.68 38.20 12.20 45.00 Z" fill="var(--c-iris-leaf)"/><path d="M12.65 44.29 Q14.68 39.63 16.20 34.76 Q14.48 39.55 12.35 44.17 Z" fill="#4f7348" opacity=".85" stroke="none"/><path d="M12.20 45.00 Q16.62 39.35 17.20 32.20 Q13.68 38.20 12.20 45.00 Z"/><path d="M12.00 22.40 Q9.66 19.39 6.00 18.30 Q8.02 21.79 12.00 22.40 Z" fill="var(--c-iris-leaf)"/><path d="M11.73 22.02 Q9.40 20.67 7.20 19.12 Q9.27 20.85 11.55 22.29 Z" fill="#4f7348" opacity=".85" stroke="none"/><path d="M12.00 22.40 Q9.66 19.39 6.00 18.30 Q8.02 21.79 12.00 22.40 Z"/><path d="M12.00 26.20 Q15.78 25.25 17.40 21.70 Q13.98 23.09 12.00 26.20 Z" fill="var(--c-iris-leaf)"/><path d="M12.43 26.05 Q14.48 24.46 16.32 22.60 Q14.35 24.29 12.22 25.81 Z" fill="#4f7348" opacity=".85" stroke="none"/><path d="M12.00 26.20 Q15.78 25.25 17.40 21.70 Q13.98 23.09 12.00 26.20 Z"/></g><g class="sbt-bloom"><g class="sbt-petal" data-k="0"><path d="M12.00 13.00 Q17.05 7.73 12.60 4.00 Q8.23 7.14 12.00 13.00 Z" fill="var(--c-iris-petal)"/><path d="M12.00 13.00 Q14.29 9.23 12.42 6.70 Q10.46 8.97 12.00 13.00 Z" fill="#7a68c8" stroke="none" opacity=".8"/><path d="M12.22 11.93 Q12.38 8.87 12.48 5.80 Q12.18 8.85 11.92 11.91 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M12.18 11.90 Q11.42 9.76 11.14 7.52 Q11.27 9.79 11.96 11.94 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M12.18 11.95 Q13.08 9.90 13.44 7.67 Q12.94 9.86 11.97 11.89 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M12.16 11.92 Q11.84 9.29 11.81 6.66 Q11.72 9.30 11.98 11.92 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M12.16 11.94 Q12.73 9.36 12.96 6.74 Q12.61 9.34 11.98 11.90 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M12.00 13.00 Q17.05 7.73 12.60 4.00 Q8.23 7.14 12.00 13.00 Z"/></g><g class="sbt-petal" data-k="1"><path d="M11.60 13.40 Q6.40 11.37 4.20 15.20 Q7.77 17.00 11.60 13.40 Z" fill="var(--c-iris-petal)"/><path d="M11.60 13.40 Q8.16 12.81 6.42 14.66 Q8.76 15.25 11.60 13.40 Z" fill="#7a68c8" stroke="none" opacity=".8"/><path d="M11.16 13.51 Q9.45 12.89 7.90 14.30 Q9.93 14.84 11.16 13.51 Z" fill="#f2c14e" stroke="none"/><path d="M10.68 13.47 Q8.17 14.13 5.68 14.84 Q8.22 14.33 10.75 13.76 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M10.66 13.52 Q9.10 14.59 7.36 15.29 Q9.17 14.72 10.76 13.71 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M10.71 13.51 Q8.84 13.43 7.00 13.83 Q8.85 13.57 10.72 13.73 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M10.68 13.53 Q8.64 14.41 6.52 15.06 Q8.68 14.52 10.74 13.70 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M10.70 13.53 Q8.50 13.78 6.34 14.33 Q8.51 13.90 10.73 13.70 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M11.60 13.40 Q6.40 11.37 4.20 15.20 Q7.77 17.00 11.60 13.40 Z"/></g><g class="sbt-petal" data-k="2"><path d="M12.50 13.50 Q15.71 17.77 19.60 16.60 Q18.06 12.38 12.50 13.50 Z" fill="var(--c-iris-petal)"/><path d="M12.50 13.50 Q15.02 15.85 17.47 15.67 Q16.05 13.51 12.50 13.50 Z" fill="#7a68c8" stroke="none" opacity=".8"/><path d="M12.93 13.69 Q13.92 15.24 16.05 15.05 Q14.74 13.36 12.93 13.69 Z" fill="#f2c14e" stroke="none"/><path d="M13.29 14.01 Q15.73 15.02 18.18 15.98 Q15.81 14.83 13.41 13.73 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M13.33 13.98 Q15.23 14.15 17.03 14.73 Q15.26 14.01 13.38 13.76 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M13.29 13.96 Q14.71 15.25 16.42 16.14 Q14.79 15.13 13.42 13.78 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M13.32 13.96 Q15.50 14.54 17.61 15.36 Q15.54 14.43 13.38 13.79 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M13.31 13.95 Q15.23 15.14 17.30 16.06 Q15.29 15.03 13.40 13.79 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M12.50 13.50 Q15.71 17.77 19.60 16.60 Q18.06 12.38 12.50 13.50 Z"/></g><g class="sbt-petal" data-k="3"><path d="M12.10 14.00 Q10.66 16.67 12.50 18.60 Q13.98 16.39 12.10 14.00 Z" fill="var(--c-iris-petal)"/><path d="M12.10 14.00 Q11.54 15.83 12.38 17.22 Q12.97 15.71 12.10 14.00 Z" fill="#7a68c8" stroke="none" opacity=".8"/><path d="M12.00 14.56 Q12.18 16.12 12.42 17.68 Q12.38 16.11 12.30 14.54 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M12.04 14.58 Q12.52 15.62 12.77 16.72 Q12.66 15.58 12.25 14.52 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M12.04 14.54 Q11.82 15.65 11.91 16.80 Q11.97 15.67 12.26 14.56 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M12.06 14.57 Q12.39 15.87 12.60 17.20 Q12.51 15.85 12.24 14.54 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M12.06 14.55 Q12.02 15.90 12.16 17.24 Q12.14 15.90 12.24 14.55 Z" fill="#5a49a6" opacity=".7" stroke="none"/><path d="M12.10 14.00 Q10.66 16.67 12.50 18.60 Q13.98 16.39 12.10 14.00 Z"/></g></g></svg></button></div>
 <button type="button" class="fl-top m-top"><svg class="arr" viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10.5V1.8M2.4 5.2 6 1.6l3.6 3.6"/></svg>Back to top</button>
@@ -5895,7 +6240,7 @@ function bindTrinketClick(wrapId,imgId){
 bindTrinketClick('switchKeychain','switchKeychainImg');
 bindTrinketClick('switchKeychainMobile','switchKeychainMobileImg');
 
-const trackLabels={home:'Side A — Work',about:'Side B — About',playground:'Side B — Playground','lumeno':'Side A — Pulse','setdm':'Side A — SetDM','parpro':'Side A — Parpro','foryou':'Side A — for you'};
+const trackLabels={home:'Side A — Work',about:'Side B — About',playground:'Side B — Playground','lumeno':'Side A — Pulse','setdm':'Side A — SetDM','parpro':'Side A — Parpro','atelier':'Side A — Atelier','foryou':'Side A — for you'};
 // Nav must be defined before navigateTo so hash restore works on refresh
 const nav=document.querySelector('nav');
 let _lastST=0;
@@ -6354,7 +6699,7 @@ function baPick(btn,page,panel){
 </script>
 <script>
 (function(){
-  var CS=['lumeno','setdm','parpro','foryou'];
+  var CS=['lumeno','setdm','parpro','atelier','foryou'];
   CS.forEach(function(id){
     var pg=document.getElementById('page-'+id);if(!pg)return;
     pg.classList.add('cs-page');
@@ -6393,10 +6738,21 @@ function baPick(btn,page,panel){
     var bk=document.createElement('a');bk.href='#';bk.className='cs-side-back';bk.dataset.page='home';
     bk.innerHTML='<svg width="14" height="10" viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><line x1="13" y1="5" x2="1" y2="5"/><polyline points="5,1 1,5 5,9"/></svg>Work';
     var ch=document.createElement('ul');ch.className='cs-side-ch';
-    var secs=[];
+    var secs=[],lock=null,lockTs=[];
+    /* chapter jumps: aim at the section's untransformed position, re-aim while media above it load, keep the clicked chapter lit until it settles */
+    function aim(sec){var tr=getComputedStyle(sec).transform,ty=0;if(tr&&tr!=='none'){try{ty=new DOMMatrixReadOnly(tr).m42;}catch(e){}}
+      var t=sec.getBoundingClientRect().top-ty-pg.getBoundingClientRect().top+pg.scrollTop-40;return Math.max(0,Math.min(t,pg.scrollHeight-pg.clientHeight));}
+    function unlock(){lock=null;lockTs.forEach(clearTimeout);lockTs=[];}
+    function go(sec,b){unlock();lock=b;secs.forEach(function(p){p[1].classList.toggle('on',p[1]===b);});
+      var sm=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+      pg.querySelectorAll('img[loading="lazy"]').forEach(function(im){if(im.getBoundingClientRect().top<sec.getBoundingClientRect().top)im.loading='eager';});
+      pg.scrollTo({top:aim(sec),behavior:sm});
+      [450,900,1400,2000].forEach(function(ms){lockTs.push(setTimeout(function(){var t=aim(sec);if(Math.abs(pg.scrollTop-t)>4)pg.scrollTo({top:t,behavior:sm});},ms));});
+      lockTs.push(setTimeout(function(){lock=null;},2700));}
+    ['wheel','touchstart','keydown','mousedown'].forEach(function(ev){pg.addEventListener(ev,function(e){if(ev==='mousedown'&&e.target.closest&&e.target.closest('.cs-side-ch'))return;if(lock)unlock();},{passive:true});});
     setTimeout(function(){[].forEach.call(panel.children,function(sec){if(sec===side)return;var l=sec.querySelector('.csx-label,.cs-eyebrow');if(!l||!l.textContent.trim())return;
       var li=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=l.textContent.trim();
-      b.addEventListener('click',function(){pg.scrollTo({top:sec.getBoundingClientRect().top-pg.getBoundingClientRect().top+pg.scrollTop-40,behavior:'smooth'});});
+      b.addEventListener('click',function(){go(sec,b);});
       li.appendChild(b);ch.appendChild(li);secs.push([sec,b]);});if(secs[0])secs[0][1].classList.add('on');},0);
     var tp=document.createElement('button');tp.type='button';tp.className='cs-side-top';
     tp.innerHTML='<svg width="10" height="12" viewBox="0 0 10 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="11" x2="5" y2="1"/><polyline points="1,5 5,1 9,5"/></svg>Back to top';
@@ -6405,8 +6761,10 @@ function baPick(btn,page,panel){
     var sbar=document.querySelector('#page-home .side-bar');if(sbar)bot.appendChild(sbar.cloneNode(true));
     side.appendChild(bk);side.appendChild(ch);side.appendChild(bot);
     panel.insertBefore(side,panel.firstChild);
-    pg.addEventListener('scroll',function(){var cur=secs[0]?secs[0][1]:null,lim=window.innerHeight*.35;
-      secs.forEach(function(p){if(p[0].getBoundingClientRect().top<=lim)cur=p[1];});secs.forEach(function(p){p[1].classList.toggle('on',p[1]===cur);});},{passive:true});
+    pg.addEventListener('scroll',function(){if(lock){secs.forEach(function(p){p[1].classList.toggle('on',p[1]===lock);});return;}
+      var cur=secs[0]?secs[0][1]:null,lim=window.innerHeight*.35;
+      secs.forEach(function(p){if(p[0].getBoundingClientRect().top<=lim)cur=p[1];});
+      if(secs.length&&pg.scrollTop+pg.clientHeight>=pg.scrollHeight-4){for(var k=secs.length-1;k>=0;k--){if(secs[k][0].getBoundingClientRect().top<window.innerHeight){cur=secs[k][1];break;}}}secs.forEach(function(p){p[1].classList.toggle('on',p[1]===cur);});},{passive:true});
     pg.addEventListener('click',function(e){if(e.target===pg)goTo('home');});
   });
   var _nav=navigateTo;
@@ -6597,7 +6955,7 @@ document.addEventListener('click',function(e){
 })();
 </script>
 <script>
-(function(){var CS=['lumeno','setdm','parpro','foryou'],_n=navigateTo;
+(function(){var CS=['lumeno','setdm','parpro','atelier','foryou'],_n=navigateTo;
   function mark(id){document.body.setAttribute('data-pg',CS.indexOf(id)>-1?'cs':id);if(CS.indexOf(id)>-1)id='home';document.querySelectorAll('.dock-i').forEach(function(a){a.classList.toggle('on',a.dataset.page===id);});}
   navigateTo=function(id){var np=document.getElementById('page-'+id),cp=document.querySelector('.page.active');
     if(cp&&cp.id==='page-home'){window.__homeST=cp.scrollTop;window.__homeWY=window.scrollY;}
@@ -7088,5 +7446,20 @@ fit();addEventListener('resize',fit);addEventListener('load',fit);if(window.Resi
 (function(){var L=document.querySelector('#page-home .lmf');if(!L)return;var v2=L.querySelector('.lmf-v2');if(!v2)return;var was='';
 function chk(){var sc=L.dataset.scene,p=L.classList.contains('is-paused');if(sc==='14'&&!p){if(was!=='14'){try{v2.currentTime=+(v2.dataset.start||0);}catch(e){}}var r=v2.play();if(r&&r.catch)r.catch(function(){});}was=sc;}
 new MutationObserver(chk).observe(L,{attributes:true,attributeFilter:['data-scene','class']});})();</script>
+<script>
+(function(){var v=document.getElementById('atl-walk');if(!v)return;function place(){var g=document.querySelector('#page-atelier .atl-ch'),w=v.closest('.cs-mockup-wrap');if(g&&w&&w.nextElementSibling!==g)w.insertAdjacentElement('afterend',g);}place();document.addEventListener('DOMContentLoaded',place);addEventListener('load',place);setTimeout(place,300);setTimeout(place,1200);var bs=[].slice.call(document.querySelectorAll('#page-atelier .atl-ch-b'));
+var ts=bs.map(function(b){return parseFloat(b.getAttribute('data-t'))});
+function mark(){var t=v.currentTime,k=0;for(var i=0;i<ts.length;i++){if(t>=ts[i]-0.05)k=i;}bs.forEach(function(b,i){b.classList.toggle('is-on',i===k)});}
+bs.forEach(function(b,i){b.addEventListener('click',function(){try{v.currentTime=ts[i]+0.01;}catch(e){}var r=v.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight){v.scrollIntoView({behavior:'smooth',block:'center'});}var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});mark();});});
+v.addEventListener('timeupdate',mark);mark();})();
+</script>
+<script>
+(function(){var vs=[].slice.call(document.querySelectorAll('#page-atelier video.atl-bt-hover'));if(!vs.length)return;
+var hover=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
+function play(v){if(v.preload==='none')v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){});}
+function stop(v){v.pause();}
+if(hover){vs.forEach(function(v){var t=v.closest('.atl-bt');t.addEventListener('mouseenter',function(){play(v)});t.addEventListener('mouseleave',function(){stop(v)});});}
+else if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){var pg=e.target.closest('.page');if(e.isIntersecting&&e.intersectionRatio>.6&&pg&&pg.classList.contains('active'))play(e.target);else stop(e.target);});},{threshold:[0,.6,1]});vs.forEach(function(v){io.observe(v)});}})();
+</script>
 </body>
 </html>
